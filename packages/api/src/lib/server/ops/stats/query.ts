@@ -80,15 +80,17 @@ export const query = defineOperation({
   input: inputSchema,
   output: z.object({
     buckets: z.array(
-      z.object({
-        start: z.string().describe('The bucket start, ISO 8601 UTC.'),
-        value: z
-          .number()
-          .nullable()
-          .describe(
-            "The metric over the bucket's calls; null where it has none to average."
-          )
-      })
+      z
+        .object({
+          start: z.string().describe('The bucket start, ISO 8601 UTC.'),
+          value: z
+            .number()
+            .nullable()
+            .describe(
+              "The metric over the bucket's calls; null where it has none to average."
+            )
+        })
+        .meta({ id: 'StatsBucket' })
     )
   }),
   minRole: 'admin',

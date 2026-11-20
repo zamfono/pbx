@@ -16,13 +16,15 @@ export const listAll = defineOperation({
     "Lists every user's personal access tokens, each with its user, revoked and expired ones until the daily purge, paginated; an admin's list leaves out owners' tokens.",
   input: pageInput.strict(),
   output: pageOutput(
-    personalAccessTokenWire.extend({
-      user: z.object({
-        id: z.string(),
-        name: z.string(),
-        email: z.string().nullable()
+    personalAccessTokenWire
+      .extend({
+        user: z.object({
+          id: z.string(),
+          name: z.string(),
+          email: z.string().nullable()
+        })
       })
-    })
+      .meta({ id: 'PersonalAccessTokenWithUser' })
   ),
   minRole: 'admin',
   readOnly: true,

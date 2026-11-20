@@ -12,15 +12,17 @@ export type OooRuleRow = Selectable<DB['oooRules']>;
 
 /** An out-of-office rule as the `ooo` operations return it (§10.2 "Out of office"), an admin-set
  * target as its marker to a `user` (§10.3 "Forward targets"). */
-export const oooRuleOut = z.object({
-  id: z.string(),
-  scope: scopeInputSchema,
-  active: z.boolean(),
-  startsAt: z.string().nullable(),
-  expiresAt: z.string().nullable(),
-  target: ownTargetSchema,
-  createdAt: z.string()
-});
+export const oooRuleOut = z
+  .object({
+    id: z.string(),
+    scope: scopeInputSchema,
+    active: z.boolean(),
+    startsAt: z.string().nullable(),
+    expiresAt: z.string().nullable(),
+    target: ownTargetSchema,
+    createdAt: z.string()
+  })
+  .meta({ id: 'OooRule' });
 export type OooRuleOut = z.infer<typeof oooRuleOut>;
 
 /**

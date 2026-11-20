@@ -169,18 +169,20 @@ export function assertRepointCarriesSecret(
 }
 
 /** A backup target's wire shape (§6.5 "Backups"). */
-export const backupTargetWire = z.object({
-  id: z.string(),
-  kind: z.enum(BACKUP_TARGET_KINDS),
-  params: backupParamsSchema,
-  secretSet: z
-    .literal(true)
-    .describe(
-      "Always true: a target's secret is required; the secret itself is write-only (§10.3)."
-    ),
-  enabled: z.boolean(),
-  createdAt: z.string()
-});
+export const backupTargetWire = z
+  .object({
+    id: z.string(),
+    kind: z.enum(BACKUP_TARGET_KINDS),
+    params: backupParamsSchema,
+    secretSet: z
+      .literal(true)
+      .describe(
+        "Always true: a target's secret is required; the secret itself is write-only (§10.3)."
+      ),
+    enabled: z.boolean(),
+    createdAt: z.string()
+  })
+  .meta({ id: 'BackupTarget' });
 export type BackupTargetWire = z.infer<typeof backupTargetWire>;
 
 /** `row` as the API returns it; the secret is write-only, only `secretSet` shows it (§10.3). */
@@ -209,23 +211,25 @@ export async function loadLiveTarget(
 }
 
 /** A backup run's wire shape (§6.5 "Backups"). */
-export const backupRunWire = z.object({
-  id: z.string(),
-  targetId: z.string(),
-  status: z.enum(BACKUP_RUN_STATUSES),
-  snapshotId: z.string().nullable(),
-  bytesAdded: z
-    .number()
-    .nullable()
-    .describe('What the run uploaded after deduplication, in bytes.'),
-  bytesTotal: z
-    .number()
-    .nullable()
-    .describe("The snapshot's full size, in bytes."),
-  error: z.string().nullable(),
-  startedAt: z.string(),
-  finishedAt: z.string().nullable()
-});
+export const backupRunWire = z
+  .object({
+    id: z.string(),
+    targetId: z.string(),
+    status: z.enum(BACKUP_RUN_STATUSES),
+    snapshotId: z.string().nullable(),
+    bytesAdded: z
+      .number()
+      .nullable()
+      .describe('What the run uploaded after deduplication, in bytes.'),
+    bytesTotal: z
+      .number()
+      .nullable()
+      .describe("The snapshot's full size, in bytes."),
+    error: z.string().nullable(),
+    startedAt: z.string(),
+    finishedAt: z.string().nullable()
+  })
+  .meta({ id: 'BackupRun' });
 export type BackupRunWire = z.infer<typeof backupRunWire>;
 
 export function runToWire(row: BackupRunRow): BackupRunWire {

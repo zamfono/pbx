@@ -9,16 +9,18 @@ import { namesAnOwner } from '../users/_shared.js';
 export type PersonalAccessTokenRow = Selectable<DB['personalAccessTokens']>;
 
 /** A personal access token's wire shape (§5.2, §10.3 "Users"): everything but its value. */
-export const personalAccessTokenWire = z.object({
-  id: z.string(),
-  userId: z.string(),
-  name: z.string(),
-  createdBy: z.string().nullable(),
-  createdAt: z.string(),
-  expiresAt: z.string().nullable(),
-  lastUsedAt: z.string().nullable(),
-  revokedAt: z.string().nullable()
-});
+export const personalAccessTokenWire = z
+  .object({
+    id: z.string(),
+    userId: z.string(),
+    name: z.string(),
+    createdBy: z.string().nullable(),
+    createdAt: z.string(),
+    expiresAt: z.string().nullable(),
+    lastUsedAt: z.string().nullable(),
+    revokedAt: z.string().nullable()
+  })
+  .meta({ id: 'PersonalAccessToken' });
 
 export function toPersonalAccessTokenWire(
   row: PersonalAccessTokenRow

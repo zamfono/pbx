@@ -20,7 +20,8 @@ export const scopeInputSchema = z
   ])
   .describe(
     "Whose it is: the tenant, or a user, ring group or menu by id; a call's target uses its own, else the tenant's."
-  );
+  )
+  .meta({ id: 'Scope' });
 
 export type ScopeInput = z.infer<typeof scopeInputSchema>;
 

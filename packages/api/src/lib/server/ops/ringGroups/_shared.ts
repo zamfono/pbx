@@ -105,29 +105,31 @@ export async function assertNameAvailable(
 }
 
 /** A ring group's wire shape (§10.3), as `toRingGroupOut` assembles it. */
-export const ringGroupOut = z.object({
-  id: z.string(),
-  name: z.string(),
-  ext: z
-    .string()
-    .nullable()
-    .describe(
-      'The extension, null for none (reached only through numbers, forwards and menus).'
-    ),
-  strategy: z.enum(RING_STRATEGIES),
-  ringTimeoutS: z.number(),
-  ringTotalS: z.number().nullable(),
-  skipBusy: z.boolean(),
-  allowReject: z.boolean(),
-  greetingAudioId: z.string().nullable(),
-  mohAudioId: z.string().nullable(),
-  recordCalls: z.boolean(),
-  mailboxEnabled: z.boolean(),
-  mailboxAudioId: z.string().nullable(),
-  mailboxMaxMessages: z.number().nullable(),
-  ...logLevelOutputFields,
-  members: z.array(ringGroupMemberOut)
-});
+export const ringGroupOut = z
+  .object({
+    id: z.string(),
+    name: z.string(),
+    ext: z
+      .string()
+      .nullable()
+      .describe(
+        'The extension, null for none (reached only through numbers, forwards and menus).'
+      ),
+    strategy: z.enum(RING_STRATEGIES),
+    ringTimeoutS: z.number(),
+    ringTotalS: z.number().nullable(),
+    skipBusy: z.boolean(),
+    allowReject: z.boolean(),
+    greetingAudioId: z.string().nullable(),
+    mohAudioId: z.string().nullable(),
+    recordCalls: z.boolean(),
+    mailboxEnabled: z.boolean(),
+    mailboxAudioId: z.string().nullable(),
+    mailboxMaxMessages: z.number().nullable(),
+    ...logLevelOutputFields,
+    members: z.array(ringGroupMemberOut)
+  })
+  .meta({ id: 'RingGroup' });
 export type RingGroupOut = z.infer<typeof ringGroupOut>;
 
 /** The extension a live ring group owns (§11.2 `extensions`): at most one, `null` for none. */

@@ -16,20 +16,23 @@ export const forwardingSchema = z
     id: z.string(),
     rules: z
       .array(
-        z.object({
-          condition: z
-            .enum(USER_FORWARD_CONDITIONS)
-            .describe(
-              'unconditional: every call; busy: every device busy; noAnswer: nobody answers within ringTimeoutS; dnd: DND on; offline: no registered device, falling to noAnswer without this rule.'
-            ),
-          target: ownTargetSchema
-        })
+        z
+          .object({
+            condition: z
+              .enum(USER_FORWARD_CONDITIONS)
+              .describe(
+                'unconditional: every call; busy: every device busy; noAnswer: nobody answers within ringTimeoutS; dnd: DND on; offline: no registered device, falling to noAnswer without this rule.'
+              ),
+            target: ownTargetSchema
+          })
+          .meta({ id: 'UserForwardingRule' })
       )
       .describe(
         "The user's rules, one per condition; a condition left out sends the call to the user's mailbox, else rejects it (see zamfono.help routing-order)."
       )
   })
-  .strict();
+  .strict()
+  .meta({ id: 'UserForwarding' });
 export type Forwarding = z.infer<typeof forwardingSchema>;
 
 /** One stored rule: its condition and target in full, as an admin reads it, plus the target row

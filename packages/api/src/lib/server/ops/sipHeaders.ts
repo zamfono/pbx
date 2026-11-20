@@ -34,23 +34,28 @@ const PLACEHOLDER_LIST = Object.keys(SIP_HEADER_PLACEHOLDERS)
   .map(name => `{{${name}}}`)
   .join(', ');
 
-const headerSchema = z.object({
-  name: z
-    .string()
-    .regex(SIP_HEADER_NAME_PATTERN, 'name must be X- and 1-64 of A-Z a-z 0-9 -')
-    .describe('The header name: X- and 1 to 64 of A-Z a-z 0-9 -.'),
-  value: z
-    .string()
-    .superRefine((value, ctx) => {
-      const problem = lineTemplateProblem(value);
-      if (problem !== null) {
-        ctx.addIssue({ code: 'custom', message: `value has ${problem}` });
-      }
-    })
-    .describe(
-      `Literal text with {{placeholder}} substitutions (see zamfono.help templates); the placeholders: ${PLACEHOLDER_LIST}.`
-    )
-});
+const headerSchema = z
+  .object({
+    name: z
+      .string()
+      .regex(
+        SIP_HEADER_NAME_PATTERN,
+        'name must be X- and 1-64 of A-Z a-z 0-9 -'
+      )
+      .describe('The header name: X- and 1 to 64 of A-Z a-z 0-9 -.'),
+    value: z
+      .string()
+      .superRefine((value, ctx) => {
+        const problem = lineTemplateProblem(value);
+        if (problem !== null) {
+          ctx.addIssue({ code: 'custom', message: `value has ${problem}` });
+        }
+      })
+      .describe(
+        `Literal text with {{placeholder}} substitutions (see zamfono.help templates); the placeholders: ${PLACEHOLDER_LIST}.`
+      )
+  })
+  .meta({ id: 'SipHeader' });
 
 /** A `sip` target's `headers`: no count limit, but names unique without case and at most
  * `SIP_HEADERS_MAX_BYTES` by their maximum rendered size. */

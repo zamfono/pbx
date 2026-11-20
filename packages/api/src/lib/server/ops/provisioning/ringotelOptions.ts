@@ -13,19 +13,23 @@ import { loadSettings } from '../settings/_shared.js';
 import { defineOperation, OpError } from '../types.js';
 
 /** A region an organization can be created in, as Ringotel names it (§10.4 "Organization"). */
-const ringotelRegion = z.object({ id: z.string(), name: z.string() });
+const ringotelRegion = z
+  .object({ id: z.string(), name: z.string() })
+  .meta({ id: 'RingotelRegion' });
 type Region = z.infer<typeof ringotelRegion>;
 /** A plan `packageid` selects, as the account offers it. */
-const ringotelPackage = z.object({
-  id: z.number(),
-  name: z.string(),
-  maxregs: z
-    .number()
-    .optional()
-    .describe(
-      'The registrations per user the package allows, where Ringotel names them.'
-    )
-});
+const ringotelPackage = z
+  .object({
+    id: z.number(),
+    name: z.string(),
+    maxregs: z
+      .number()
+      .optional()
+      .describe(
+        'The registrations per user the package allows, where Ringotel names them.'
+      )
+  })
+  .meta({ id: 'RingotelPackage' });
 type Package = z.infer<typeof ringotelPackage>;
 const outputSchema = z.object({
   regions: z.array(ringotelRegion),

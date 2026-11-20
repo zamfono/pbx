@@ -6,12 +6,14 @@ import { liveRow } from './rows.js';
 import { OpError } from './types.js';
 
 /** One member of a ring group or user group (§10.3): a user or a user group, by id. */
-export const memberSchema = z.object({
-  kind: z
-    .enum(['user', 'userGroup'])
-    .describe('Whether id names a user or a user group.'),
-  id: z.string()
-});
+export const memberSchema = z
+  .object({
+    kind: z
+      .enum(['user', 'userGroup'])
+      .describe('Whether id names a user or a user group.'),
+    id: z.string()
+  })
+  .meta({ id: 'GroupMember' });
 export type MemberSpec = z.infer<typeof memberSchema>;
 
 /**

@@ -6,7 +6,7 @@ import { z } from 'zod';
 
 import { offered } from '../ops/gates.js';
 import { outputMediaTypes, publishedOutput } from '../ops/publishedOutput.js';
-import { CONFIRM_DESCRIPTION } from '../ops/publishedSchema.js';
+import { CONFIRM_DESCRIPTION, unnamedRoot } from '../ops/publishedSchema.js';
 import { registry, type ErasedOperation } from '../ops/registry.js';
 import { UPLOAD_FIELD, uploadRoute } from '../restRoutes.js';
 import { HELP_TOOL } from './guide.js';
@@ -38,7 +38,7 @@ function inputSchema(op: ErasedOperation): z.ZodObject {
   const own = uploadRoute(op.name)
     ? op.input.omit({ [UPLOAD_FIELD]: true })
     : op.input;
-  return op.confirm ? own.extend({ confirm: CONFIRM_FIELD }) : own;
+  return op.confirm ? own.extend({ confirm: CONFIRM_FIELD }) : unnamedRoot(own);
 }
 
 /**
@@ -50,7 +50,7 @@ function inputSchema(op: ErasedOperation): z.ZodObject {
 function outputSchema(op: ErasedOperation): z.ZodType {
   return uploadRoute(op.name) || outputMediaTypes(op)
     ? operationLink
-    : publishedOutput(op);
+    : unnamedRoot(publishedOutput(op));
 }
 
 /** Every registered operation plus the always-present help tool, sorted by name (§10.5). */

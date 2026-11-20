@@ -62,6 +62,36 @@ export function httpHeadersSize(headers: readonly HttpHeader[]): number {
   );
 }
 
+/** Refuses a header given twice, without case, and one that is no secret without its value. */
+function checkHeaders(
+  headers: { name: string; value?: string; secret: boolean }[],
+  ctx: z.RefinementCtx
+): void {
+  const seen = new Set<string>();
+  for (const [index, { name, value, secret }] of headers.entries()) {
+    const key = name.toLowerCase();
+    if (seen.has(key)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: [index, 'name'],
+        message: `header ${name} is given twice`
+      });
+    }
+    seen.add(key);
+    if (value === undefined && !secret) {
+      ctx.addIssue({
+        code: 'custom',
+        path: [index, 'value'],
+        message: 'a header that is no secret needs its value'
+      });
+    }
+  }
+}
+
+/** Each kind of `headers` schema, built once: its header is named, and one JSON Schema export
+ * holds a name once. */
+const builtHeaders = new Map<boolean, z.ZodType<HttpHeaderInput[]>>();
+
 /**
  * The schema of a request's `headers` on write. With `templates`, a value is a template of the
  * call's values (§9.4 "Templates"); without, literal text, a `{{` refused rather than sent as
@@ -71,6 +101,10 @@ export function httpHeadersSize(headers: readonly HttpHeader[]): number {
 export function httpHeadersSchema(options: {
   templates: boolean;
 }): z.ZodType<HttpHeaderInput[]> {
+  const built = builtHeaders.get(options.templates);
+  if (built !== undefined) {
+    return built;
+  }
   const header = z.strictObject({
     name: z
       .string()
@@ -112,39 +146,29 @@ export function httpHeadersSchema(options: {
         'Set on a secret header as a read returns it; ignored on a write.'
       )
   });
-  return z.array(header).superRefine((headers, ctx) => {
-    const seen = new Set<string>();
-    for (const [index, { name, value, secret }] of headers.entries()) {
-      const key = name.toLowerCase();
-      if (seen.has(key)) {
-        ctx.addIssue({
-          code: 'custom',
-          path: [index, 'name'],
-          message: `header ${name} is given twice`
-        });
-      }
-      seen.add(key);
-      if (value === undefined && !secret) {
-        ctx.addIssue({
-          code: 'custom',
-          path: [index, 'value'],
-          message: 'a header that is no secret needs its value'
-        });
-      }
-    }
-  });
+  const schema = z
+    .array(
+      header.meta({
+        id: options.templates ? 'HttpHeaderTemplateInput' : 'HttpHeaderInput'
+      })
+    )
+    .superRefine(checkHeaders);
+  builtHeaders.set(options.templates, schema);
+  return schema;
 }
 
 /** A header as a read returns it: a secret one as `secretSet`, without its value. */
-export const httpHeaderWire = z.object({
-  name: z.string(),
-  value: z.string().optional(),
-  secret: z.boolean(),
-  secretSet: z
-    .literal(true)
-    .optional()
-    .describe('On a secret header: its value is set, and write-only.')
-});
+export const httpHeaderWire = z
+  .object({
+    name: z.string(),
+    value: z.string().optional(),
+    secret: z.boolean(),
+    secretSet: z
+      .literal(true)
+      .optional()
+      .describe('On a secret header: its value is set, and write-only.')
+  })
+  .meta({ id: 'HttpHeader' });
 export type HttpHeaderWire = z.infer<typeof httpHeaderWire>;
 
 const storedHeader = z.union([

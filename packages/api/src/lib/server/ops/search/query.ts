@@ -7,12 +7,14 @@ import { arrayPage, pageInput, pageOutput } from '#lib/server/pagination.js';
 import { phoneDigits, tenantCountry } from '../contacts/_shared.js';
 import { defineOperation } from '../types.js';
 
-const hit = z.object({
-  kind: z.enum(['user', 'ringGroup', 'decision', 'menu', 'contact']),
-  id: z.string(),
-  label: z.string(),
-  matched: z.string().describe('The field the text matched in.')
-});
+const hit = z
+  .object({
+    kind: z.enum(['user', 'ringGroup', 'decision', 'menu', 'contact']),
+    id: z.string(),
+    label: z.string(),
+    matched: z.string().describe('The field the text matched in.')
+  })
+  .meta({ id: 'SearchHit' });
 type Hit = z.infer<typeof hit>;
 
 function includes(haystack: string | null, needle: string): boolean {

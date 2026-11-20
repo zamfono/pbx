@@ -38,22 +38,24 @@ export const ENTITY_TABLES: Partial<Record<string, keyof DB>> = {
 };
 
 /** The wire shape of one `GET /audit` row (§5.7, §10.3). */
-export const auditEntryOut = z.object({
-  id: z.string(),
-  actorUserId: z.string(),
-  actorUserName: z.string(),
-  channel: z.enum(AUDIT_CHANNELS),
-  clientId: z.string().nullable(),
-  clientName: z.string().nullable(),
-  operation: z.string(),
-  entityKind: z.string(),
-  entityId: z.string().nullable(),
-  changes: z.array(changeEntrySchema),
-  undoable: z.boolean(),
-  revertsId: z.string().nullable(),
-  undoneAt: z.string().nullable(),
-  createdAt: z.string()
-});
+export const auditEntryOut = z
+  .object({
+    id: z.string(),
+    actorUserId: z.string(),
+    actorUserName: z.string(),
+    channel: z.enum(AUDIT_CHANNELS),
+    clientId: z.string().nullable(),
+    clientName: z.string().nullable(),
+    operation: z.string(),
+    entityKind: z.string(),
+    entityId: z.string().nullable(),
+    changes: z.array(changeEntrySchema),
+    undoable: z.boolean(),
+    revertsId: z.string().nullable(),
+    undoneAt: z.string().nullable(),
+    createdAt: z.string()
+  })
+  .meta({ id: 'AuditEntry' });
 export type AuditEntryOut = z.infer<typeof auditEntryOut>;
 
 export function toAuditEntryOut(row: AuditLogRow): AuditEntryOut {

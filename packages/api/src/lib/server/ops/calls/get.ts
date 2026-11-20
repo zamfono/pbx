@@ -15,15 +15,17 @@ import { redactLog } from './redactLog.js';
 /** One `call_qos` row, the per-leg RTCP summary of a call at diagnostics level `qos` (§7, §11.2).
  * `rxPackets` and `txPackets` are the packets the leg's RTP instance received from the peer and
  * sent to it: 0 received on an answered leg means no audio arrived from that side. */
-const callQosOut = z.object({
-  channelId: z.string(),
-  role: z.enum(QOS_ROLES),
-  jitterMs: z.number().nullable(),
-  lossPct: z.number().nullable(),
-  rttMs: z.number().nullable(),
-  rxPackets: z.number().nullable(),
-  txPackets: z.number().nullable()
-});
+const callQosOut = z
+  .object({
+    channelId: z.string(),
+    role: z.enum(QOS_ROLES),
+    jitterMs: z.number().nullable(),
+    lossPct: z.number().nullable(),
+    rttMs: z.number().nullable(),
+    rxPackets: z.number().nullable(),
+    txPackets: z.number().nullable()
+  })
+  .meta({ id: 'CallQos' });
 
 /** A call with the §7 diagnostics it recorded and the ids of its direct children. */
 const callDetailOut = callOut.extend({

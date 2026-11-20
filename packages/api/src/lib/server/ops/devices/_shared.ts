@@ -49,45 +49,49 @@ export async function assertNoExistingRingotelDevice(
 }
 
 /** A device's wire shape (§10.3), as `toDeviceOut` assembles it. */
-export const deviceOut = z.object({
-  id: z.string(),
-  userId: z.string(),
-  label: z.string(),
-  kind: z.enum(DEVICE_KINDS),
-  transport: z.enum(DEVICE_TRANSPORTS),
-  allowedIps: allowedIpsSchema.nullable(),
-  sipUsername: z.string(),
-  ringtone: z
-    .string()
-    .nullable()
-    .describe(
-      "A yealink device's built-in ringtone, written into its provisioning link's file; null: the phone's own."
-    ),
-  mwiRingGroups: mwiRingGroupsSchema,
-  provisionedAt: z
-    .string()
-    .nullable()
-    .describe(
-      "When the phone last fetched its provisioning link's file, ISO 8601."
-    ),
-  provisionedFrom: z
-    .string()
-    .nullable()
-    .describe('The client address of that fetch.'),
-  // Not its latest REGISTER refresh; whether it is registered now is live state (§10.1).
-  lastRegisteredAt: z
-    .string()
-    .nullable()
-    .describe('When the device last became reachable, ISO 8601.'),
-  createdAt: z.string()
-});
+export const deviceOut = z
+  .object({
+    id: z.string(),
+    userId: z.string(),
+    label: z.string(),
+    kind: z.enum(DEVICE_KINDS),
+    transport: z.enum(DEVICE_TRANSPORTS),
+    allowedIps: allowedIpsSchema.nullable(),
+    sipUsername: z.string(),
+    ringtone: z
+      .string()
+      .nullable()
+      .describe(
+        "A yealink device's built-in ringtone, written into its provisioning link's file; null: the phone's own."
+      ),
+    mwiRingGroups: mwiRingGroupsSchema,
+    provisionedAt: z
+      .string()
+      .nullable()
+      .describe(
+        "When the phone last fetched its provisioning link's file, ISO 8601."
+      ),
+    provisionedFrom: z
+      .string()
+      .nullable()
+      .describe('The client address of that fetch.'),
+    // Not its latest REGISTER refresh; whether it is registered now is live state (§10.1).
+    lastRegisteredAt: z
+      .string()
+      .nullable()
+      .describe('When the device last became reachable, ISO 8601.'),
+    createdAt: z.string()
+  })
+  .meta({ id: 'Device' });
 export type DeviceOut = z.infer<typeof deviceOut>;
 
 /** The SIP credentials `devices.rotate` and a `ringotel` device's reveal answer with (§5.2). */
-export const sipCredentialsOut = z.object({
-  sipUsername: z.string(),
-  sipPassword: z.string()
-});
+export const sipCredentialsOut = z
+  .object({
+    sipUsername: z.string(),
+    sipPassword: z.string()
+  })
+  .meta({ id: 'DeviceCredentials' });
 
 /** The wire shape of a device, never its encrypted password (§5.2 "SIP credentials"). */
 function toDeviceOut(row: DeviceRow, mwiRingGroups: MwiRingGroups): DeviceOut {

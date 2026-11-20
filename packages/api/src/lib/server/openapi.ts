@@ -5,6 +5,13 @@ import {
 } from '@zamfono/shared';
 
 import {
+  dropUnreferenced,
+  liftDefs,
+  liftResult,
+  titleVariants,
+  type LiftedSchemas
+} from './openapiNames.js';
+import {
   operationIds,
   pathParameter,
   pathParamNames,
@@ -12,7 +19,6 @@ import {
   type Parameter
 } from './openapiRouteFields.js';
 import { API_CONTACT, API_DESCRIPTION, API_DOCS, TAGS } from './openapiTags.js';
-import { titleVariants } from './openapiTitles.js';
 import { offered } from './ops/gates.js';
 import {
   outputJsonSchema,
@@ -145,42 +151,6 @@ function responses(
   };
 }
 
-/** The named schemas the operations' JSON Schemas define (`$defs`), lifted into the document's
- * components as they are published, an input one's name suffixed `Input`, since a field with a
- * default is optional only there. */
-type LiftedSchemas = Record<string, JsonSchema>;
-
-/** Moves every `$defs` within `node` into `lifted`, already renamed (`liftDefs`). */
-function moveDefs(node: unknown, suffix: string, lifted: LiftedSchemas): void {
-  if (node === null || typeof node !== 'object') {
-    return;
-  }
-  const record = node as Record<string, unknown>;
-  const defs = record.$defs as Record<string, JsonSchema> | undefined;
-  delete record.$defs;
-  for (const [name, def] of Object.entries(defs ?? {})) {
-    moveDefs(def, suffix, lifted);
-    lifted[`${name}${suffix}`] = def;
-  }
-  for (const value of Object.values(record)) {
-    moveDefs(value, suffix, lifted);
-  }
-}
-
-/** `schemas`, an operation's JSON Schemas or what holds them, with their `$defs` lifted into
- * `lifted` under `<name><suffix>` and their references pointing there: a schema's own `$defs`
- * resolve against the document's root once embedded in it. */
-function liftDefs<T>(schemas: T, suffix: string, lifted: LiftedSchemas): T {
-  const copy = JSON.parse(
-    JSON.stringify(schemas).replaceAll(
-      /"#\/\$defs\/(?<name>[^"]+)"/gu,
-      `"#/components/schemas/$<name>${suffix}"`
-    )
-  ) as T;
-  moveDefs(copy, suffix, lifted);
-  return copy;
-}
-
 /** `route`'s operation's area: the first part of its registry name (`users.create` → `users`). */
 function operationTag(route: RouteEntry): string {
   return route.op.split('.')[0] ?? route.op;
@@ -209,13 +179,15 @@ function operationFor(
   const parameters = captures.map(capture =>
     pathParameter(route, capture, properties)
   );
+  const results = liftDefs(responses(route, op), '', lifted);
+  liftResult(results, route.op, lifted);
   const base: OpenApiOperation = {
     operationId: OPERATION_IDS.get(route) ?? route.op,
     summary: op.description,
     tags: [operationTag(route)],
     'x-operation-name': route.op,
     parameters,
-    responses: liftDefs(responses(route, op), '', lifted)
+    responses: results
   };
   if (route.method === 'GET') {
     return {
@@ -262,6 +234,7 @@ export function buildOpenApiDocument(stack: StackOffer): OpenApiDocument {
     methods[route.method.toLowerCase()] = operationFor(route, lifted);
   }
   titleVariants(paths, lifted);
+  dropUnreferenced(paths, lifted);
   return {
     openapi: OPENAPI_VERSION,
     info: {

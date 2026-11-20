@@ -30,13 +30,15 @@ export const snapshot = defineOperation({
   description: "Snapshots each user's presence state as of a past timestamp.",
   input: inputSchema,
   output: pageOutput(
-    z.object({
-      userId: z.string(),
-      status: z.enum(PRESENCE_STATUSES),
-      since: z.string(),
-      peer: z.string().nullable(),
-      ringGroupId: z.string().nullable()
-    })
+    z
+      .object({
+        userId: z.string(),
+        status: z.enum(PRESENCE_STATUSES),
+        since: z.string(),
+        peer: z.string().nullable(),
+        ringGroupId: z.string().nullable()
+      })
+      .meta({ id: 'PresenceSnapshot' })
   ),
   minRole: 'admin',
   readOnly: true,

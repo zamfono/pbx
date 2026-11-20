@@ -12,20 +12,24 @@ export type IntervalRow = Selectable<DB['openingHoursIntervals']>;
 const MAX_WEEKDAY = 7;
 
 /** One weekly open interval (§11.2 `opening_hours_intervals`), as `hours.set` takes it and `hours.get` returns it. */
-export const intervalSchema = z.object({
-  weekday: z
-    .number()
-    .int()
-    .min(1)
-    .max(MAX_WEEKDAY)
-    .describe('ISO 8601 weekday: 1 is Monday, 7 Sunday.'),
-  opens: z
-    .string()
-    .describe('HH:MM, inclusive, in the tenant time zone (settings.timezone).'),
-  closes: z
-    .string()
-    .describe('HH:MM, exclusive, after opens; 24:00 is the end of the day.')
-});
+export const intervalSchema = z
+  .object({
+    weekday: z
+      .number()
+      .int()
+      .min(1)
+      .max(MAX_WEEKDAY)
+      .describe('ISO 8601 weekday: 1 is Monday, 7 Sunday.'),
+    opens: z
+      .string()
+      .describe(
+        'HH:MM, inclusive, in the tenant time zone (settings.timezone).'
+      ),
+    closes: z
+      .string()
+      .describe('HH:MM, exclusive, after opens; 24:00 is the end of the day.')
+  })
+  .meta({ id: 'OpeningInterval' });
 export type IntervalInput = z.infer<typeof intervalSchema>;
 
 // 'HH:MM', 00:00-23:59, plus '24:00' standing for the end of day (§11.2 `opening_hours_intervals`).

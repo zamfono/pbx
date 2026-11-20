@@ -36,11 +36,13 @@ export async function assertNameAvailable(
 }
 
 /** A user group's wire shape (§10.3), as `toUserGroupOut` assembles it. */
-export const userGroupOut = z.object({
-  id: z.string(),
-  name: z.string(),
-  members: z.array(memberSchema)
-});
+export const userGroupOut = z
+  .object({
+    id: z.string(),
+    name: z.string(),
+    members: z.array(memberSchema)
+  })
+  .meta({ id: 'UserGroup' });
 export type UserGroupOut = z.infer<typeof userGroupOut>;
 
 /**

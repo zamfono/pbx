@@ -53,7 +53,16 @@ describe('tools/list', () => {
     const tools = await publishedTools();
     const update = tools.find(tool => tool.name === 'system.update');
     expect(update?.outputSchema).toMatchObject({ type: 'object' });
-    const members = (update?.outputSchema as { anyOf: object[] }).anyOf;
+    const schema = update?.outputSchema as {
+      anyOf: { $ref?: string }[];
+      $defs: Record<string, object>;
+    };
+    // Each member is a named write result (`ManualUpdateRunWriteResult`) under `$defs`.
+    const members = schema.anyOf.map(member =>
+      member.$ref === undefined
+        ? member
+        : schema.$defs[member.$ref.replace('#/$defs/', '')]
+    );
     expect(members.length).toBeGreaterThan(1);
     for (const member of members) {
       expect(member).toMatchObject({

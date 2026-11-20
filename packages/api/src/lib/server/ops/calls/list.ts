@@ -75,25 +75,27 @@ const inputSchema = z
 type Input = z.infer<typeof inputSchema>;
 
 /** A live call as `calls.list` answers it: `connectedUserIds` is `api`'s own to check. */
-const liveCallOut = z.object({
-  callId: z.string(),
-  direction: z.enum(CALL_DIRECTIONS),
-  from: z.string(),
-  to: z.string(),
-  state: z.enum(['ringing', 'up']),
-  startedAt: z.string(),
-  ringGroupId: z.string().nullable(),
-  userIds: z
-    .array(z.string())
-    .describe(
-      'The users the call concerns now: caller, callee, answerer and every user it rings.'
-    ),
-  legs: z
-    .array(liveLegOut)
-    .describe(
-      'The parties in the call now, each with the id the call actions take as legId.'
-    )
-});
+const liveCallOut = z
+  .object({
+    callId: z.string(),
+    direction: z.enum(CALL_DIRECTIONS),
+    from: z.string(),
+    to: z.string(),
+    state: z.enum(['ringing', 'up']),
+    startedAt: z.string(),
+    ringGroupId: z.string().nullable(),
+    userIds: z
+      .array(z.string())
+      .describe(
+        'The users the call concerns now: caller, callee, answerer and every user it rings.'
+      ),
+    legs: z
+      .array(liveLegOut)
+      .describe(
+        'The parties in the call now, each with the id the call actions take as legId.'
+      )
+  })
+  .meta({ id: 'LiveCall' });
 
 function listedLiveCall(call: LiveCall): z.infer<typeof liveCallOut> {
   const {
@@ -153,7 +155,9 @@ export const list = defineOperation({
   name: 'calls.list',
   description: 'Lists call history, or the calls currently in progress.',
   input: inputSchema,
-  output: pageOutput(z.union([callOut, liveCallOut])),
+  output: pageOutput(
+    z.union([callOut, liveCallOut]).meta({ id: 'CallListItem' })
+  ),
   // `live=true` reads `core`, which may fail or not answer (`coreHttp.ts`).
   problems: [HTTP_SERVICE_UNAVAILABLE],
   minRole: 'user',

@@ -17,13 +17,15 @@ const inputSchema = z.object({ scope: scopeInputSchema }).strict();
 
 /** A scope's schedule as `hours.get` returns it and `hours.set` answers with (§10.2 "Opening
  * hours"), an admin-set closed target as its marker to a `user` (§10.3 "Forward targets"). */
-export const hoursWire = z.object({
-  id: z.string(),
-  scope: scopeInputSchema,
-  active: z.boolean(),
-  closedTarget: ownTargetSchema,
-  intervals: z.array(intervalSchema)
-});
+export const hoursWire = z
+  .object({
+    id: z.string(),
+    scope: scopeInputSchema,
+    active: z.boolean(),
+    closedTarget: ownTargetSchema,
+    intervals: z.array(intervalSchema)
+  })
+  .meta({ id: 'OpeningHours' });
 export type HoursWire = z.infer<typeof hoursWire>;
 
 /**

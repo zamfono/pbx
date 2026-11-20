@@ -145,14 +145,16 @@ export const httpRequestFieldsOfNode = {
 };
 
 /** An HTTP request's wire shape (§10.3), as `toHttpRequestOut` assembles it. */
-export const httpRequestOut = z.object({
-  id: z.string(),
-  name: z.string(),
-  request: requestSchema,
-  timeoutS: z.number(),
-  target: targetSpecSchema,
-  errorTarget: targetSpecSchema
-});
+export const httpRequestOut = z
+  .object({
+    id: z.string(),
+    name: z.string(),
+    request: requestSchema,
+    timeoutS: z.number(),
+    target: targetSpecSchema,
+    errorTarget: targetSpecSchema
+  })
+  .meta({ id: 'HttpRequest' });
 export type HttpRequestOut = z.infer<typeof httpRequestOut>;
 
 /** A row's request block as a read returns it. */

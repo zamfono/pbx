@@ -44,13 +44,15 @@ export async function storeUpload(
 }
 
 /** An audio asset's wire shape (§10.3 "Audio"). */
-export const audioAssetOut = z.object({
-  id: z.string(),
-  label: z.string(),
-  kind: z.enum(AUDIO_KINDS),
-  filename: z.string(),
-  createdAt: z.string()
-});
+export const audioAssetOut = z
+  .object({
+    id: z.string(),
+    label: z.string(),
+    kind: z.enum(AUDIO_KINDS),
+    filename: z.string(),
+    createdAt: z.string()
+  })
+  .meta({ id: 'AudioAsset' });
 export type AudioAssetOut = z.infer<typeof audioAssetOut>;
 
 export function toAudioAssetOut(row: AudioAssetRow): AudioAssetOut {

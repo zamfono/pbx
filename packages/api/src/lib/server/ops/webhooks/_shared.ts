@@ -63,39 +63,43 @@ export function decodeEventTypes(json: string | null): EventType[] | null {
 }
 
 /** A webhook's wire shape (§10.3, §10.6), as `toWire` assembles it. */
-export const webhookWire = z.object({
-  id: z.string(),
-  url: z.string(),
-  eventTypes: eventTypesSchema.nullable(),
-  secretSet: z
-    .literal(true)
-    .describe(
-      "Always true: a hook's secret is required; the secret itself is write-only."
-    ),
-  headers: z
-    .array(httpHeaderWire)
-    .describe(
-      'The custom headers every delivery carries; a secret one without its value.'
-    ),
-  active: z.boolean(),
-  lastStatus: z.enum(WEBHOOK_STATUSES).nullable(),
-  lastDeliveryAt: z.string().nullable(),
-  failingSince: z
-    .string()
-    .nullable()
-    .describe('When the hook turned failing; null while it is not.'),
-  failedDeliveries: z
-    .number()
-    .describe('The deliveries failed since failingSince; 0 while not failing.'),
-  lastError: z
-    .string()
-    .nullable()
-    .describe(
-      'Why the last delivery that failed did, such as HTTP 404 or timeout.'
-    ),
-  lastErrorAt: z.string().nullable(),
-  createdAt: z.string()
-});
+export const webhookWire = z
+  .object({
+    id: z.string(),
+    url: z.string(),
+    eventTypes: eventTypesSchema.nullable(),
+    secretSet: z
+      .literal(true)
+      .describe(
+        "Always true: a hook's secret is required; the secret itself is write-only."
+      ),
+    headers: z
+      .array(httpHeaderWire)
+      .describe(
+        'The custom headers every delivery carries; a secret one without its value.'
+      ),
+    active: z.boolean(),
+    lastStatus: z.enum(WEBHOOK_STATUSES).nullable(),
+    lastDeliveryAt: z.string().nullable(),
+    failingSince: z
+      .string()
+      .nullable()
+      .describe('When the hook turned failing; null while it is not.'),
+    failedDeliveries: z
+      .number()
+      .describe(
+        'The deliveries failed since failingSince; 0 while not failing.'
+      ),
+    lastError: z
+      .string()
+      .nullable()
+      .describe(
+        'Why the last delivery that failed did, such as HTTP 404 or timeout.'
+      ),
+    lastErrorAt: z.string().nullable(),
+    createdAt: z.string()
+  })
+  .meta({ id: 'Webhook' });
 export type WebhookWire = z.infer<typeof webhookWire>;
 
 /** `row` as `GET /webhooks` returns it; the secret is write-only, only `secretSet` shows it (§10.3). */

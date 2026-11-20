@@ -41,20 +41,22 @@ export function legIdInput(what: string) {
 }
 
 /** One leg of a live call, as `calls.list` with `live=true` lists it (§10.3 "Live calls"). */
-export const liveLegOut = z.object({
-  id: z
-    .string()
-    .describe("The leg's id, which legId names in the call actions."),
-  role: z.enum(LIVE_LEG_ROLES),
-  state: z.enum(LIVE_LEG_STATES),
-  userId: z.string().optional(),
-  deviceId: z.string().optional(),
-  trunkId: z.string().optional(),
-  target: z
-    .string()
-    .optional()
-    .describe('The number or SIP target a trunk leg dials.')
-});
+export const liveLegOut = z
+  .object({
+    id: z
+      .string()
+      .describe("The leg's id, which legId names in the call actions."),
+    role: z.enum(LIVE_LEG_ROLES),
+    state: z.enum(LIVE_LEG_STATES),
+    userId: z.string().optional(),
+    deviceId: z.string().optional(),
+    trunkId: z.string().optional(),
+    target: z
+      .string()
+      .optional()
+      .describe('The number or SIP target a trunk leg dials.')
+  })
+  .meta({ id: 'CallLeg' });
 
 /** The `target` input of an action that dials from the caller's own phone: `verb` names whom. */
 export function dialTargetInput(verb: string): z.ZodString {
@@ -67,22 +69,24 @@ export function dialTargetInput(verb: string): z.ZodString {
 }
 
 /** A call of the history, as `calls.list` lists it (§10.3 "Call history"). */
-export const callOut = z.object({
-  id: z.string(),
-  parentCallId: z.string().nullable(),
-  direction: z.enum(CALL_DIRECTIONS),
-  fromUri: z.string(),
-  toUri: z.string(),
-  didId: z.string().nullable(),
-  callerUserId: z.string().nullable(),
-  calleeUserId: z.string().nullable(),
-  ringGroupId: z.string().nullable(),
-  answeredByUserId: z.string().nullable(),
-  status: z.enum(CALL_STATUSES),
-  startedAt: z.string(),
-  answeredAt: z.string().nullable(),
-  endedAt: z.string().nullable()
-});
+export const callOut = z
+  .object({
+    id: z.string(),
+    parentCallId: z.string().nullable(),
+    direction: z.enum(CALL_DIRECTIONS),
+    fromUri: z.string(),
+    toUri: z.string(),
+    didId: z.string().nullable(),
+    callerUserId: z.string().nullable(),
+    calleeUserId: z.string().nullable(),
+    ringGroupId: z.string().nullable(),
+    answeredByUserId: z.string().nullable(),
+    status: z.enum(CALL_STATUSES),
+    startedAt: z.string(),
+    answeredAt: z.string().nullable(),
+    endedAt: z.string().nullable()
+  })
+  .meta({ id: 'Call' });
 export type CallOut = z.infer<typeof callOut>;
 
 /** The `output` of an action on the live call `id`. */

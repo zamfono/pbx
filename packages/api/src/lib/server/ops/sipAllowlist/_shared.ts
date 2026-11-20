@@ -7,12 +7,14 @@ import { activeSipBans } from '#lib/server/sipBanList.js';
 import type { Context } from '../types.js';
 
 /** An allowlist entry's wire shape (§10.3 "SIP bans"). */
-export const sipAllowlistEntryWire = z.object({
-  id: z.string(),
-  address: z.string(),
-  label: z.string().nullable(),
-  createdAt: z.string()
-});
+export const sipAllowlistEntryWire = z
+  .object({
+    id: z.string(),
+    address: z.string(),
+    label: z.string().nullable(),
+    createdAt: z.string()
+  })
+  .meta({ id: 'SipAllowlistEntry' });
 
 /**
  * Ends every active ban `address` covers, recorded as lifted by `ctx`'s actor (§5.6): a live

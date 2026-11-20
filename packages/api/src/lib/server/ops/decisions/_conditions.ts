@@ -60,6 +60,7 @@ export const conditionSchema: z.ZodType<DecisionCondition> = z
                 ctx.addIssue({ code: 'custom', message: problem });
               }
             })
+            .meta({ id: 'DateRange' })
             .describe(
               'Both ends inclusive: YYYY-MM-DD for one-off dates, MM-DD for every year (12-24..01-06 wraps the year end, 02-29 matches in leap years only).'
             )

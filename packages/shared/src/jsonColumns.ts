@@ -55,20 +55,22 @@ export const sipBanStepsSchema = z
 /** `users.find_me_json`: each leg dials out (§10.1), so its number is E.164. */
 export const findMeSchema = z
   .array(
-    z.object({
-      number: z
-        .string()
-        .refine(isE164, 'number must be E.164')
-        .describe('The external number this leg rings, E.164.'),
-      delayS: z
-        .number()
-        .int()
-        .min(0)
-        .max(MAX_TIMEOUT_S)
-        .describe(
-          'Seconds after ringing begins before this leg starts; 0 rings with the devices.'
-        )
-    })
+    z
+      .object({
+        number: z
+          .string()
+          .refine(isE164, 'number must be E.164')
+          .describe('The external number this leg rings, E.164.'),
+        delayS: z
+          .number()
+          .int()
+          .min(0)
+          .max(MAX_TIMEOUT_S)
+          .describe(
+            'Seconds after ringing begins before this leg starts; 0 rings with the devices.'
+          )
+      })
+      .meta({ id: 'FindMeStep' })
   )
   .describe(
     "External numbers rung alongside the user's devices on direct calls, never through a ring group; the answerer presses 1 to accept; self-service."
@@ -91,11 +93,13 @@ export const eventTypesSchema = z.array(z.enum(EVENT_TYPES));
 export const backupParamsSchema = z.record(z.string(), z.unknown());
 
 /** One field-level change, as `audit_log.changes_json` stores it (§5.7). */
-export const changeEntrySchema = z.object({
-  field: z.string(),
-  from: z.unknown(),
-  to: z.unknown()
-});
+export const changeEntrySchema = z
+  .object({
+    field: z.string(),
+    from: z.unknown(),
+    to: z.unknown()
+  })
+  .meta({ id: 'AuditChange' });
 export type ChangeEntry = z.infer<typeof changeEntrySchema>;
 
 /** `text` parsed as JSON, or an `invalid_format` issue on `ctx`. */

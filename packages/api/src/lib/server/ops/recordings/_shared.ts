@@ -18,14 +18,16 @@ import { OpError } from '../types.js';
 export type RecordingRow = Selectable<DB['recordings']>;
 
 /** A recording as `recordings.list` lists it. */
-export const recordingOut = z.object({
-  id: z.string(),
-  callId: z.string(),
-  userId: z.string().nullable(),
-  filename: z.string(),
-  durationS: z.number(),
-  createdAt: z.string()
-});
+export const recordingOut = z
+  .object({
+    id: z.string(),
+    callId: z.string(),
+    userId: z.string().nullable(),
+    filename: z.string(),
+    durationS: z.number(),
+    createdAt: z.string()
+  })
+  .meta({ id: 'Recording' });
 export type RecordingOut = z.infer<typeof recordingOut>;
 
 export function toRecordingOut(row: RecordingRow): RecordingOut {

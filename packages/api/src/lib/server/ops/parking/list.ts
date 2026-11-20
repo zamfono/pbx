@@ -19,18 +19,20 @@ export const list = defineOperation({
     'Lists the calls parked right now: slot, call, caller (null when withheld), parked since and by whom.',
   input: pageInput.strict(),
   output: pageOutput(
-    z.object({
-      slot: z.string(),
-      callId: z.string(),
-      caller: z
-        .string()
-        .nullable()
-        .describe(
-          "The parked party's number as phones show it; null when withheld."
-        ),
-      parkedAt: z.string(),
-      parkedByUserId: z.string()
-    })
+    z
+      .object({
+        slot: z.string(),
+        callId: z.string(),
+        caller: z
+          .string()
+          .nullable()
+          .describe(
+            "The parked party's number as phones show it; null when withheld."
+          ),
+        parkedAt: z.string(),
+        parkedByUserId: z.string()
+      })
+      .meta({ id: 'ParkedCall' })
   ),
   // Read from `core`, which may fail or not answer (`coreHttp.ts`).
   problems: [HTTP_SERVICE_UNAVAILABLE],

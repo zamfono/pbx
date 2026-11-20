@@ -5,19 +5,23 @@ import type { Db, DB } from '@zamfono/shared';
 
 export type RouteRow = Selectable<DB['outboundRoutes']>;
 
-const numberWire = z.object({ number: z.string(), isPrefix: z.boolean() });
+const numberWire = z
+  .object({ number: z.string(), isPrefix: z.boolean() })
+  .meta({ id: 'OutboundRouteNumber' });
 export type NumberWire = z.infer<typeof numberWire>;
 
 /** A route's wire shape (§10.3), as `routeToWire` assembles it. */
-export const routeWire = z.object({
-  id: z.string(),
-  priority: z.number(),
-  trunkId: z.string(),
-  callerIdDidId: z.string().nullable(),
-  users: z.array(z.string()),
-  userGroups: z.array(z.string()),
-  numbers: z.array(numberWire)
-});
+export const routeWire = z
+  .object({
+    id: z.string(),
+    priority: z.number(),
+    trunkId: z.string(),
+    callerIdDidId: z.string().nullable(),
+    users: z.array(z.string()),
+    userGroups: z.array(z.string()),
+    numbers: z.array(numberWire)
+  })
+  .meta({ id: 'OutboundRoute' });
 export type RouteWire = z.infer<typeof routeWire>;
 
 /** One route's users, user groups and numbers, keyed by `routeId` (§11.2 "outbound_route_*"). */

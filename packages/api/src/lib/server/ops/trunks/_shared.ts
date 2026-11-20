@@ -56,13 +56,16 @@ export const hostInputSchema = z
         'both (default); outbound, dialled and registered to only; inbound, a source address the provider sends from, never dialled.'
       )
   })
-  .strict();
+  .strict()
+  .meta({ id: 'TrunkHostInput' });
 
-export const hostWire = z.object({
-  host: z.string(),
-  port: z.number().nullable(),
-  direction: z.enum(HOST_DIRECTIONS)
-});
+export const hostWire = z
+  .object({
+    host: z.string(),
+    port: z.number().nullable(),
+    direction: z.enum(HOST_DIRECTIONS)
+  })
+  .meta({ id: 'TrunkHost' });
 export type HostWire = z.infer<typeof hostWire>;
 
 /** The scalar (non-host, non-status) fields of a trunk, in their wire shape (§9.4, §10.3). */
@@ -117,25 +120,27 @@ const TRUNK_STATUSES = [
   'unknown'
 ] as const;
 
-export const trunkWire = trunkScalars.extend({
-  id: z.string(),
-  priority: z.number(),
-  passwordSet: z
-    .boolean()
-    .describe(
-      'Whether a password is stored; the password itself is write-only.'
-    ),
-  hosts: z.array(hostWire),
-  ...logLevelOutputFields,
-  status: z.enum(TRUNK_STATUSES),
-  statusChangedAt: z.string().nullable(),
-  registeredAt: z
-    .string()
-    .nullable()
-    .describe(
-      'When the last REGISTER succeeded, a refresh included; null for an ip trunk and until core sees one succeed after its connection to Asterisk opened.'
-    )
-});
+export const trunkWire = trunkScalars
+  .extend({
+    id: z.string(),
+    priority: z.number(),
+    passwordSet: z
+      .boolean()
+      .describe(
+        'Whether a password is stored; the password itself is write-only.'
+      ),
+    hosts: z.array(hostWire),
+    ...logLevelOutputFields,
+    status: z.enum(TRUNK_STATUSES),
+    statusChangedAt: z.string().nullable(),
+    registeredAt: z
+      .string()
+      .nullable()
+      .describe(
+        'When the last REGISTER succeeded, a refresh included; null for an ip trunk and until core sees one succeed after its connection to Asterisk opened.'
+      )
+  })
+  .meta({ id: 'Trunk' });
 export type TrunkWire = z.infer<typeof trunkWire>;
 
 /** A trunk write's answer: the trunk, and what it leaves the emergency set without (§9.4). */

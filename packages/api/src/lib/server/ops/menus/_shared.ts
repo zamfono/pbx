@@ -78,10 +78,12 @@ export const menuFields = {
 };
 
 /** One entry of a menu's DTMF map: the keys and the forward target they route to. */
-export const menuTargetOut = z.object({
-  digits: digitsSchema,
-  target: targetSpecSchema
-});
+export const menuTargetOut = z
+  .object({
+    digits: digitsSchema,
+    target: targetSpecSchema
+  })
+  .meta({ id: 'MenuTarget' });
 export type MenuTargetOut = z.infer<typeof menuTargetOut>;
 
 /** A menu's DTMF map as `menus.setTargets` takes it and both target operations return it (§10.3). */
@@ -94,7 +96,8 @@ export const menuTargetsSchema = z
         'Each key string and the forward target it routes to; a matched target re-enters routing without counting a hop.'
       )
   })
-  .strict();
+  .strict()
+  .meta({ id: 'MenuTargets' });
 
 /** A menu's DTMF map in `menus.setTargets`' own input shape, ordered by digits (§10.3). */
 export async function menuTargetRows(
@@ -116,20 +119,22 @@ export async function menuTargetRows(
 }
 
 /** A menu's wire shape (§10.3), as `toMenuOut` assembles it. */
-export const menuOut = z.object({
-  id: z.string(),
-  name: z.string(),
-  ext: z
-    .string()
-    .nullable()
-    .describe('The extension, null for none (reached only through targets).'),
-  audioId: z.string(),
-  timeoutS: z.number(),
-  maxAttempts: z.number(),
-  allowExtensionDialing: z.boolean(),
-  fallbackTarget: targetSpecSchema,
-  targets: z.array(menuTargetOut)
-});
+export const menuOut = z
+  .object({
+    id: z.string(),
+    name: z.string(),
+    ext: z
+      .string()
+      .nullable()
+      .describe('The extension, null for none (reached only through targets).'),
+    audioId: z.string(),
+    timeoutS: z.number(),
+    maxAttempts: z.number(),
+    allowExtensionDialing: z.boolean(),
+    fallbackTarget: targetSpecSchema,
+    targets: z.array(menuTargetOut)
+  })
+  .meta({ id: 'Menu' });
 export type MenuOut = z.infer<typeof menuOut>;
 
 /** Assembles the wire shape of a menu from its row, fallback target and DTMF map (§10.3). */

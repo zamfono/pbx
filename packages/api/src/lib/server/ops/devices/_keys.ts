@@ -8,55 +8,57 @@ import {
 } from '@zamfono/shared';
 
 /** One entry of a device's key list (§10.4, §11.2 `device_blf_keys`). */
-export const deviceKey = z.discriminatedUnion('kind', [
-  z.strictObject({
-    kind: z
-      .literal('blf')
-      .describe(
-        "A BLF key showing an extension's state: a user's, a ring group's or a parking slot's."
-      ),
-    ext: z.string()
-  }),
-  z.strictObject({
-    kind: z
-      .literal('quickDial')
-      .describe('A key dialling an outside number; yealink devices only.'),
-    number: z.string().refine(isE164, 'number must be E.164'),
-    label: z.string().min(1)
-  }),
-  z.strictObject({
-    kind: z
-      .literal('feature')
-      .describe(
-        'A feature key: dndToggle a DND key lit while DND is on, ownVoicemail or park dialling that code; yealink devices only.'
-      ),
-    feature: z.enum(DEVICE_KEY_FEATURES),
-    label: z.string().min(1)
-  }),
-  z.strictObject({
-    kind: z
-      .literal('mailbox')
-      .describe(
-        "A mailbox key, lit while the mailbox holds new messages and opening it when pressed: the user's own or a ring group's they belong to; yealink devices only."
-      ),
-    ext: z.string(),
-    label: z.string().min(1)
-  }),
-  z.strictObject({
-    kind: z
-      .literal('line')
-      .describe(
-        "The account's line key, showing its registration and calls; at most one, yealink devices only."
-      )
-  }),
-  z.strictObject({
-    kind: z
-      .literal('empty')
-      .describe(
-        'An empty key, so the keys after it move further along; yealink devices only.'
-      )
-  })
-]);
+export const deviceKey = z
+  .discriminatedUnion('kind', [
+    z.strictObject({
+      kind: z
+        .literal('blf')
+        .describe(
+          "A BLF key showing an extension's state: a user's, a ring group's or a parking slot's."
+        ),
+      ext: z.string()
+    }),
+    z.strictObject({
+      kind: z
+        .literal('quickDial')
+        .describe('A key dialling an outside number; yealink devices only.'),
+      number: z.string().refine(isE164, 'number must be E.164'),
+      label: z.string().min(1)
+    }),
+    z.strictObject({
+      kind: z
+        .literal('feature')
+        .describe(
+          'A feature key: dndToggle a DND key lit while DND is on, ownVoicemail or park dialling that code; yealink devices only.'
+        ),
+      feature: z.enum(DEVICE_KEY_FEATURES),
+      label: z.string().min(1)
+    }),
+    z.strictObject({
+      kind: z
+        .literal('mailbox')
+        .describe(
+          "A mailbox key, lit while the mailbox holds new messages and opening it when pressed: the user's own or a ring group's they belong to; yealink devices only."
+        ),
+      ext: z.string(),
+      label: z.string().min(1)
+    }),
+    z.strictObject({
+      kind: z
+        .literal('line')
+        .describe(
+          "The account's line key, showing its registration and calls; at most one, yealink devices only."
+        )
+    }),
+    z.strictObject({
+      kind: z
+        .literal('empty')
+        .describe(
+          'An empty key, so the keys after it move further along; yealink devices only.'
+        )
+    })
+  ])
+  .meta({ id: 'DeviceKey' });
 export type DeviceKey = z.infer<typeof deviceKey>;
 
 /**

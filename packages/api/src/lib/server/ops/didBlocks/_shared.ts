@@ -9,14 +9,16 @@ import { liveRow } from '../rows.js';
 export type DidBlockRow = Selectable<DB['didBlocks']>;
 
 /** A DID block's wire shape (§11.3), as every `didBlocks` operation returns it. */
-export const didBlockOut = z.object({
-  id: z.string(),
-  base: z.string(),
-  label: z.string().nullable(),
-  digits: z.number().nullable(),
-  fallbackTarget: targetSpecSchema.nullable(),
-  createdAt: z.string()
-});
+export const didBlockOut = z
+  .object({
+    id: z.string(),
+    base: z.string(),
+    label: z.string().nullable(),
+    digits: z.number().nullable(),
+    fallbackTarget: targetSpecSchema.nullable(),
+    createdAt: z.string()
+  })
+  .meta({ id: 'DidBlock' });
 export type DidBlockOut = z.infer<typeof didBlockOut>;
 
 /** A block's two kinds (§11.3), the same field on create and update. */

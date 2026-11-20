@@ -29,11 +29,27 @@ function bodySchema(pattern: string, method: string): Schema {
   return schema as Schema;
 }
 
-/** `schema` as a validator, the way a client generated from the document would check a body. */
+const COMPONENTS = buildOpenApiDocument({ hostControl: true }).components;
+
+/** `schema` as a validator, the way a client generated from the document would check a body,
+ * its references resolved against the document's components, as `$defs` since zod resolves
+ * those alone. */
 function accepts(schema: Schema, body: unknown): boolean {
-  return z
-    .fromJSONSchema(schema as Parameters<typeof z.fromJSONSchema>[0])
-    .safeParse(body).success;
+  const withDefs = JSON.parse(
+    JSON.stringify({ ...schema, $defs: COMPONENTS.schemas }).replaceAll(
+      '#/components/schemas/',
+      '#/$defs/'
+    )
+  ) as Parameters<typeof z.fromJSONSchema>[0];
+  return z.fromJSONSchema(withDefs).safeParse(body).success;
+}
+
+/** `schema`, or the component it is a reference to: a named result is one (`User`). */
+function resolved(schema: Schema): Schema {
+  const ref = schema.$ref;
+  return typeof ref === 'string'
+    ? (COMPONENTS.schemas[ref.replace('#/components/schemas/', '')] as Schema)
+    : schema;
 }
 
 describe('the OpenAPI request bodies describe the REST contract (§10.3)', () => {
@@ -97,7 +113,7 @@ function jsonResult(pattern: string, method: string): Schema {
   if (schema === undefined) {
     throw new Error(`openapi test: no JSON result for ${method} ${pattern}`);
   }
-  return schema;
+  return resolved(schema);
 }
 
 describe('the OpenAPI responses describe what each operation answers (§10.3)', () => {
@@ -271,6 +287,24 @@ describe('the OpenAPI document groups and names what it holds (§10.3)', () => {
     );
   });
 
+  it('refers to a resource by its name wherever it is read', () => {
+    const json = (pattern: string) =>
+      document.paths[pattern]?.get?.responses['200']?.content?.[
+        'application/json'
+      ]?.schema as Schema;
+    expect(json('/users/{id}').$ref).toBe('#/components/schemas/User');
+    expect(json('/users').$ref).toBe('#/components/schemas/UserPage');
+    expect(
+      (jsonResult('/users', 'get').properties?.items as Schema).items
+    ).toEqual({ $ref: '#/components/schemas/User' });
+    expect(
+      responsesOf('/users/{id}/presence', 'put')['200']?.content?.[
+        'application/json'
+      ]?.schema?.$ref
+    ).toBe('#/components/schemas/UsersSetPresenceResult');
+    expect(json('/settings').$ref).toBe('#/components/schemas/Settings');
+  });
+
   it('names every component schema, none an anonymous `__schema`', () => {
     expect(
       Object.keys(document.components.schemas).filter(name =>
@@ -280,8 +314,7 @@ describe('the OpenAPI document groups and names what it holds (§10.3)', () => {
   });
 
   it('lists the feature codes as properties, as code generators read them', () => {
-    const settings = document.paths['/settings']?.get?.responses['200']
-      ?.content?.['application/json']?.schema as Schema;
+    const settings = jsonResult('/settings', 'get');
     const featureCodes = settings.properties?.featureCodes as Schema;
     expect(Object.keys(featureCodes.properties ?? {})).toEqual(
       featureCodes.required

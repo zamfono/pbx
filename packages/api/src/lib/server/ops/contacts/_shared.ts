@@ -21,20 +21,22 @@ export async function liveContact(db: Db, id: string): Promise<ContactRow> {
   return liveRow(db, 'contacts', id, `contact '${id}' not found`);
 }
 
-export const phoneSchema = z.object({
-  label: z
-    .string()
-    .min(1)
-    .describe(
-      "The number's label, such as 'Mobile'; unique within the contact."
-    ),
-  number: z
-    .string()
-    .min(1)
-    .describe(
-      'The number, E.164 or national, normalized to E.164 with settings.country; incoming calls from it show the contact name.'
-    )
-});
+export const phoneSchema = z
+  .object({
+    label: z
+      .string()
+      .min(1)
+      .describe(
+        "The number's label, such as 'Mobile'; unique within the contact."
+      ),
+    number: z
+      .string()
+      .min(1)
+      .describe(
+        'The number, E.164 or national, normalized to E.164 with settings.country; incoming calls from it show the contact name.'
+      )
+  })
+  .meta({ id: 'ContactPhoneInput' });
 export type PhoneInput = z.infer<typeof phoneSchema>;
 
 /** The fields `contacts.create` takes and `contacts.update` takes each optionally (§10.3). */
@@ -48,20 +50,24 @@ export const contactFields = {
     .describe('The contact numbers; on update, the set is replaced as a whole.')
 };
 
-const contactPhoneOut = z.object({
-  label: z.string(),
-  number: z.string().describe('The number, E.164.')
-});
+const contactPhoneOut = z
+  .object({
+    label: z.string(),
+    number: z.string().describe('The number, E.164.')
+  })
+  .meta({ id: 'ContactPhone' });
 export type ContactPhoneOut = z.infer<typeof contactPhoneOut>;
 
 /** A contact's wire shape (§10.3), as `toContactOut` assembles it. */
-export const contactOut = z.object({
-  id: z.string(),
-  displayName: z.string(),
-  company: z.string().nullable(),
-  email: z.string().nullable(),
-  phones: z.array(contactPhoneOut)
-});
+export const contactOut = z
+  .object({
+    id: z.string(),
+    displayName: z.string(),
+    company: z.string().nullable(),
+    email: z.string().nullable(),
+    phones: z.array(contactPhoneOut)
+  })
+  .meta({ id: 'Contact' });
 export type ContactOut = z.infer<typeof contactOut>;
 
 /** `raw` with everything but an optional leading `+` and digits stripped. */

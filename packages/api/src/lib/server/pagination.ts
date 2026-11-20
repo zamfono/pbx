@@ -62,7 +62,8 @@ export function pageOutput<Item extends z.ZodType>(
   nextPageToken: z.ZodNullable<z.ZodString>;
   totalSize: z.ZodNumber;
 }> {
-  return z.object({
+  const id = z.globalRegistry.get(item)?.id;
+  const page = z.object({
     items: z.array(item),
     nextPageToken: z
       .string()
@@ -75,6 +76,8 @@ export function pageOutput<Item extends z.ZodType>(
         "The items on every page together, after the request's filters."
       )
   });
+  // A named item's page is named after it (`UserPage`), as the OpenAPI document publishes it.
+  return id === undefined ? page : page.meta({ id: `${id}Page` });
 }
 
 /** One page of a list, before its rows become the operation's items. */

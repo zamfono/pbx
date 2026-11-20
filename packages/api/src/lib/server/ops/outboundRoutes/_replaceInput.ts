@@ -18,7 +18,8 @@ const numberInputSchema = z
         'Matches every dialled number that begins with number; false or left out: that number exactly.'
       )
   })
-  .strict();
+  .strict()
+  .meta({ id: 'OutboundRouteNumberInput' });
 
 /**
  * One route (§9.4 "Outbound routing"): a call matches when both its caller and number lists pass,
@@ -65,7 +66,8 @@ const routeInputSchema = z
       )
       .describe('The dialled numbers this route carries; empty: every number.')
   })
-  .strict();
+  .strict()
+  .meta({ id: 'OutboundRouteInput' });
 
 /** `PUT /outboundRoutes`'s body: the whole list, position giving priority (§9.4). */
 export const replaceInputSchema = z

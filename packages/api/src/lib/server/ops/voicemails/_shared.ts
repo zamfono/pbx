@@ -26,16 +26,18 @@ const logger = pino({ name: 'voicemails' });
 export type VoicemailRow = Selectable<DB['voicemails']>;
 
 /** A voicemail as `voicemails.list` lists it. */
-export const voicemailOut = z.object({
-  id: z.string(),
-  mailboxUserId: z.string().nullable(),
-  mailboxRingGroupId: z.string().nullable(),
-  caller: z.string(),
-  filename: z.string(),
-  durationS: z.number(),
-  read: z.boolean(),
-  createdAt: z.string()
-});
+export const voicemailOut = z
+  .object({
+    id: z.string(),
+    mailboxUserId: z.string().nullable(),
+    mailboxRingGroupId: z.string().nullable(),
+    caller: z.string(),
+    filename: z.string(),
+    durationS: z.number(),
+    read: z.boolean(),
+    createdAt: z.string()
+  })
+  .meta({ id: 'Voicemail' });
 export type VoicemailOut = z.infer<typeof voicemailOut>;
 
 export function toVoicemailOut(row: VoicemailRow): VoicemailOut {

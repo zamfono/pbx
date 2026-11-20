@@ -9,14 +9,16 @@ import {
 import { targetSpecSchema, type TargetSpec } from '../forwardTargetSchema.js';
 import { rowToTarget } from '../forwardTargetSpec.js';
 
-const forwardingRuleSchema = z.object({
-  condition: z
-    .enum(RING_GROUP_FORWARD_CONDITIONS)
-    .describe(
-      'unanswered: rang and nobody answered; unavailable: no ringable member, fires without ringing and falls to unanswered without this rule.'
-    ),
-  target: targetSpecSchema
-});
+const forwardingRuleSchema = z
+  .object({
+    condition: z
+      .enum(RING_GROUP_FORWARD_CONDITIONS)
+      .describe(
+        'unanswered: rang and nobody answered; unavailable: no ringable member, fires without ringing and falls to unanswered without this rule.'
+      ),
+    target: targetSpecSchema
+  })
+  .meta({ id: 'RingGroupForwardingRule' });
 
 /** A ring group's forwarding rules (§10.3 "Ring groups"), as `ringGroups.setForwarding` takes
  * them and both forwarding operations return them. */
@@ -29,7 +31,8 @@ export const ringGroupForwardingSchema = z
         "The group's rules, one per condition; without an unanswered rule the call goes to the group's mailbox, else is rejected."
       )
   })
-  .strict();
+  .strict()
+  .meta({ id: 'RingGroupForwarding' });
 
 /** One stored rule: the wire rule `ringGroups.getForwarding` returns, plus the target row it owns. */
 export type StoredRingGroupForwardRule = {

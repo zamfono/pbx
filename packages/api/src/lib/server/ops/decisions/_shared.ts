@@ -42,15 +42,17 @@ export async function assertNameAvailable(
 }
 
 /** One case: the conditions that must all match, and where the call goes when they do. */
-export const caseSchema = z.strictObject({
-  when: z
-    .array(conditionSchema)
-    .min(1)
-    .describe('Conditions that must all match for the case to be taken.'),
-  target: targetSpecSchema.describe(
-    'Where the call goes when the case is taken.'
-  )
-});
+export const caseSchema = z
+  .strictObject({
+    when: z
+      .array(conditionSchema)
+      .min(1)
+      .describe('Conditions that must all match for the case to be taken.'),
+    target: targetSpecSchema.describe(
+      'Where the call goes when the case is taken.'
+    )
+  })
+  .meta({ id: 'DecisionCase' });
 export type DecisionCase = z.infer<typeof caseSchema>;
 
 /** The fields `decisions.create` takes and `decisions.update` takes each optionally (§10.3). */
@@ -78,16 +80,18 @@ export const decisionFields = {
 };
 
 /** A decision's wire shape (§10.3), as `toDecisionOut` assembles it. */
-export const decisionOut = z.object({
-  id: z.string(),
-  name: z.string(),
-  ext: z
-    .string()
-    .nullable()
-    .describe('The extension, null for none (reached only through targets).'),
-  cases: z.array(caseSchema),
-  default: targetSpecSchema
-});
+export const decisionOut = z
+  .object({
+    id: z.string(),
+    name: z.string(),
+    ext: z
+      .string()
+      .nullable()
+      .describe('The extension, null for none (reached only through targets).'),
+    cases: z.array(caseSchema),
+    default: targetSpecSchema
+  })
+  .meta({ id: 'Decision' });
 export type DecisionOut = z.infer<typeof decisionOut>;
 
 /**

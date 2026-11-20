@@ -43,18 +43,20 @@ const scopeOut = z.object({
 const dryRunOut = z.object({
   evaluations: z
     .array(
-      z.object({
-        decisionId: z.string(),
-        name: z.string(),
-        decisionCase: z
-          .number()
-          .nullable()
-          .describe('The case taken, from 0; null for the default.'),
-        target: targetSpecSchema,
-        cases: z
-          .array(z.array(conditionResult))
-          .describe("Each case's conditions, every one evaluated.")
-      })
+      z
+        .object({
+          decisionId: z.string(),
+          name: z.string(),
+          decisionCase: z
+            .number()
+            .nullable()
+            .describe('The case taken, from 0; null for the default.'),
+          target: targetSpecSchema,
+          cases: z
+            .array(z.array(conditionResult))
+            .describe("Each case's conditions, every one evaluated.")
+        })
+        .meta({ id: 'DecisionEvaluation' })
     )
     .describe('Each decision evaluated, nested ones after the first.'),
   loop: z
@@ -113,16 +115,22 @@ export const dryRunDecision = defineOperation({
         ),
       caller: z
         .union([
-          z.strictObject({
-            number: z
-              .string()
-              .refine(isE164, 'number must be E.164')
-              .nullable()
-              .describe('An outside caller, E.164; null for a withheld number.')
-          }),
-          z.strictObject({
-            userId: z.string().describe('A tenant user calling.')
-          })
+          z
+            .strictObject({
+              number: z
+                .string()
+                .refine(isE164, 'number must be E.164')
+                .nullable()
+                .describe(
+                  'An outside caller, E.164; null for a withheld number.'
+                )
+            })
+            .meta({ title: 'OutsideCaller' }),
+          z
+            .strictObject({
+              userId: z.string().describe('A tenant user calling.')
+            })
+            .meta({ title: 'UserCaller' })
         ])
         .describe('Who calls.'),
       direction: z

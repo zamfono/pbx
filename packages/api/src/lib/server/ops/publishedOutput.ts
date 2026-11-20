@@ -22,16 +22,40 @@ const WARNINGS = z
     'What did not complete once the write was stored, such as its propagation to Asterisk; the write stands.'
   );
 
+/** Each output's copy with `warnings`, built once, so the operations that answer with one
+ * resource share one named result. */
+const writeResults = new WeakMap<z.ZodType, z.ZodType>();
+
+/**
+ * `output` with `warnings` beside its fields, or beside each object's of a union; a named or
+ * titled one's copy named after it (`UserWriteResult`), since a copy loses its name and the
+ * named schema itself, strict, cannot take the field.
+ */
 function withWarningsField(output: z.ZodType): z.ZodType {
-  if (output instanceof z.ZodObject) {
-    return output.extend({ warnings: WARNINGS });
+  const built = writeResults.get(output);
+  if (built !== undefined) {
+    return built;
   }
-  if (output instanceof z.ZodUnion) {
-    return z.union(
+  let result: z.ZodType;
+  if (output instanceof z.ZodObject) {
+    result = output.extend({ warnings: WARNINGS });
+  } else if (output instanceof z.ZodUnion) {
+    result = z.union(
       output.options.map(option => withWarningsField(option as z.ZodType))
     );
+  } else {
+    return output;
   }
-  return output;
+  const meta = z.globalRegistry.get(output);
+  const name = meta?.id ?? meta?.title;
+  if (typeof name === 'string') {
+    result = result.meta({
+      id: `${name}WriteResult`,
+      description: meta?.description
+    });
+  }
+  writeResults.set(output, result);
+  return result;
 }
 
 /**

@@ -77,33 +77,35 @@ export const userCallFields = {
 };
 
 /** A user's wire shape (§10.3), as `toUserOut` assembles it: never the password hash. */
-export const userOut = z.object({
-  id: z.string(),
-  name: z.string(),
-  email: z.string().nullable().describe(EMAIL_DESCRIPTION),
-  role: z.enum(USER_ROLES),
-  extension: z.string().nullable().describe(EXTENSION_DESCRIPTION),
-  ringTimeoutS: z.number(),
-  dnd: z.boolean(),
-  findMe: findMeSchema,
-  callerIdDidId: z.string().nullable(),
-  clir: z.boolean().nullable(),
-  rejectAnonymous: z.boolean().nullable(),
-  recordCalls: z.boolean(),
-  notifyMissedCalls: z.boolean(),
-  mailboxEnabled: z.boolean(),
-  mailboxAudioId: z.string().nullable(),
-  mailboxMaxMessages: z.number().nullable(),
-  ...logLevelOutputFields,
-  lockedUntil: z
-    .string()
-    .nullable()
-    .describe(
-      'When an active login lock on this account (§5.5) expires, ISO 8601; null while unlocked.'
-    ),
-  mfa: mfaOut,
-  createdAt: z.string()
-});
+export const userOut = z
+  .object({
+    id: z.string(),
+    name: z.string(),
+    email: z.string().nullable().describe(EMAIL_DESCRIPTION),
+    role: z.enum(USER_ROLES),
+    extension: z.string().nullable().describe(EXTENSION_DESCRIPTION),
+    ringTimeoutS: z.number(),
+    dnd: z.boolean(),
+    findMe: findMeSchema,
+    callerIdDidId: z.string().nullable(),
+    clir: z.boolean().nullable(),
+    rejectAnonymous: z.boolean().nullable(),
+    recordCalls: z.boolean(),
+    notifyMissedCalls: z.boolean(),
+    mailboxEnabled: z.boolean(),
+    mailboxAudioId: z.string().nullable(),
+    mailboxMaxMessages: z.number().nullable(),
+    ...logLevelOutputFields,
+    lockedUntil: z
+      .string()
+      .nullable()
+      .describe(
+        'When an active login lock on this account (§5.5) expires, ISO 8601; null while unlocked.'
+      ),
+    mfa: mfaOut,
+    createdAt: z.string()
+  })
+  .meta({ id: 'User' });
 export type UserOut = z.infer<typeof userOut>;
 
 /** Assembles the wire shape of a user from its row and extension (§10.3); never the password hash. */

@@ -33,6 +33,7 @@ const apiStartedAt = processStartedAtIso();
 
 const lastGiveUpOut = z
   .object({ at: z.string(), reason: z.string() })
+  .meta({ id: 'MaintenanceGiveUp' })
   .nullable();
 
 // §10.3 "System": a user reads only the stack's version and its address; everything else, a
@@ -96,11 +97,13 @@ const outputSchema = z.object({
     ),
   skippedConfigRows: z
     .array(
-      z.object({
-        type: z.enum(SKIPPED_ROW_TYPES),
-        id: z.string(),
-        field: z.string()
-      })
+      z
+        .object({
+          type: z.enum(SKIPPED_ROW_TYPES),
+          id: z.string(),
+          field: z.string()
+        })
+        .meta({ id: 'SkippedConfigRow' })
     )
     .optional()
     .describe(

@@ -17,6 +17,12 @@ why the specified behaviour changed; the commit history, how.
   it apart, such as `ForwardTarget: user`, so API viewers list the twelve target kinds by name
   rather than as `#0` to `#11`, and generated clients name their types `ForwardTargetUser`,
   `ForwardTargetInputUser` and so on rather than `ForwardTargetOneOf3`.
+- The OpenAPI document names each resource's schema (`User`, `Device`, `OooRule`, `Settings`, …)
+  and the parts several operations share or a resource holds (`Scope`, `OpeningHours`,
+  `DeviceKey`, `ContactPhone`, `TrunkHostInput`, …), a list's page (`UserPage`), a write's result (`UserWriteResult`)
+  and every other result (`SystemInfoResult`), and refers to them wherever they appear, so a
+  generated client has one `User` type rather than one per operation and no type named after a
+  route and a status code, such as `UsersList200ResponseItemsInner`.
 
 ## [0.11.1] - 2026-11-20
 

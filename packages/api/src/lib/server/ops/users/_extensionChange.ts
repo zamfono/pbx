@@ -14,10 +14,12 @@ import {
 } from './_extensions.js';
 
 /** A device whose SIP username an extension rename moved, as `users.update` reports it (§9.3). */
-export const affectedDevice = z.object({
-  id: z.string(),
-  sipUsername: z.string()
-});
+export const affectedDevice = z
+  .object({
+    id: z.string(),
+    sipUsername: z.string()
+  })
+  .meta({ id: 'AffectedDevice' });
 export type AffectedDevice = z.infer<typeof affectedDevice>;
 
 /** A user's extension going from `from` to `to`, `null` for none; a removal carries the BLF keys

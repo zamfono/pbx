@@ -97,7 +97,8 @@ export const hostOut = z
         'Why system.reboot is refused: the stack would not start again after it.'
       )
   })
-  .or(z.object({ unavailable: z.string() }))
+  .meta({ title: 'HostStatus' })
+  .or(z.object({ unavailable: z.string() }).meta({ title: 'HostUnavailable' }))
   .optional()
   .describe(
     'The host the stack runs on (§6.3 "Host control"), present only where .env sets HOST_CONTROL=true; unavailable says why the host agent could not be read.'

@@ -18,6 +18,19 @@ const CONFIRM_SCHEMA: JsonSchema = {
   description: CONFIRM_DESCRIPTION
 };
 
+/**
+ * `schema` as the root of a published schema: a copy without its name (`.meta({ id })`), which a
+ * JSON Schema export writes out in full, where the named schema itself would be a bare `$ref`. A
+ * transport reads a root's own fields: REST its body's and query's, an MCP client its tool's
+ * `properties`. Copied with its own definition, since a copy without one inherits the name.
+ */
+export function unnamedRoot<T extends z.ZodType>(schema: T): T {
+  const copy = z.core.clone<T>(schema, schema.def);
+  return schema.description === undefined
+    ? copy
+    : copy.describe(schema.description);
+}
+
 /** `schema` with `exclude`d property names dropped from `properties` and `required`. */
 export function withoutFields(
   schema: JsonSchema,
@@ -49,7 +62,7 @@ export function withoutFields(
  * such a field is exported as an unconstrained value.
  */
 export function inputJsonSchema(op: ErasedOperation): JsonSchema {
-  return z.toJSONSchema(op.input, {
+  return z.toJSONSchema(unnamedRoot(op.input), {
     io: 'input',
     unrepresentable: 'any'
   });

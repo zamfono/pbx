@@ -36,67 +36,69 @@ export type SettingsColumns = Updateable<DB['settings']>;
  * `ringotelOrgId` and `ringotelBranchId` included, except the `*_pending` state columns. A 🔒
  * secret is never returned: its read-only `<name>Set` says whether one is stored (§10.3).
  */
-export const settingsWire = z.object({
-  companyName: z.string(),
-  mainDidId: z.string(),
-  country: z.string(),
-  timezone: z.string().nullable(),
-  language: z.enum(LANGUAGES),
-  promptVoice: z.enum(PROMPT_VOICES),
-  smtpHost: z.string().nullable(),
-  smtpPort: z.number(),
-  smtpSecurity: z.enum(SMTP_SECURITIES),
-  smtpUser: z.string().nullable(),
-  smtpPasswordSet: z.boolean(),
-  mailFrom: z.string().nullable(),
-  smtpCheckIntervalS: z.number().nullable(),
-  extLength: z.number(),
-  emergencyNumbers: emergencyNumbersSchema,
-  featureCodes: featureCodesSchema,
-  fallbackTarget: targetSpecSchema.nullable(),
-  maxForwardHops: z.number(),
-  codecs: codecsSchema,
-  clir: z.boolean(),
-  rejectAnonymous: z.boolean(),
-  holdMohAudioId: z.string().nullable(),
-  voicemailMaxS: z.number(),
-  parkingTimeoutS: z.number(),
-  callLogLevel: z.enum(CALL_LOG_LEVELS),
-  recordingRetentionDays: z.number().nullable(),
-  softDeleteRetentionDays: z.number().nullable(),
-  auditRetentionDays: z.number().nullable(),
-  sipBanFailures: z.number(),
-  sipBanWindowS: z.number(),
-  sipBanSuccessExemptS: z.number(),
-  sipBanLookbackS: z.number(),
-  sipBanSteps: sipBanStepsSchema,
-  backupCron: z.string(),
-  tlsReloadHour: z.number().nullable(),
-  autoUpdate: z.boolean(),
-  hostUpdates: z
-    .boolean()
-    .nullable()
-    .optional()
-    .describe(
-      "Present only where .env sets HOST_CONTROL=true; null until the host's state was first read."
-    ),
-  autoReboot: z
-    .boolean()
-    .optional()
-    .describe('Present only where .env sets HOST_CONTROL=true.'),
-  mfaRequiredForAll: z.boolean(),
-  ssoProvider: z.enum(SSO_PROVIDERS).nullable(),
-  ssoLabel: z.string().nullable(),
-  ssoIssuer: z.string().nullable(),
-  ssoClientId: z.string().nullable(),
-  ssoTenantId: z.string().nullable(),
-  ssoAllowedDomain: z.string().nullable(),
-  ssoClientSecretSet: z.boolean(),
-  ringotelOrgId: z.string().nullable(),
-  ringotelBranchId: z.string().nullable(),
-  ringotelMaxRegs: z.number(),
-  ringotelApiTokenSet: z.boolean()
-});
+export const settingsWire = z
+  .object({
+    companyName: z.string(),
+    mainDidId: z.string(),
+    country: z.string(),
+    timezone: z.string().nullable(),
+    language: z.enum(LANGUAGES),
+    promptVoice: z.enum(PROMPT_VOICES),
+    smtpHost: z.string().nullable(),
+    smtpPort: z.number(),
+    smtpSecurity: z.enum(SMTP_SECURITIES),
+    smtpUser: z.string().nullable(),
+    smtpPasswordSet: z.boolean(),
+    mailFrom: z.string().nullable(),
+    smtpCheckIntervalS: z.number().nullable(),
+    extLength: z.number(),
+    emergencyNumbers: emergencyNumbersSchema,
+    featureCodes: featureCodesSchema,
+    fallbackTarget: targetSpecSchema.nullable(),
+    maxForwardHops: z.number(),
+    codecs: codecsSchema,
+    clir: z.boolean(),
+    rejectAnonymous: z.boolean(),
+    holdMohAudioId: z.string().nullable(),
+    voicemailMaxS: z.number(),
+    parkingTimeoutS: z.number(),
+    callLogLevel: z.enum(CALL_LOG_LEVELS),
+    recordingRetentionDays: z.number().nullable(),
+    softDeleteRetentionDays: z.number().nullable(),
+    auditRetentionDays: z.number().nullable(),
+    sipBanFailures: z.number(),
+    sipBanWindowS: z.number(),
+    sipBanSuccessExemptS: z.number(),
+    sipBanLookbackS: z.number(),
+    sipBanSteps: sipBanStepsSchema,
+    backupCron: z.string(),
+    tlsReloadHour: z.number().nullable(),
+    autoUpdate: z.boolean(),
+    hostUpdates: z
+      .boolean()
+      .nullable()
+      .optional()
+      .describe(
+        "Present only where .env sets HOST_CONTROL=true; null until the host's state was first read."
+      ),
+    autoReboot: z
+      .boolean()
+      .optional()
+      .describe('Present only where .env sets HOST_CONTROL=true.'),
+    mfaRequiredForAll: z.boolean(),
+    ssoProvider: z.enum(SSO_PROVIDERS).nullable(),
+    ssoLabel: z.string().nullable(),
+    ssoIssuer: z.string().nullable(),
+    ssoClientId: z.string().nullable(),
+    ssoTenantId: z.string().nullable(),
+    ssoAllowedDomain: z.string().nullable(),
+    ssoClientSecretSet: z.boolean(),
+    ringotelOrgId: z.string().nullable(),
+    ringotelBranchId: z.string().nullable(),
+    ringotelMaxRegs: z.number(),
+    ringotelApiTokenSet: z.boolean()
+  })
+  .meta({ id: 'Settings' });
 export type SettingsWire = z.infer<typeof settingsWire>;
 
 /** Fields only an owner may write (👑, §11.4); every other writable field is admin's. */

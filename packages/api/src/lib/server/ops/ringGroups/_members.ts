@@ -11,7 +11,9 @@ import { requireUserExtension } from '../users/_extensions.js';
 import { liveUser } from '../users/_shared.js';
 
 /** A ring group's member as a read returns it: the member and its place in the ring order. */
-export const ringGroupMemberOut = memberSchema.extend({ position: z.number() });
+export const ringGroupMemberOut = memberSchema
+  .extend({ position: z.number() })
+  .meta({ id: 'RingGroupMember' });
 export type RingGroupMemberOut = z.infer<typeof ringGroupMemberOut>;
 
 /** One `ring_group_members` row as a member spec; the table's own CHECK keeps exactly one of `userId`/`userGroupId` set. */
