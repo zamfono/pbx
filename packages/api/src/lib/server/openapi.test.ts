@@ -258,6 +258,19 @@ describe('the OpenAPI document groups and names what it holds (§10.3)', () => {
     expect(missing).toEqual([]);
   });
 
+  it('titles each option of a union by the value that tells it apart', () => {
+    const target = document.components.schemas.ForwardTargetInput as {
+      oneOf: { title?: string; $ref?: string }[];
+    };
+    expect(target.oneOf[0]?.title).toBe('ForwardTargetInput: user');
+    expect(target.oneOf.find(option => option.$ref)?.$ref).toBe(
+      '#/components/schemas/ExternalTargetInput'
+    );
+    expect(document.components.schemas.ExternalTargetInput?.title).toBe(
+      'ForwardTargetInput: external'
+    );
+  });
+
   it('names every component schema, none an anonymous `__schema`', () => {
     expect(
       Object.keys(document.components.schemas).filter(name =>

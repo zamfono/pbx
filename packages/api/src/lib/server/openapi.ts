@@ -12,6 +12,7 @@ import {
   type Parameter
 } from './openapiRouteFields.js';
 import { API_CONTACT, API_DESCRIPTION, API_DOCS, TAGS } from './openapiTags.js';
+import { titleVariants } from './openapiTitles.js';
 import { offered } from './ops/gates.js';
 import {
   outputJsonSchema,
@@ -260,6 +261,7 @@ export function buildOpenApiDocument(stack: StackOffer): OpenApiDocument {
     }
     methods[route.method.toLowerCase()] = operationFor(route, lifted);
   }
+  titleVariants(paths, lifted);
   return {
     openapi: OPENAPI_VERSION,
     info: {
