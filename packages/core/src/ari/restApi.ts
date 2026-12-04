@@ -1,5 +1,5 @@
 /**
- * The REST surface Asterisk 22's ARI offers, as the promise-returning namespaces `AriClient`
+ * The REST surface Asterisk 24's ARI offers, as the promise-returning namespaces `AriClient`
  * exposes (§3, §9.2). Each wrapper maps one call onto its ARI method and path; the HTTP itself is
  * `restTransport.ts`'s.
  */

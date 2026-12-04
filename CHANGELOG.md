@@ -13,6 +13,9 @@ why the specified behaviour changed; the commit history, how.
 
 ### Changed
 
+- The Asterisk image installs Asterisk 24.0.0, Asterisk's new long-term-support release, in
+  place of 22.10.1, supported upstream until October 2030. The stack's configuration is
+  unchanged.
 - The OpenAPI document titles each option of a union by the union's name and the value that tells
   it apart, such as `ForwardTarget: user`, so API viewers list the twelve target kinds by name
   rather than as `#0` to `#11`, and generated clients name their types `ForwardTargetUser`,

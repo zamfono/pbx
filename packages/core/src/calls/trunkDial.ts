@@ -73,7 +73,7 @@ function causeToSipStatus(cause: number): number {
 
 /**
  * The final response a trunk attempt's `ChannelDestroyed` stands for (§9.4 "Route fallthrough").
- * Asterisk 22 carries the SIP response chan_pjsip received as the event's `tech_cause`; its Q.850
+ * Asterisk 24 carries the SIP response chan_pjsip received as the event's `tech_cause`; its Q.850
  * `cause` alone cannot be read back, since chan_pjsip maps 401, 403, 407 and 603 all to 21, "Call
  * rejected". A channel that ended on no SIP response (hung up here, or by a transport failure
  * Asterisk records no code for) falls back to translating the Q.850 cause.

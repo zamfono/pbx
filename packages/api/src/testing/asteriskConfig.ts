@@ -1,5 +1,5 @@
 /**
- * Generated config read back the way Asterisk 22's parser (main/config.c) reads it, so a test
+ * Generated config read back the way Asterisk 24's parser (main/config.c) reads it, so a test
  * sees what Asterisk would load rather than what the renderer wrote.
  */
 

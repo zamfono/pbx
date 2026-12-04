@@ -1,6 +1,6 @@
 # Zamfono
 
-A cloud PBX for small businesses, 5–20 users. Asterisk 22 carries the media and signalling; a
+A cloud PBX for small businesses, 5–20 users. Asterisk 24 carries the media and signalling; a
 Node.js control plane drives every call decision over ARI and serves the configuration API. The
 whole thing is one Docker Compose stack with one SQLite database.
 

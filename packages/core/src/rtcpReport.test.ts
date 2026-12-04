@@ -4,7 +4,7 @@ import { parseRtcpReport } from './rtcpReport.js';
 import { rtcpPayload } from './testing/rtcpPayload.js';
 
 describe('parseRtcpReport (§7 level qos)', () => {
-  it('reads a sender report exactly as Asterisk 22 renders it', () => {
+  it('reads a sender report exactly as Asterisk 24 renders it', () => {
     // A sender report Asterisk sent, byte for byte as `rtcp_report_to_json` and
     // `ast_json_dump_string` produce it.
     const payload =

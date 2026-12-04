@@ -1,7 +1,7 @@
 /**
  * The audio a voice bot sends, played into the call at its own pace (§9.4 "WebSocket targets"):
  * a bot sends faster than real time, so its audio is queued and sent one 20 ms frame per tick,
- * as Asterisk expects it, and silence on a tick with nothing queued: Asterisk 22's AudioSocket
+ * as Asterisk expects it, and silence on a tick with nothing queued: Asterisk 24's AudioSocket
  * channel waits for the next message with the channel locked, so a stream that goes quiet would
  * hold it, and every bridge and ARI request touching it, until the bot spoke again. A marker the bot sets (Twilio's `mark`, Vonage's `notify`) waits
  * in the queue behind the audio sent before it and is echoed once that has been sent; one set

@@ -1,6 +1,6 @@
 /**
  * How an outbound trunk attempt's provisional responses reach the core (§9.4 "Route
- * fallthrough"), as Asterisk 22 exposes them for a channel ARI originated: a `180 Ringing` moves
+ * fallthrough"), as Asterisk 24 exposes them for a channel ARI originated: a `180 Ringing` moves
  * the channel to `Ringing` and raises a `Dial` event whose `dialstatus` is `RINGING`; a `183
  * Session Progress` leaves the channel `Down` and raises only the `Dial` event, `PROGRESS`; a
  * `100 Trying` changes nothing ARI reports, and shows only in the channel's hangup-cause hash,

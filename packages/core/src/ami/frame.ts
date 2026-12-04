@@ -4,7 +4,7 @@ const FRAME_SEPARATOR = '\r\n\r\n';
 const LINE_SEPARATOR = '\r\n';
 const HEADER_SEPARATOR = ': ';
 
-// The fields Asterisk 22 writes in every security event (`security_events.c`).
+// The fields Asterisk 24 writes in every security event (`security_events.c`).
 const SECURITY_EVENT_FIELDS = [
   'EventTV',
   'Severity',

@@ -11,7 +11,7 @@ type Registration = {
 };
 
 /**
- * An `InvalidAccountID` security event as Asterisk 22 writes it to AMI (`security_events.c`):
+ * An `InvalidAccountID` security event as Asterisk 24 writes it to AMI (`security_events.c`):
  * its fields in order, each value unescaped, so an `accountId` holding CR/LF stands in it as it is.
  */
 export function invalidAccountIdText(

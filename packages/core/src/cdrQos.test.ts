@@ -162,7 +162,7 @@ describe('QosRows (§7 level qos)', () => {
     ]);
   });
 
-  it('reads the exact variable Asterisk 22 sets, fields it does not read included', async () => {
+  it('reads the exact variable Asterisk 24 sets, fields it does not read included', async () => {
     const qos = new QosRows(db, holding([]), noopLogger);
     const call = await openCall(db);
     qos.note(call);
@@ -251,7 +251,7 @@ describe('QosRows (§7 level qos)', () => {
     const call = await openCall(db);
     qos.note(call);
 
-    // What Asterisk 22 sets on a leg no RTP packet reached: every count 0, and one packet
+    // What Asterisk 24 sets on a leg no RTP packet reached: every count 0, and one packet
     // "missed" out of none received.
     await qos.channelEnded(
       ended(

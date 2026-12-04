@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { sipToHangupCause } from './releaseCause.js';
 
-// chan_pjsip's `hangup_cause2sip()` (Asterisk 22, channels/chan_pjsip.c): the SIP final response
+// chan_pjsip's `hangup_cause2sip()` (Asterisk 24, channels/chan_pjsip.c): the SIP final response
 // each Q.850 cause goes out as; any other cause yields 0, which `ast_sip_session_terminate()`
 // sends as 603.
 const CHAN_PJSIP_CAUSE_TO_SIP: Readonly<Record<number, number>> = {

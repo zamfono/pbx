@@ -1,5 +1,5 @@
 // Test-only: the RTCP report payloads res_hep_rtcp mirrors over HEP (§7 level `qos`), rendered
-// the way Asterisk 22's `rtcp_report_to_json` (main/rtp_engine.c) and `ast_json_dump_string` do:
+// the way Asterisk 24's `rtcp_report_to_json` (main/rtp_engine.c) and `ast_json_dump_string` do:
 // compact JSON in the key order Asterisk packs, `lsr` and the NTP timestamps as strings, a
 // receiver report's `sender_information` null.
 

@@ -105,7 +105,7 @@ function ringingLeg(
 }
 
 /** `cause` is a Q.850 hangup cause, as ARI's real `ChannelDestroyed` carries it, and `techCause`
- * the SIP response Asterisk 22 adds as `tech_cause` when the channel ended on one. */
+ * the SIP response Asterisk 24 adds as `tech_cause` when the channel ended on one. */
 function emitDestroyed(
   fakeAri: FakeAri,
   channelId: string,
@@ -991,7 +991,7 @@ describe('outbound dialing', () => {
 
     const { call, finished } = await startDial('+498912345');
     const leg = await ringingLeg(call);
-    // Asterisk 22 reports a 183 only as a `Dial` event on the originated channel.
+    // Asterisk 24 reports a 183 only as a `Dial` event on the originated channel.
     emitDialStatus(fakeAri, leg.channelId, 'PROGRESS');
     await vi.advanceTimersByTimeAsync(ATTEMPT_NO_RESPONSE_MS + 300);
     emitState(fakeAri, leg.channelId, 'Up');

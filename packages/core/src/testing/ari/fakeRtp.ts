@@ -1,7 +1,7 @@
 /**
  * A realistic `RTPAUDIOQOS` channel variable (§7 level `qos`), for the fake ARI server and the
  * tests that stand in for the one Asterisk sets on a channel as it hangs up. The default is what
- * Asterisk 22 writes for a leg some twenty seconds into a G.711 call with RTCP flowing both ways,
+ * Asterisk 24 writes for a leg some twenty seconds into a G.711 call with RTCP flowing both ways,
  * in `ast_rtp_instance_get_quality`'s own format: counts as integers, jitter and round trip in
  * seconds with six decimals, and the fields nothing reads (SSRCs, MES) alongside the ones the
  * summary does, so a parser that picks the wrong field meets the string it would on a real stack.

@@ -32,7 +32,7 @@ type AriClientOptions = {
 
 /**
  * Thin ARI client: connects to the events WebSocket and re-emits every frame as `'event'`,
- * and exposes the REST surface Asterisk 22's ARI offers as promise-returning namespaces.
+ * and exposes the REST surface Asterisk 24's ARI offers as promise-returning namespaces.
  */
 export class AriClient extends EventEmitter {
   readonly channels: ChannelsApi;
