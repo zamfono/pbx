@@ -11,6 +11,8 @@ why the specified behaviour changed; the commit history, how.
 
 ## [Unreleased]
 
+## [0.11.2] - 2026-12-04
+
 ### Changed
 
 - The Asterisk image installs Asterisk 24.0.0, Asterisk's new long-term-support release, in
@@ -1503,7 +1505,8 @@ The first 0.2 release; its `v0.2.0` tag was never published.
 
 The first tagged version, before any deployment.
 
-[Unreleased]: https://github.com/zamfono/pbx/compare/v0.11.1...HEAD
+[Unreleased]: https://github.com/zamfono/pbx/compare/v0.11.2...HEAD
+[0.11.2]: https://github.com/zamfono/pbx/compare/v0.11.1...v0.11.2
 [0.11.1]: https://github.com/zamfono/pbx/compare/v0.11.0...v0.11.1
 [0.11.0]: https://github.com/zamfono/pbx/compare/v0.10.2...v0.11.0
 [0.10.2]: https://github.com/zamfono/pbx/compare/v0.10.1...v0.10.2
