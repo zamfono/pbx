@@ -120,8 +120,15 @@ export function createRingotelClient(
         }
         throw cause;
       });
-      const body = (await response.json()) as RingotelRpcResponse<T>;
-      const refused = refusal(response, body);
+      // A proxy or an outage page answers HTML, not JSON: a refusal naming the HTTP status, which
+      // the caller receives as a 502, not a SyntaxError surfacing as a bare internal error.
+      const body = (await response
+        .json()
+        .catch(() => null)) as RingotelRpcResponse<T> | null;
+      const refused =
+        body === null
+          ? `HTTP ${response.status}, not a JSON reply`
+          : refusal(response, body);
       log.info(
         { method, ms: Date.now() - started, refused: refused ?? undefined },
         refused === null ? 'ringotel: call answered' : 'ringotel: call refused'
@@ -129,7 +136,7 @@ export function createRingotelClient(
       if (refused !== null) {
         throw new RingotelError(method, refused);
       }
-      return body.result as T;
+      return body?.result as T;
     }
   };
 }

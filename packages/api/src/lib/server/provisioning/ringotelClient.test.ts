@@ -159,6 +159,37 @@ describe('createRingotelClient', () => {
     );
   });
 
+  it('refuses a reply that is not JSON, such as an HTML error page, with its HTTP status', async () => {
+    const keyring = testKeyring();
+    const fetchImpl = (() =>
+      Promise.resolve(
+        new Response(
+          '<html><head><title>502 Bad Gateway</title></head></html>',
+          {
+            status: 502,
+            headers: { 'content-type': 'text/html' }
+          }
+        )
+      )) as typeof fetch;
+    const client = createRingotelClient(
+      {
+        ringotelApiTokenEnc: encrypt(
+          keyring,
+          'settings.ringotelApiTokenEnc',
+          API_TOKEN
+        )
+      },
+      keyring,
+      fetchImpl
+    );
+
+    const call = client.call('getUsers', {});
+    await expect(call).rejects.toBeInstanceOf(RingotelError);
+    await expect(call).rejects.toThrow(
+      /'getUsers' failed: HTTP 502, not a JSON reply/u
+    );
+  });
+
   it('aborts a request that outlives the timeout', async () => {
     const keyring = testKeyring();
     // Answers only once the request is aborted, so the call can end only through the timeout.

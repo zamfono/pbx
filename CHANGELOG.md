@@ -27,6 +27,12 @@ why the specified behaviour changed; the commit history, how.
   generated client has one `User` type rather than one per operation and no type named after a
   route and a status code, such as `UsersList200ResponseItemsInner`.
 
+### Fixed
+
+- A Ringotel reply that is not JSON, such as an HTML error page from a proxy or during an outage,
+  is reported as a Ringotel failure (502) naming the HTTP status, where it surfaced as a bare
+  internal error.
+
 ## [0.11.1] - 2026-11-20
 
 ### Changed
