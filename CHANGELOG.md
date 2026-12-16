@@ -14,8 +14,9 @@ why the specified behaviour changed; the commit history, how.
 ### Changed
 
 - `api` and `core` take the current releases of their dependencies, among them
-  @modelcontextprotocol/server 2.5.0, @sveltejs/kit 3.5.2, nodemailer 10.6.5 and ws 8.23.1, past
-  ws's advisory GHSA-37g9-w4hg-h9qr (memory exhaustion through automatic pong replies).
+  @modelcontextprotocol/server 2.5.0, @sveltejs/kit 3.5.2, nodemailer 10.6.5 and ws 8.23.2, past
+  three advisories against ws that let a client exhaust the memory of `api` or `core` or crash
+  them: GHSA-37g9-w4hg-h9qr, GHSA-rx28-c24h-x234 and GHSA-w7p6-25gg-jppr.
 - The images build on the current Debian 13, Node.js 26 and Caddy 2.11.9 base images.
 
 ## [0.11.3] - 2026-12-16
