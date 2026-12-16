@@ -150,24 +150,25 @@
     {#snippet cell(row, key)}
       {@const status = statusOf(row)}
       {#if key === 'name'}
-        <span class="strong" class:struck={status !== 'active'}>{row.name}</span
-        >
+        <span class="strong" class:struck={status !== 'active'}>
+          {row.name}
+        </span>
       {:else if key === 'status'}
-        <Badge tone={TONE[status]} dot
-          >{t(`people.tokens.status.${status}`)}</Badge
-        >
+        <Badge tone={TONE[status]} dot>
+          {t(`people.tokens.status.${status}`)}
+        </Badge>
       {:else if key === 'expires'}
-        <span class="small" class:muted={row.expiresAt === null}
-          >{row.expiresAt === null
+        <span class="small" class:muted={row.expiresAt === null}>
+          {row.expiresAt === null
             ? t('common.never')
-            : formatDate(row.expiresAt)}</span
-        >
+            : formatDate(row.expiresAt)}
+        </span>
       {:else if key === 'used'}
-        <span class="small muted"
-          >{row.lastUsedAt === null
+        <span class="small muted">
+          {row.lastUsedAt === null
             ? t('people.tokens.neverUsed')
-            : formatRelative(row.lastUsedAt)}</span
-        >
+            : formatRelative(row.lastUsedAt)}
+        </span>
       {:else if key === 'created'}
         <span class="small muted">{formatDate(row.createdAt)}</span>
       {:else if key === 'id'}
@@ -262,12 +263,12 @@
     {#if errors._}<p class="form-error" role="alert">{errors._}</p>{/if}
   </div>
   {#snippet footer()}
-    <Button variant="ghost" onclick={() => (creating = false)}
-      >{t('common.cancel')}</Button
-    >
-    <Button variant="primary" op="personalAccessTokens.create" onclick={create}
-      >{t('common.create')}</Button
-    >
+    <Button variant="ghost" onclick={() => (creating = false)}>
+      {t('common.cancel')}
+    </Button>
+    <Button variant="primary" op="personalAccessTokens.create" onclick={create}>
+      {t('common.create')}
+    </Button>
   {/snippet}
 </Drawer>
 
@@ -287,9 +288,9 @@
     </div>
   {/if}
   {#snippet footer()}
-    <Button variant="primary" onclick={() => (created = null)}
-      >{t('people.done')}</Button
-    >
+    <Button variant="primary" onclick={() => (created = null)}>
+      {t('people.done')}
+    </Button>
   {/snippet}
 </Dialog>
 

@@ -42,9 +42,9 @@
     <div class="titles">
       <h3><a href={href(`/trunks/${trunk.id}`)}>{trunk.name}</a></h3>
       <div class="badges">
-        {#if trunk.emergency}<Badge tone="danger" icon={Siren}
-            >{t('trunks.emergencyBadge')}</Badge
-          >{/if}
+        {#if trunk.emergency}<Badge tone="danger" icon={Siren}>
+            {t('trunks.emergencyBadge')}
+          </Badge>{/if}
         <Badge>{t(`trunks.authMode.${trunk.authMode}`)}</Badge>
         <Badge
           tone={trunk.transport === 'tls' ? 'ok' : 'neutral'}
@@ -63,9 +63,9 @@
     {#each trunk.hosts as host, index (index)}
       <li>
         <span class="mono truncate">{hostLabel(host)}</span>
-        {#if host.direction !== 'both'}<span class="direction"
-            >{t(`trunks.direction.${host.direction}`)}</span
-          >{/if}
+        {#if host.direction !== 'both'}<span class="direction">
+            {t(`trunks.direction.${host.direction}`)}
+          </span>{/if}
       </li>
     {/each}
   </ul>
@@ -107,12 +107,14 @@
         icon={RefreshCw}
         loading={busy}
         op="trunks.reregister"
-        onclick={reregister}>{t('trunks.reregister')}</Button
+        onclick={reregister}
       >
+        {t('trunks.reregister')}
+      </Button>
     {/if}
-    <Button size="sm" variant="secondary" href={href(`/trunks/${trunk.id}`)}
-      >{t('trunks.open')}</Button
-    >
+    <Button size="sm" variant="secondary" href={href(`/trunks/${trunk.id}`)}>
+      {t('trunks.open')}
+    </Button>
   </footer>
 </article>
 

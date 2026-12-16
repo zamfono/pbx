@@ -11,6 +11,12 @@ why the specified behaviour changed; the commit history, how.
 
 ## [Unreleased]
 
+### Changed
+
+- `api` and `core` take the current releases of their dependencies, among them
+  @modelcontextprotocol/server 2.5.0, @sveltejs/kit 3.5.2, nodemailer 10.6.5 and ws 8.23.1, past
+  ws's advisory GHSA-37g9-w4hg-h9qr (memory exhaustion through automatic pong replies).
+
 ## [0.11.3] - 2026-12-16
 
 ### Added

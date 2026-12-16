@@ -148,9 +148,9 @@
   {#if error}<p class="form-error" role="alert">{error}</p>{/if}
   <div class="row actions">
     {#if keys.length > 0}
-      <Button size="sm" variant="ghost" onclick={() => (keys = [])}
-        >{t('people.blf.reset')}</Button
-      >
+      <Button size="sm" variant="ghost" onclick={() => (keys = [])}>
+        {t('people.blf.reset')}
+      </Button>
     {/if}
     <span class="grow"></span>
     {#if dirty}
@@ -158,8 +158,9 @@
         size="sm"
         variant="ghost"
         onclick={() => ((keys = [...base]), (error = null))}
-        >{t('people.discard')}</Button
       >
+        {t('people.discard')}
+      </Button>
     {/if}
     <Button
       size="sm"
@@ -167,8 +168,10 @@
       op="devices.setBlf"
       loading={saving}
       disabled={!dirty}
-      onclick={save}>{t('common.save')}</Button
+      onclick={save}
     >
+      {t('common.save')}
+    </Button>
   </div>
 </div>
 

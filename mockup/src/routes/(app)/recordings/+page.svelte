@@ -128,8 +128,9 @@
           variant="ghost"
           iconRight={ExternalLink}
           href={href(`/history/${selected.callId}`)}
-          >{t('calls.rec.openCall')}</Button
         >
+          {t('calls.rec.openCall')}
+        </Button>
       </div>
       {#key selected.id}
         <AudioPlayer
@@ -157,16 +158,16 @@
     {#snippet cell(row, key)}
       {#if key === 'when'}
         <span class="stack" style="--gap: 0">
-          <span class="strong nums" class:playing={selected?.id === row.id}
-            >{formatTime(row.createdAt)}</span
-          >
+          <span class="strong nums" class:playing={selected?.id === row.id}>
+            {formatTime(row.createdAt)}
+          </span>
           <span class="xs muted">{formatDate(row.createdAt)}</span>
         </span>
       {:else if key === 'user'}
         <span class="row nowrap">
-          {#if selected?.id === row.id}<span class="now"
-              ><Disc3 size={14} /></span
-            >{/if}
+          {#if selected?.id === row.id}<span class="now">
+              <Disc3 size={14} />
+            </span>{/if}
           <PartyLabel
             who={{
               name: userName(row),

@@ -114,20 +114,23 @@
   <header>
     <span
       class="pos nums"
-      aria-label={t('outboundRoutes.position', { position })}>{position}</span
+      aria-label={t('outboundRoutes.position', { position })}
     >
+      {position}
+    </span>
     <div class="titles">
       <p class="summary">{summary}</p>
       <div class="badges">
-        {#if catchAll}<Badge tone="primary"
-            >{t('outboundRoutes.catchAll')}</Badge
-          >{/if}
-        {#if route.id === undefined}<Badge tone="lime"
-            >{t('outboundRoutes.new')}</Badge
-          >{/if}
+        {#if catchAll}<Badge tone="primary">
+            {t('outboundRoutes.catchAll')}
+          </Badge>{/if}
+        {#if route.id === undefined}<Badge tone="lime">
+            {t('outboundRoutes.new')}
+          </Badge>{/if}
         {#if trunk}<TrunkStatus {trunk} since={false} />{/if}
-        {#if isExpert() && route.id}<code class="xs faint">{route.id}</code
-          >{/if}
+        {#if isExpert() && route.id}<code class="xs faint">
+            {route.id}
+          </code>{/if}
       </div>
     </div>
     <div class="tools">
@@ -157,9 +160,9 @@
 
   <div class="grid">
     <div class="cell">
-      <label class="label" for={`route-${route.key}-trunk`}
-        >{t('field.outboundRoute.trunkId')}</label
-      >
+      <label class="label" for={`route-${route.key}-trunk`}>
+        {t('field.outboundRoute.trunkId')}
+      </label>
       <Select
         id={`route-${route.key}-trunk`}
         value={route.trunkId}
@@ -169,9 +172,9 @@
       <p class="help">{t('field.outboundRoute.trunkId.help')}</p>
     </div>
     <div class="cell">
-      <label class="label" for={`route-${route.key}-callerId`}
-        >{t('field.outboundRoute.callerIdDidId')}</label
-      >
+      <label class="label" for={`route-${route.key}-callerId`}>
+        {t('field.outboundRoute.callerIdDidId')}
+      </label>
       <Select
         id={`route-${route.key}-callerId`}
         value={route.callerIdDidId ?? ''}
@@ -182,9 +185,9 @@
       <p class="help">{t('field.outboundRoute.callerIdDidId.help')}</p>
     </div>
     <div class="cell">
-      <label class="label" for={`route-${route.key}-members-add`}
-        >{t('field.outboundRoute.users')}</label
-      >
+      <label class="label" for={`route-${route.key}-members-add`}>
+        {t('field.outboundRoute.users')}
+      </label>
       {#if route.members.length === 0}<p class="everyone">
           {t('outboundRoutes.everyoneLong')}
         </p>{/if}
@@ -196,23 +199,23 @@
       />
     </div>
     <div class="cell">
-      <label class="label" for={`route-${route.key}-number`}
-        >{t('field.outboundRoute.numbers')}</label
-      >
+      <label class="label" for={`route-${route.key}-number`}>
+        {t('field.outboundRoute.numbers')}
+      </label>
       {#if route.numbers.length === 0}
         <p class="everyone">{t('outboundRoutes.anyNumberLong')}</p>
       {:else}
         <ul class="numbers">
           {#each route.numbers as entry (entry.number)}
             <li>
-              <span class="mono"
-                >{formatPhone(entry.number)}{entry.isPrefix ? '…' : ''}</span
-              >
-              <span class="xs muted"
-                >{entry.isPrefix
+              <span class="mono">
+                {formatPhone(entry.number)}{entry.isPrefix ? '…' : ''}
+              </span>
+              <span class="xs muted">
+                {entry.isPrefix
                   ? t('outboundRoutes.startsWith')
-                  : t('outboundRoutes.exactly')}</span
-              >
+                  : t('outboundRoutes.exactly')}
+              </span>
               <IconButton
                 icon={X}
                 size="sm"
@@ -244,8 +247,10 @@
           variant="soft"
           icon={Plus}
           disabled={typed.trim() === ''}
-          onclick={addNumber}>{t('common.add')}</Button
+          onclick={addNumber}
         >
+          {t('common.add')}
+        </Button>
       </div>
       <Switch
         size="sm"

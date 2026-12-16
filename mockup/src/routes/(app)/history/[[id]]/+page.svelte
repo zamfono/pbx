@@ -212,12 +212,12 @@
       bind:value={ringGroupId}
       options={options.group}
     />
-    {#if filtered}<Button variant="ghost" size="sm" onclick={reset}
-        >{t('calls.filter.reset')}</Button
-      >{/if}
-    <span class="count small muted"
-      >{t('calls.history.count', { count: rows.length })}</span
-    >
+    {#if filtered}<Button variant="ghost" size="sm" onclick={reset}>
+        {t('calls.filter.reset')}
+      </Button>{/if}
+    <span class="count small muted">
+      {t('calls.history.count', { count: rows.length })}
+    </span>
   </div>
 
   <DataTable
@@ -230,9 +230,9 @@
     {#snippet cell(row, key)}
       {#if key === 'when'}
         <span class="when">
-          <span class="dir"
-            ><Icon icon={DIRECTION_ICON[row.direction]} size={14} /></span
-          >
+          <span class="dir">
+            <Icon icon={DIRECTION_ICON[row.direction]} size={14} />
+          </span>
           <span class="stack" style="--gap: 0">
             <span class="strong nums">{formatTime(row.startedAt)}</span>
             <span class="xs muted">{formatDate(row.startedAt)}</span>
@@ -245,14 +245,14 @@
           <PartyLabel value={row.toUri} size={30} />
           {#if row.ringGroupId || row.answeredByUserId}
             <span class="route xs">
-              {#if row.ringGroupId}<span class="strong"
-                  >{ringGroupById(row.ringGroupId)?.name}</span
-                >{/if}
-              {#if row.answeredByUserId}<span class="muted"
-                  >{row.ringGroupId ? ' · ' : ''}{t('calls.answeredBy', {
+              {#if row.ringGroupId}<span class="strong">
+                  {ringGroupById(row.ringGroupId)?.name}
+                </span>{/if}
+              {#if row.answeredByUserId}<span class="muted">
+                  {row.ringGroupId ? ' · ' : ''}{t('calls.answeredBy', {
                     name: userById(row.answeredByUserId)?.name ?? '—'
-                  })}</span
-                >{/if}
+                  })}
+                </span>{/if}
             </span>
           {/if}
         </span>
@@ -260,8 +260,10 @@
         <span class="nums small nowrap">
           {#if recorded.has(row.id)}<span
               class="rec"
-              title={t('calls.recorded')}><Disc3 size={13} /></span
-            >{/if}
+              title={t('calls.recorded')}
+            >
+              <Disc3 size={13} />
+            </span>{/if}
           {row.answeredAt ? formatDuration(talkSeconds(row)) : '—'}
         </span>
       {:else if key === 'status'}

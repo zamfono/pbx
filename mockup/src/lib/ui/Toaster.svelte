@@ -33,9 +33,9 @@
             {#each item.refs as ref (ref.kind + ref.id)}
               {@const link = refHref(ref)}
               <li>
-                {#if link}<a href={link} onclick={() => dismissToast(item.id)}
-                    >{ref.label}</a
-                  >{:else}{ref.label}{/if}
+                {#if link}<a href={link} onclick={() => dismissToast(item.id)}>
+                    {ref.label}
+                  </a>{:else}{ref.label}{/if}
               </li>
             {/each}
           </ul>
@@ -49,15 +49,19 @@
           onclick={() => {
             action.run();
             dismissToast(item.id);
-          }}>{action.label}</button
+          }}
         >
+          {action.label}
+        </button>
       {/if}
       <button
         type="button"
         class="close"
         aria-label={t('common.close')}
-        onclick={() => dismissToast(item.id)}><X size={15} /></button
+        onclick={() => dismissToast(item.id)}
       >
+        <X size={15} />
+      </button>
     </div>
   {/each}
 </div>

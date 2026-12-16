@@ -152,11 +152,11 @@
       </p>
     {/if}
     <label class="field" for="transfer-target">
-      <span class="small strong"
-        >{mode === 'voicemail' && purpose === 'transfer'
+      <span class="small strong">
+        {mode === 'voicemail' && purpose === 'transfer'
           ? t('calls.transfer.mailboxOf')
-          : t('calls.transfer.target')}</span
-      >
+          : t('calls.transfer.target')}
+      </span>
       <TargetInput
         id="transfer-target"
         bind:value={target}

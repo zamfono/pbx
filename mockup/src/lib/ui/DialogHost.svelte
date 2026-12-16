@@ -23,13 +23,15 @@
       <p class="note"><TriangleAlert size={16} /> {dialog.note}</p>
     {/if}
     {#snippet footer()}
-      <Button variant="ghost" onclick={() => dialog.resolve(false)}
-        >{dialog.cancelLabel}</Button
-      >
+      <Button variant="ghost" onclick={() => dialog.resolve(false)}>
+        {dialog.cancelLabel}
+      </Button>
       <Button
         variant={dialog.tone === 'danger' ? 'danger' : 'primary'}
-        onclick={() => dialog.resolve(true)}>{dialog.confirmLabel}</Button
+        onclick={() => dialog.resolve(true)}
       >
+        {dialog.confirmLabel}
+      </Button>
     {/snippet}
   </Dialog>
 {/if}

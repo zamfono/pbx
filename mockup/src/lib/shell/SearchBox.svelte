@@ -157,9 +157,9 @@
                 {#if hit.kind === 'page'}
                   {@const Glyph = hit.page.icon}
                   <span class="icon"><Glyph size={15} /></span>
-                  <span class="grow truncate"
-                    ><strong>{t(hit.page.label)}</strong></span
-                  >
+                  <span class="grow truncate">
+                    <strong>{t(hit.page.label)}</strong>
+                  </span>
                   {#if hit.expert}<ExpertTag always />{/if}
                 {:else if hit.kind === 'field'}
                   <span class="icon"><SlidersHorizontal size={15} /></span>
@@ -177,11 +177,11 @@
                       />{:else}<BookUser size={15} />{/if}
                   </span>
                   <span class="grow truncate"><strong>{hit.name}</strong></span>
-                  {#if hit.detail}<span class="detail mono"
-                      >{hit.detail.startsWith('+')
+                  {#if hit.detail}<span class="detail mono">
+                      {hit.detail.startsWith('+')
                         ? formatPhone(hit.detail)
-                        : hit.detail}</span
-                    >{/if}
+                        : hit.detail}
+                    </span>{/if}
                 {/if}
               </button>
             </li>

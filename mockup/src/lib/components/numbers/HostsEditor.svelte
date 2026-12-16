@@ -124,12 +124,12 @@
         </div>
         {#if index === registrarIndex || host.port !== null}
           <div class="notes">
-            {#if index === registrarIndex}<Badge tone="primary"
-                >{t('trunks.registrar')}</Badge
-              >{/if}
-            {#if host.port !== null}<span class="warn"
-                >{t('trunks.portWarning')}</span
-              >{/if}
+            {#if index === registrarIndex}<Badge tone="primary">
+                {t('trunks.registrar')}
+              </Badge>{/if}
+            {#if host.port !== null}<span class="warn">
+                {t('trunks.portWarning')}
+              </span>{/if}
           </div>
         {/if}
       </li>

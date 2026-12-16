@@ -118,16 +118,18 @@
         icon={Plus}
         op="dids.create"
         onclick={() => (editingNumber = { did: null })}
-        >{t('numbers.add')}</Button
       >
+        {t('numbers.add')}
+      </Button>
     {:else}
       <Button
         variant="primary"
         icon={Plus}
         op="didBlocks.create"
         onclick={() => (editingBlock = { block: null })}
-        >{t('numbers.addBlock')}</Button
       >
+        {t('numbers.addBlock')}
+      </Button>
     {/if}
   {/snippet}
 </PageHeader>
@@ -141,13 +143,16 @@
         type="button"
         class="main-value mono"
         onclick={() => (editingNumber = { did: mainDid })}
-        >{formatPhone(mainDid.number)}</button
       >
+        {formatPhone(mainDid.number)}
+      </button>
       <span class="main-meta">
         {#if mainDid.label}<span>{mainDid.label}</span><span
             class="sep"
-            aria-hidden="true">·</span
-          >{/if}
+            aria-hidden="true"
+          >
+            ·
+          </span>{/if}
         <ArrowRight size={14} />
         <ForwardTargetLabel target={mainDid.target} />
       </span>
@@ -192,19 +197,20 @@
         {@const routeCount = callerIdRoutes(row.id)}
         <span class="number-cell">
           <span class="mono strong">{formatPhone(row.number)}</span>
-          {#if row.id === mainDidId}<Badge tone="primary" icon={Star}
-              >{t('numbers.mainBadge')}</Badge
-            >{/if}
+          {#if row.id === mainDidId}<Badge tone="primary" icon={Star}>
+              {t('numbers.mainBadge')}
+            </Badge>{/if}
           {#if users.length > 0}
-            <Badge tone="info" title={users.join(', ')}
-              >{t('numbers.callerIdOf', { count: users.length })}</Badge
-            >
+            <Badge tone="info" title={users.join(', ')}>
+              {t('numbers.callerIdOf', { count: users.length })}
+            </Badge>
           {/if}
-          {#if routeCount > 0}<Badge tone="info"
-              >{t('numbers.callerIdOfRoutes', { count: routeCount })}</Badge
-            >{/if}
-          {#if !isNumeric(row.number)}<Badge>{t('numbers.verbatim')}</Badge
-            >{/if}
+          {#if routeCount > 0}<Badge tone="info">
+              {t('numbers.callerIdOfRoutes', { count: routeCount })}
+            </Badge>{/if}
+          {#if !isNumeric(row.number)}<Badge>
+              {t('numbers.verbatim')}
+            </Badge>{/if}
         </span>
       {:else if key === 'label'}
         <span class="muted">{row.label ?? '—'}</span>
@@ -217,8 +223,9 @@
             class="small"
             href={href('/numbers/blocks')}
             onclick={event => event.stopPropagation()}
-            >{block.label ?? blockPattern(block)}</a
           >
+            {block.label ?? blockPattern(block)}
+          </a>
         {:else}
           <span class="faint">—</span>
         {/if}
@@ -352,15 +359,12 @@
                       onclick={() => (editingNumber = { did })}
                       title={formatPhone(did.number)}
                     >
-                      <span class="mono strong"
-                        >{suffix(block, did.number)}</span
-                      >
-                      <span class="member-target"
-                        ><ForwardTargetLabel
-                          target={did.target}
-                          link={false}
-                        /></span
-                      >
+                      <span class="mono strong">
+                        {suffix(block, did.number)}
+                      </span>
+                      <span class="member-target">
+                        <ForwardTargetLabel target={did.target} link={false} />
+                      </span>
                     </button>
                   </li>
                 {/each}

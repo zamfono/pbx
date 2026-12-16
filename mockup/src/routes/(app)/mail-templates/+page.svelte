@@ -311,13 +311,13 @@
         <span class="kind-desc">{t(`mailTemplates.kind.${each}.help`)}</span>
         {#if (overrides[each]?.length ?? 0) > 0}
           <span class="kind-badges">
-            <Badge tone="primary"
-              >{t('mailTemplates.customised', {
+            <Badge tone="primary">
+              {t('mailTemplates.customised', {
                 languages: (overrides[each] ?? [])
                   .map(lang => lang.toUpperCase())
                   .join(', ')
-              })}</Badge
-            >
+              })}
+            </Badge>
           </span>
         {/if}
       </button>
@@ -340,17 +340,17 @@
           <div class="row" style="--gap: 6px">
             {#if template.source === 'tenant'}
               <Badge tone="primary">{t('mailTemplates.override')}</Badge>
-              {#if template.updatedAt}<span class="xs muted"
-                  >{t('mailTemplates.updatedAt', {
+              {#if template.updatedAt}<span class="xs muted">
+                  {t('mailTemplates.updatedAt', {
                     at: formatDateTime(template.updatedAt)
-                  })}</span
-                >{/if}
+                  })}
+                </span>{/if}
             {:else}
               <Badge tone="neutral">{t('mailTemplates.shipped')}</Badge>
             {/if}
-            {#if language === settings?.language}<Badge tone="ok"
-                >{t('mailTemplates.tenantLanguage')}</Badge
-              >{/if}
+            {#if language === settings?.language}<Badge tone="ok">
+                {t('mailTemplates.tenantLanguage')}
+              </Badge>{/if}
             {#if isExpert()}<code class="xs faint">{kind}:{language}</code>{/if}
           </div>
         </div>
@@ -454,9 +454,9 @@
               onclick={() => insert(name)}
             >
               {`{{${name}}}`}
-              {#if required.includes(name)}<span class="req"
-                  >{t('mailTemplates.required')}</span
-                >{/if}
+              {#if required.includes(name)}<span class="req">
+                  {t('mailTemplates.required')}
+                </span>{/if}
             </button>
           {/each}
         </div>
@@ -484,8 +484,10 @@
               variant="ghost"
               icon={RotateCcw}
               op="mailTemplates.delete"
-              onclick={revert}>{t('mailTemplates.revert')}</Button
+              onclick={revert}
             >
+              {t('mailTemplates.revert')}
+            </Button>
           {/if}
           {#if language === settings?.language}
             <Button
@@ -494,21 +496,25 @@
               op="mailTemplates.test"
               disabled={dirty}
               title={dirty ? t('mailTemplates.testSaveFirst') : undefined}
-              onclick={sendTest}>{t('mailTemplates.test')}</Button
+              onclick={sendTest}
             >
+              {t('mailTemplates.test')}
+            </Button>
           {/if}
         </div>
         {#if dirty}
           <div class="row">
-            <Button variant="ghost" onclick={discard}
-              >{t('settings.discard')}</Button
-            >
+            <Button variant="ghost" onclick={discard}>
+              {t('settings.discard')}
+            </Button>
             <Button
               variant="primary"
               op="mailTemplates.put"
               loading={saving}
-              onclick={save}>{t('common.save')}</Button
+              onclick={save}
             >
+              {t('common.save')}
+            </Button>
           </div>
         {/if}
       </div>

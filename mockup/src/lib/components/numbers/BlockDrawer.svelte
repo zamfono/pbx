@@ -178,11 +178,11 @@
                 lastDigits = value ?? DEFAULT_DIGITS;
               }}
             />
-            <span class="small muted"
-              >{t('numbers.blockHolds', {
+            <span class="small muted">
+              {t('numbers.blockHolds', {
                 count: formatNumber(10 ** draft.digits)
-              })}</span
-            >
+              })}
+            </span>
           </div>
         {/if}
       </div>
@@ -241,8 +241,10 @@
           variant="ghost"
           icon={Trash2}
           op="didBlocks.delete"
-          onclick={remove}>{t('common.delete')}</Button
+          onclick={remove}
         >
+          {t('common.delete')}
+        </Button>
       </span>
     {/if}
     <Button variant="ghost" onclick={onclose}>{t('common.cancel')}</Button>

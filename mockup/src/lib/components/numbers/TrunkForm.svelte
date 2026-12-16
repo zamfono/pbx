@@ -554,9 +554,9 @@
             ]}
             onchange={value => (draft.clir = value)}
           />
-          {#if draft.callerIdHeader === 'from'}<span class="note"
-              >{t('trunks.clir.needsPai')}</span
-            >{/if}
+          {#if draft.callerIdHeader === 'from'}<span class="note">
+              {t('trunks.clir.needsPai')}
+            </span>{/if}
         </div>
       </FormField>
 
@@ -776,9 +776,9 @@
         {problem ??
           (trunk === null ? t('trunks.createHint') : t('trunks.unsaved'))}
       </span>
-      <Button variant="ghost" onclick={discard}
-        >{trunk === null ? t('common.cancel') : t('trunks.discard')}</Button
-      >
+      <Button variant="ghost" onclick={discard}>
+        {trunk === null ? t('common.cancel') : t('trunks.discard')}
+      </Button>
       <Button
         variant="primary"
         loading={saving}

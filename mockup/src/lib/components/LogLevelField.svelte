@@ -57,9 +57,9 @@
           )}
       />
       {#if level !== null}
-        <span class="small muted"
-          >{t('logLevel.expires', { at: formatDateTime(expiresAt) })}</span
-        >
+        <span class="small muted">
+          {t('logLevel.expires', { at: formatDateTime(expiresAt) })}
+        </span>
       {/if}
     </div>
   </Field>

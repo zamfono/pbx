@@ -39,16 +39,21 @@
     variant="primary"
     size="lg"
     iconRight={ArrowRight}
-    onclick={() => enter('/overview')}>{t('auth.done.toApp')}</Button
+    onclick={() => enter('/overview')}
   >
+    {t('auth.done.toApp')}
+  </Button>
   <a
     class="security"
     href={href('/me/security')}
     onclick={event => {
       event.preventDefault();
       enter('/me/security');
-    }}><ShieldCheck size={16} /> {t('auth.done.security')}</a
+    }}
   >
+    <ShieldCheck size={16} />
+    {t('auth.done.security')}
+  </a>
 </div>
 
 <style>

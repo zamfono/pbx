@@ -60,9 +60,10 @@
     <Avatar name={me.name} size={36} />
     <div class="actor-text">
       <span class="label">{t('auth.consent.actsAs')}</span>
-      <span class="name"
-        ><strong>{me.name}</strong> <RoleChip role={me.role} /></span
-      >
+      <span class="name">
+        <strong>{me.name}</strong>
+        <RoleChip role={me.role} />
+      </span>
     </div>
   </div>
 {/if}
@@ -71,19 +72,19 @@
   <h2>{t('auth.consent.canTitle', { client: CLIENT })}</h2>
   <ul>
     <li>
-      <span class="dot"><UserCheck size={16} /></span><span
-        >{t(`auth.consent.can.${me?.role ?? 'user'}`)}</span
-      >
+      <span class="dot"><UserCheck size={16} /></span><span>
+        {t(`auth.consent.can.${me?.role ?? 'user'}`)}
+      </span>
     </li>
     <li>
-      <span class="dot"><Repeat size={16} /></span><span
-        >{t('auth.consent.can.role', { client: CLIENT })}</span
-      >
+      <span class="dot"><Repeat size={16} /></span><span>
+        {t('auth.consent.can.role', { client: CLIENT })}
+      </span>
     </li>
     <li>
-      <span class="dot"><ScrollText size={16} /></span><span
-        >{t('auth.consent.can.audit', { client: CLIENT })}</span
-      >
+      <span class="dot"><ScrollText size={16} /></span><span>
+        {t('auth.consent.can.audit', { client: CLIENT })}
+      </span>
     </li>
   </ul>
 </div>
@@ -91,12 +92,12 @@
 <p class="redirect">{t('auth.consent.redirect')} <code>{REDIRECT_URI}</code></p>
 
 <div class="buttons">
-  <Button variant="secondary" size="lg" onclick={() => answer(false)}
-    >{t('auth.consent.deny')}</Button
-  >
-  <Button variant="primary" size="lg" onclick={() => answer(true)}
-    >{t('auth.consent.approve')}</Button
-  >
+  <Button variant="secondary" size="lg" onclick={() => answer(false)}>
+    {t('auth.consent.deny')}
+  </Button>
+  <Button variant="primary" size="lg" onclick={() => answer(true)}>
+    {t('auth.consent.approve')}
+  </Button>
 </div>
 
 <style>

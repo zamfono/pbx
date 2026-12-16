@@ -193,9 +193,9 @@
           {errors[section]._}
         </p>{/if}
       <div class="row footer-actions">
-        <Button variant="ghost" size="sm" onclick={onreset}
-          >{t('people.discard')}</Button
-        >
+        <Button variant="ghost" size="sm" onclick={onreset}>
+          {t('people.discard')}
+        </Button>
         <Button
           variant="primary"
           size="sm"
@@ -271,9 +271,9 @@
               invalid={errors.person.extension !== undefined}
             />
           {:else}
-            <DisplayValue mono
-              >{user.extension ?? t('people.noExtension')}</DisplayValue
-            >
+            <DisplayValue mono>
+              {user.extension ?? t('people.noExtension')}
+            </DisplayValue>
           {/if}
         {/snippet}
       </FormField>
@@ -333,9 +333,10 @@
                 invalid={errors.calls.ringTimeoutS !== undefined}
               />
             {:else}
-              <DisplayValue
-                >{user.ringTimeoutS} {t('people.secondsShort')}</DisplayValue
-              >
+              <DisplayValue>
+                {user.ringTimeoutS}
+                {t('people.secondsShort')}
+              </DisplayValue>
             {/if}
           {/snippet}
         </FormField>
@@ -454,11 +455,11 @@
               onchange={recordCalls => (calls = { ...calls, recordCalls })}
             />
           {:else}
-            <DisplayValue
-              >{user.recordCalls
+            <DisplayValue>
+              {user.recordCalls
                 ? t('people.recordCalls.on')
-                : t('people.recordCalls.off')}</DisplayValue
-            >
+                : t('people.recordCalls.off')}
+            </DisplayValue>
           {/if}
         {/snippet}
       </FormField>
@@ -498,11 +499,9 @@
                 (mailbox = { ...mailbox, mailboxEnabled })}
             />
           {:else}
-            <DisplayValue
-              >{user.mailboxEnabled
-                ? t('common.on')
-                : t('common.off')}</DisplayValue
-            >
+            <DisplayValue>
+              {user.mailboxEnabled ? t('common.on') : t('common.off')}
+            </DisplayValue>
           {/if}
         {/snippet}
       </FormField>
@@ -517,11 +516,9 @@
                 (mailbox = { ...mailbox, notifyMissedCalls })}
             />
           {:else}
-            <DisplayValue
-              >{user.notifyMissedCalls
-                ? t('common.on')
-                : t('common.off')}</DisplayValue
-            >
+            <DisplayValue>
+              {user.notifyMissedCalls ? t('common.on') : t('common.off')}
+            </DisplayValue>
           {/if}
         {/snippet}
       </FormField>
@@ -545,10 +542,9 @@
                 invalid={errors.mailbox.mailboxMaxMessages !== undefined}
               />
             {:else}
-              <DisplayValue
-                >{user.mailboxMaxMessages ??
-                  t('common.unlimited')}</DisplayValue
-              >
+              <DisplayValue>
+                {user.mailboxMaxMessages ?? t('common.unlimited')}
+              </DisplayValue>
             {/if}
           {/snippet}
         </FormField>
@@ -574,10 +570,10 @@
                   (mailbox = { ...mailbox, mailboxAudioId })}
               />
             {:else}
-              <DisplayValue
-                >{audioById(user.mailboxAudioId)?.label ??
-                  t('people.greeting.default')}</DisplayValue
-              >
+              <DisplayValue>
+                {audioById(user.mailboxAudioId)?.label ??
+                  t('people.greeting.default')}
+              </DisplayValue>
             {/if}
           {/snippet}
         </FormField>

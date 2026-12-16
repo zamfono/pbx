@@ -123,18 +123,18 @@
           class:on={clock.moment === moment}
           onclick={() => choose(moment)}
         >
-          <span class="check"
-            >{#if clock.moment === moment}<Check size={14} />{/if}</span
-          >
+          <span class="check">
+            {#if clock.moment === moment}<Check size={14} />{/if}
+          </span>
           <span class="text">
             <span class="name">{t(`demo.time.moment.${moment}`)}</span>
             <span class="desc">{t(`demo.time.moment.${moment}.desc`)}</span>
           </span>
-          <span class="when nums"
-            >{moment === 'now'
+          <span class="when nums">
+            {moment === 'now'
               ? t('demo.time.realTime')
-              : format(momentInstant(moment), true)}</span
-          >
+              : format(momentInstant(moment), true)}
+          </span>
         </button>
       {/each}
     </div>

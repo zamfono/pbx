@@ -69,21 +69,21 @@
 >
   {#snippet actions()}
     {#if changed}
-      <Button size="sm" variant="ghost" onclick={() => (edited = null)}
-        >{t('trunks.discard')}</Button
-      >
-      <Button size="sm" variant="primary" op="trunks.setOrder" onclick={save}
-        >{t('trunks.order.save')}</Button
-      >
+      <Button size="sm" variant="ghost" onclick={() => (edited = null)}>
+        {t('trunks.discard')}
+      </Button>
+      <Button size="sm" variant="primary" op="trunks.setOrder" onclick={save}>
+        {t('trunks.order.save')}
+      </Button>
     {/if}
   {/snippet}
   <ol class="order">
     {#each rows as trunk, index (trunk.id)}
       {@const position = attemptOf(trunk, index)}
       <li class:muted={!trunk.emergency}>
-        <span class="pos nums" class:on={position !== null}
-          >{position ?? '–'}</span
-        >
+        <span class="pos nums" class:on={position !== null}>
+          {position ?? '–'}
+        </span>
         <span class="name grow truncate">{trunk.name}</span>
         {#if trunk.emergency}
           <TrunkStatus {trunk} since={false} />

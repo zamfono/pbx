@@ -91,8 +91,10 @@
         type="button"
         class="cancel"
         disabled={phase === 'done'}
-        onclick={() => onresult(false)}>{t('common.cancel')}</button
+        onclick={() => onresult(false)}
       >
+        {t('common.cancel')}
+      </button>
     </div>
   {/if}
 </dialog>

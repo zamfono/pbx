@@ -158,7 +158,7 @@ export const conditionSchema: z.ZodType<DecisionCondition> = z
       condition.type !== 'caller' ||
       condition.number !== null ||
       !condition.isPrefix,
-    { message: 'isPrefix needs a number', path: ['isPrefix'] }
+    { error: 'isPrefix needs a number', path: ['isPrefix'] }
   )
   .meta({ id: 'DecisionCondition' });
 

@@ -203,8 +203,10 @@
       variant="primary"
       icon={Plus}
       op="userGroups.create"
-      onclick={openCreate}>{t('people.groups.add')}</Button
+      onclick={openCreate}
     >
+      {t('people.groups.add')}
+    </Button>
   {/snippet}
 </PageHeader>
 
@@ -235,9 +237,9 @@
         <span class="small">
           {t('people.groups.peopleCount', { n: reach.length })}
           {#if nested.length > 0}
-            <span class="muted"
-              >· {t('people.groups.nestedCount', { n: nested.length })}</span
-            >
+            <span class="muted">
+              · {t('people.groups.nestedCount', { n: nested.length })}
+            </span>
           {/if}
         </span>
       </span>
@@ -253,8 +255,10 @@
               class="use"
               href={href(use.path)}
               onclick={event => event.stopPropagation()}
-              ><Glyph size={12} /> {use.label}</a
             >
+              <Glyph size={12} />
+              {use.label}
+            </a>
           {/each}
         </span>
       {/if}
@@ -327,9 +331,9 @@
               {@const Glyph = USE_ICON[use.kind]}
               <li>
                 <Glyph size={14} /> <a href={href(use.path)}>{use.label}</a>
-                <Badge tone="neutral"
-                  >{t(`people.groups.use.${use.kind}`)}</Badge
-                >
+                <Badge tone="neutral">
+                  {t(`people.groups.use.${use.kind}`)}
+                </Badge>
               </li>
             {/each}
           </ul>
@@ -351,8 +355,10 @@
         variant="danger"
         icon={Trash2}
         op="userGroups.delete"
-        onclick={() => remove(group)}>{t('common.delete')}</Button
+        onclick={() => remove(group)}
       >
+        {t('common.delete')}
+      </Button>
       <span class="grow"></span>
     {/if}
     <Button variant="ghost" onclick={close}>{t('common.cancel')}</Button>

@@ -70,15 +70,14 @@
         {#if row.gap}<span class="gap">{row.gap}</span>{/if}
       </span>
       <div class="flow">
-        <span class="sr-only"
-          >{row.outbound ? t('calls.sip.sent') : t('calls.sip.received')}</span
-        >
+        <span class="sr-only">
+          {row.outbound ? t('calls.sip.sent') : t('calls.sip.received')}
+        </span>
         {#if row.rest}
           <details>
-            <summary
-              ><span class="arrow"></span><code class="first">{row.first}</code
-              ></summary
-            >
+            <summary>
+              <span class="arrow"></span><code class="first">{row.first}</code>
+            </summary>
             <pre>{row.rest}</pre>
           </details>
         {:else}

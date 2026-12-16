@@ -82,11 +82,11 @@
     {#each members as member, index (key(member))}
       <li>
         {#if ordered}<span class="pos nums">{index + 1}</span>{/if}
-        <span class="icon"
-          >{#if member.kind === 'user'}<User size={14} />{:else}<UsersRound
+        <span class="icon">
+          {#if member.kind === 'user'}<User size={14} />{:else}<UsersRound
               size={14}
-            />{/if}</span
-        >
+            />{/if}
+        </span>
         <span class="name grow truncate">
           {#if member.kind === 'user'}
             {userById(member.id)?.name ?? '—'}

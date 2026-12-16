@@ -200,29 +200,30 @@
   class:ringing={stateKey === 'ringingForYou' || stateKey === 'ringing'}
 >
   <header>
-    <span class="dir"
-      ><Icon icon={DIRECTION_ICON[call.direction]} size={18} /></span
-    >
+    <span class="dir">
+      <Icon icon={DIRECTION_ICON[call.direction]} size={18} />
+    </span>
     <div class="titles">
       <h3 class="truncate">{title}</h3>
       <div class="sub">
-        <Badge {tone} dot
-          >{parkedSlot
+        <Badge {tone} dot>
+          {parkedSlot
             ? t('calls.live.state.parkedOn', { slot: parkedSlot })
-            : t(`calls.live.state.${stateKey}`)}</Badge
-        >
-        {#if isConsultation}<Badge tone="neutral"
-            >{t('calls.live.consultation')}</Badge
-          >{/if}
-        {#if group}<span class="group"
-            ><RadioTower size={13} /> {group.name}</span
-          >{/if}
+            : t(`calls.live.state.${stateKey}`)}
+        </Badge>
+        {#if isConsultation}<Badge tone="neutral">
+            {t('calls.live.consultation')}
+          </Badge>{/if}
+        {#if group}<span class="group">
+            <RadioTower size={13} />
+            {group.name}
+          </span>{/if}
         {#if isExpert()}<code class="xs faint">{call.callId}</code>{/if}
       </div>
     </div>
-    <span class="timer nums" aria-label={t('calls.live.duration')}
-      >{formatDuration(secondsSince(call.startedAt))}</span
-    >
+    <span class="timer nums" aria-label={t('calls.live.duration')}>
+      {formatDuration(secondsSince(call.startedAt))}
+    </span>
   </header>
 
   <ul class="legs">
@@ -234,14 +235,14 @@
           presence={leg.userId !== undefined}
         />
         <span class="leg-meta">
-          <span class="role xs"
-            >{t(`calls.live.role.${leg.role}`)}{leg.userId === me
+          <span class="role xs">
+            {t(`calls.live.role.${leg.role}`)}{leg.userId === me
               ? ` · ${t('calls.live.you')}`
-              : ''}</span
-          >
-          <span class="leg-state xs"
-            >{t(`calls.live.legState.${leg.state}`)}</span
-          >
+              : ''}
+          </span>
+          <span class="leg-state xs">
+            {t(`calls.live.legState.${leg.state}`)}
+          </span>
         </span>
         {#if mode === 'admin' && !(leg.userId === me && inCall)}
           <Menu items={legItems(leg)} label={t('calls.live.legActions')} />
@@ -270,15 +271,19 @@
           icon={ArrowRightLeft}
           op="calls.transfer"
           disabled={consultedLeg?.state !== 'up'}
-          onclick={completeTransfer}>{t('calls.consult.complete')}</Button
+          onclick={completeTransfer}
         >
+          {t('calls.consult.complete')}
+        </Button>
         <Button
           size="sm"
           variant="ghost"
           icon={Undo2}
           op="calls.hangup"
-          onclick={cancelConsultation}>{t('calls.consult.cancel')}</Button
+          onclick={cancelConsultation}
         >
+          {t('calls.consult.cancel')}
+        </Button>
       </div>
     </div>
   {/if}
@@ -295,8 +300,10 @@
               'calls.pickup',
               { id: call.callId },
               { success: 'calls.live.pickedUp' }
-            )}>{t('calls.live.pickup')}</Button
+            )}
         >
+          {t('calls.live.pickup')}
+        </Button>
       {/if}
       <Button
         variant="danger"
@@ -307,8 +314,10 @@
             'calls.decline',
             { id: call.callId },
             { success: 'calls.live.declined' }
-          )}>{t('calls.live.decline')}</Button
+          )}
       >
+        {t('calls.live.decline')}
+      </Button>
     </footer>
   {:else if inCall}
     <footer class="actions">
@@ -324,8 +333,10 @@
                 'calls.resume',
                 { id: call.callId },
                 { success: 'calls.live.resumed' }
-              )}>{t('calls.live.resume')}</Button
+              )}
           >
+            {t('calls.live.resume')}
+          </Button>
         {:else}
           <Button
             size="sm"
@@ -336,8 +347,10 @@
                 'calls.hold',
                 { id: call.callId },
                 { success: 'calls.live.held' }
-              )}>{t('calls.live.hold')}</Button
+              )}
           >
+            {t('calls.live.hold')}
+          </Button>
         {/if}
         {#if !isConsultation}
           <Button
@@ -345,21 +358,25 @@
             icon={PhoneForwarded}
             op="calls.transfer"
             onclick={() => ontransfer(call, 'transfer')}
-            >{t('calls.live.transfer')}</Button
           >
+            {t('calls.live.transfer')}
+          </Button>
           <Button
             size="sm"
             icon={SquareParking}
             op="calls.park"
-            onclick={() => park()}>{t('calls.live.park')}</Button
+            onclick={() => park()}
           >
+            {t('calls.live.park')}
+          </Button>
           <Button
             size="sm"
             icon={UserPlus}
             op="calls.addParty"
             onclick={() => ontransfer(call, 'addParty')}
-            >{t('calls.live.addParty')}</Button
           >
+            {t('calls.live.addParty')}
+          </Button>
         {/if}
       {/if}
       <span class="grow"></span>
@@ -373,8 +390,10 @@
             'calls.hangup',
             { id: call.callId },
             { success: 'calls.live.hungUp' }
-          )}>{t('calls.live.hangup')}</Button
+          )}
       >
+        {t('calls.live.hangup')}
+      </Button>
     </footer>
   {:else if mode === 'admin'}
     <footer class="actions">
@@ -389,8 +408,10 @@
               'calls.pickup',
               { id: call.callId },
               { success: 'calls.live.pickedUp' }
-            )}>{t('calls.live.pickupHere')}</Button
+            )}
         >
+          {t('calls.live.pickupHere')}
+        </Button>
       {/if}
       {#if parkedSlot}
         <Button
@@ -406,8 +427,10 @@
                 success: 'calls.parking.retrieved',
                 successParams: { slot: parkedSlot ?? '' }
               }
-            )}>{t('calls.parking.retrieve')}</Button
+            )}
         >
+          {t('calls.parking.retrieve')}
+        </Button>
       {/if}
       <span class="grow"></span>
       <Button
@@ -420,8 +443,10 @@
             'calls.hangup',
             { id: call.callId },
             { success: 'calls.live.hungUp' }
-          )}>{t('calls.live.end')}</Button
+          )}
       >
+        {t('calls.live.end')}
+      </Button>
     </footer>
   {/if}
 </article>

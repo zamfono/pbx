@@ -103,8 +103,10 @@
     full
     loading={busy}
     disabled={code.length !== 6}
-    {op}>{t('auth.enrol.confirm')}</Button
+    {op}
   >
+    {t('auth.enrol.confirm')}
+  </Button>
 </form>
 
 <style>

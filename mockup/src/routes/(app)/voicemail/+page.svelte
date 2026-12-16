@@ -150,9 +150,9 @@
 >
   {#snippet actions()}
     {#if unreadShown > 0}
-      <Button icon={MailCheck} op="voicemails.markRead" onclick={markAllRead}
-        >{t('calls.vm.markAllRead')}</Button
-      >
+      <Button icon={MailCheck} op="voicemails.markRead" onclick={markAllRead}>
+        {t('calls.vm.markAllRead')}
+      </Button>
     {/if}
   {/snippet}
 </PageHeader>
@@ -173,22 +173,23 @@
           class="dot"
           aria-label={vm.read ? undefined : t('calls.vm.unread')}
         ></span>
-        <span class="who"
-          ><PartyLabel value={vm.caller} size={38} secondary="detail" /></span
-        >
+        <span class="who">
+          <PartyLabel value={vm.caller} size={38} secondary="detail" />
+        </span>
         <span class="meta">
-          <span class="time" title={formatDateTime(vm.createdAt)}
-            >{formatRelative(vm.createdAt)}</span
-          >
-          <span class="length nums"
-            ><VoicemailIcon size={13} /> {formatDuration(vm.durationS)}</span
-          >
+          <span class="time" title={formatDateTime(vm.createdAt)}>
+            {formatRelative(vm.createdAt)}
+          </span>
+          <span class="length nums">
+            <VoicemailIcon size={13} />
+            {formatDuration(vm.durationS)}
+          </span>
         </span>
       </button>
       {#if tab === 'all' && mailboxKey(vm) !== `u:${actor.id}`}
-        <span class="box"
-          >{t('calls.vm.inMailbox', { name: mailboxLabel(vm) })}</span
-        >
+        <span class="box">
+          {t('calls.vm.inMailbox', { name: mailboxLabel(vm) })}
+        </span>
       {/if}
       {#if open}
         <div class="body">
@@ -217,24 +218,25 @@
                       success: 'calls.dial.started',
                       successParams: { name: partyName(vm.caller) }
                     }
-                  )}>{t('calls.callBack')}</Button
+                  )}
               >
+                {t('calls.callBack')}
+              </Button>
             {/if}
             <Button
               size="sm"
               icon={vm.read ? MailOpen : MailCheck}
               op="voicemails.markRead"
               onclick={() => markRead(vm, !vm.read)}
-              >{vm.read
-                ? t('calls.vm.markUnread')
-                : t('calls.vm.markRead')}</Button
             >
+              {vm.read ? t('calls.vm.markUnread') : t('calls.vm.markRead')}
+            </Button>
             <span class="grow"></span>
-            <span class="xs faint"
-              >{formatDateTime(vm.createdAt)}{isExpert()
+            <span class="xs faint">
+              {formatDateTime(vm.createdAt)}{isExpert()
                 ? ` · ${vm.filename}`
-                : ''}</span
-            >
+                : ''}
+            </span>
             <IconButton
               icon={Trash2}
               variant="danger"

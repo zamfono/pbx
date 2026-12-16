@@ -24,19 +24,19 @@
 
 <div class="explainer">
   <div class="flow" aria-hidden="true">
-    <span class="node"
-      ><UserRound size={16} /><span class="mono">{formatPhone(CALLER)}</span
-      ></span
-    >
+    <span class="node">
+      <UserRound size={16} /><span class="mono">{formatPhone(CALLER)}</span>
+    </span>
     <ArrowRight size={14} />
-    <span class="node"
-      ><Building2 size={16} /><span class="mono">{own}</span></span
-    >
+    <span class="node">
+      <Building2 size={16} /><span class="mono">{own}</span>
+    </span>
     <ArrowRight size={14} />
-    <span class="node target"
-      ><Smartphone size={16} /><span>{t('trunks.forwarded.display')}</span
-      ><strong class="mono">{shown}</strong></span
-    >
+    <span class="node target">
+      <Smartphone size={16} /><span>
+        {t('trunks.forwarded.display')}
+      </span><strong class="mono">{shown}</strong>
+    </span>
   </div>
   <p>
     {mode === 'own'

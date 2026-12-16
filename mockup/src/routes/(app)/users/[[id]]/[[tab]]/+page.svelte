@@ -334,8 +334,10 @@
         variant="primary"
         icon={Plus}
         op="users.create"
-        onclick={openCreate}>{t('people.users.add')}</Button
+        onclick={openCreate}
       >
+        {t('people.users.add')}
+      </Button>
     {/snippet}
   </PageHeader>
 
@@ -380,9 +382,9 @@
           <span class="who">
             <span class="strong truncate">{row.name}</span>
             {#if row.email}
-              <span class="xs muted truncate" title={row.email}
-                >{row.email}</span
-              >
+              <span class="xs muted truncate" title={row.email}>
+                {row.email}
+              </span>
             {:else}
               <span class="xs muted">{t('people.phoneOnly')}</span>
             {/if}
@@ -393,24 +395,24 @@
       {:else if key === 'role'}
         <RoleChip role={row.role} />
       {:else if key === 'devices'}
-        <span class="nums" class:faint={(deviceCounts[row.id] ?? 0) === 0}
-          >{deviceCounts[row.id] ?? 0}</span
-        >
+        <span class="nums" class:faint={(deviceCounts[row.id] ?? 0) === 0}>
+          {deviceCounts[row.id] ?? 0}
+        </span>
       {:else if key === 'mfa'}
         {#if row.email === null}
           <span class="faint small">—</span>
         {:else if mfaState(row) === 'on'}
-          <span class="mfa on" title={t('people.mfa.on')}
-            ><ShieldCheck size={17} /><span class="sr-only"
-              >{t('people.mfa.on')}</span
-            ></span
-          >
+          <span class="mfa on" title={t('people.mfa.on')}>
+            <ShieldCheck size={17} /><span class="sr-only">
+              {t('people.mfa.on')}
+            </span>
+          </span>
         {:else}
-          <span class="mfa" title={t('people.mfa.off')}
-            ><ShieldOff size={17} /><span class="sr-only"
-              >{t('people.mfa.off')}</span
-            ></span
-          >
+          <span class="mfa" title={t('people.mfa.off')}>
+            <ShieldOff size={17} /><span class="sr-only">
+              {t('people.mfa.off')}
+            </span>
+          </span>
         {/if}
       {:else if key === 'id'}
         <code class="xs faint row-id" title={row.id}>{row.id}</code>
@@ -458,11 +460,11 @@
         <Presence status={presenceOf(user.id)} label />
       {/if}
       {#if user.lockedUntil}
-        <Badge tone="danger"
-          >{t('people.users.locked', {
+        <Badge tone="danger">
+          {t('people.users.locked', {
             until: formatDateTime(user.lockedUntil)
-          })}</Badge
-        >
+          })}
+        </Badge>
       {/if}
       {#if isExpert()}<code class="xs faint">{user.id}</code>{/if}
     {/snippet}
@@ -605,8 +607,10 @@
               variant="soft"
               icon={Plus}
               op="devices.create"
-              onclick={addRingotel}>{t('people.devices.addRingotel')}</Button
+              onclick={addRingotel}
             >
+              {t('people.devices.addRingotel')}
+            </Button>
           {/if}
         </div>
       {/if}
@@ -614,17 +618,17 @@
   {/if}
   {#snippet footer()}
     {#if created === null}
-      <Button variant="ghost" onclick={() => (creating = false)}
-        >{t('common.cancel')}</Button
-      >
-      <Button variant="primary" op="users.create" onclick={create}
-        >{t('common.create')}</Button
-      >
+      <Button variant="ghost" onclick={() => (creating = false)}>
+        {t('common.cancel')}
+      </Button>
+      <Button variant="primary" op="users.create" onclick={create}>
+        {t('common.create')}
+      </Button>
     {:else}
       {@const id = created.user.id}
-      <Button variant="ghost" icon={Plus} onclick={openCreate}
-        >{t('people.users.addAnother')}</Button
-      >
+      <Button variant="ghost" icon={Plus} onclick={openCreate}>
+        {t('people.users.addAnother')}
+      </Button>
       <Button
         variant="primary"
         onclick={() => {
@@ -654,9 +658,13 @@
     </div>
   {/if}
   {#snippet footer()}
-    <Button variant="primary" icon={KeyRound} onclick={() => (resetLink = null)}
-      >{t('people.done')}</Button
+    <Button
+      variant="primary"
+      icon={KeyRound}
+      onclick={() => (resetLink = null)}
     >
+      {t('people.done')}
+    </Button>
   {/snippet}
 </Dialog>
 

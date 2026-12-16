@@ -68,9 +68,9 @@
           <Timer size={15} />
           <span class="nums">{countdown}</span>
         </span>
-        <Button size="sm" variant="ghost" icon={LockKeyhole} onclick={lock}
-          >{t('security.session.lock')}</Button
-        >
+        <Button size="sm" variant="ghost" icon={LockKeyhole} onclick={lock}>
+          {t('security.session.lock')}
+        </Button>
       </div>
       <SecurityManage user={me} />
     {:else}

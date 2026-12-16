@@ -25,7 +25,7 @@
   <p class="auth-note">{message}</p>
   <p class="auth-note">{dict.mcpHint}</p>
   <code class="auth-command">{mcpCommand}</code>
-  <a class="auth-link" href={resolve('/auth/security')}
-    >{data.dictionary.security.landingLink}</a
-  >
+  <a class="auth-link" href={resolve('/auth/security')}>
+    {data.dictionary.security.landingLink}
+  </a>
 </div>

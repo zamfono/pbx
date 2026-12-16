@@ -13,9 +13,10 @@
 
 <section class="demo" aria-label={title}>
   <header>
-    <span class="tag"
-      ><FlaskConical size={12} strokeWidth={2.5} /> {t('demo.label')}</span
-    >
+    <span class="tag">
+      <FlaskConical size={12} strokeWidth={2.5} />
+      {t('demo.label')}
+    </span>
     <h2>{title}</h2>
   </header>
   {@render children()}

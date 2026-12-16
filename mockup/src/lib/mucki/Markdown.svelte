@@ -20,15 +20,18 @@
 
 {#snippet inline(parts: Inline[])}
   {#each parts as part, index (index)}
-    {#if part.type === 'text'}{part.text}{:else if part.type === 'bold'}<strong
-        >{part.text}</strong
-      >{:else if part.type === 'code'}<code>{part.text}</code
-      >{:else if part.type === 'br'}<br />{:else if part.app}<a
+    {#if part.type === 'text'}{part.text}{:else if part.type === 'bold'}<strong>
+        {part.text}
+      </strong>{:else if part.type === 'code'}<code>
+        {part.text}
+      </code>{:else if part.type === 'br'}<br />{:else if part.app}<a
         href={part.href}
-        onclick={event => open(event, part.href)}>{part.text}</a
-      >{:else}<a href={part.href} target="_blank" rel="noopener noreferrer"
-        >{part.text}</a
-      >{/if}
+        onclick={event => open(event, part.href)}
+      >
+        {part.text}
+      </a>{:else}<a href={part.href} target="_blank" rel="noopener noreferrer">
+        {part.text}
+      </a>{/if}
   {/each}
 {/snippet}
 

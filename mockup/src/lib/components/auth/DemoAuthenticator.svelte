@@ -40,9 +40,9 @@
       <span class="account truncate">{account}</span>
     </div>
     <div class="code-row">
-      <span class="code nums"
-        >{current.code.slice(0, 3)}&thinsp;{current.code.slice(3)}</span
-      >
+      <span class="code nums">
+        {current.code.slice(0, 3)}&thinsp;{current.code.slice(3)}
+      </span>
       <svg
         class="ring"
         viewBox="0 0 36 36"
@@ -65,9 +65,9 @@
       </svg>
     </div>
   </div>
-  <button type="button" class="use" onclick={() => onuse(current.code)}
-    >{t('auth.demo.useCode')}</button
-  >
+  <button type="button" class="use" onclick={() => onuse(current.code)}>
+    {t('auth.demo.useCode')}
+  </button>
 </div>
 
 <style>

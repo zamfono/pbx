@@ -88,19 +88,19 @@
 >
   <span class="dir" class:in={incoming}><Icon icon={glyph} size={17} /></span>
   <span class="who">
-    <span class="name truncate" class:mono={other.name === null}
-      >{other.name ?? other.number}</span
-    >
+    <span class="name truncate" class:mono={other.name === null}>
+      {other.name ?? other.number}
+    </span>
     <span class="context truncate">{context}</span>
   </span>
   <span class="when">
-    <span class="time nums"
-      >{today ? formatTime(call.startedAt) : formatDate(call.startedAt)}</span
-    >
+    <span class="time nums">
+      {today ? formatTime(call.startedAt) : formatDate(call.startedAt)}
+    </span>
     <span class="meta">
-      {#if recorded}<span class="rec" title={t('calls.recorded')}
-          ><Disc3 size={12} /></span
-        >{/if}
+      {#if recorded}<span class="rec" title={t('calls.recorded')}>
+          <Disc3 size={12} />
+        </span>{/if}
       {#if call.status === 'answered'}
         <span class="nums">{formatDuration(talkSeconds(call))}</span>
       {:else}

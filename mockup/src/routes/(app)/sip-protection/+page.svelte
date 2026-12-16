@@ -137,9 +137,9 @@
   subtitle={t('sipProtection.subtitle')}
 >
   {#snippet meta()}
-    <Badge tone={activeCount > 0 ? 'warn' : 'ok'} dot
-      >{t('sipProtection.activeCount', { count: activeCount })}</Badge
-    >
+    <Badge tone={activeCount > 0 ? 'warn' : 'ok'} dot>
+      {t('sipProtection.activeCount', { count: activeCount })}
+    </Badge>
   {/snippet}
 </PageHeader>
 
@@ -173,39 +173,39 @@
           {#if key === 'address'}
             <span class="mono strong">{row.address}</span>
           {:else if key === 'step'}
-            <Badge tone={row.expiresAt === null ? 'danger' : 'warn'}
-              >{t('sipProtection.bans.stepN', { n: row.step })}</Badge
-            >
+            <Badge tone={row.expiresAt === null ? 'danger' : 'warn'}>
+              {t('sipProtection.bans.stepN', { n: row.step })}
+            </Badge>
           {:else if key === 'failures'}
             <span class="nums">{row.failures}</span>
           {:else if key === 'since'}
-            <span class="small muted" title={formatDateTime(row.createdAt)}
-              >{formatDate(row.createdAt)}</span
-            >
+            <span class="small muted" title={formatDateTime(row.createdAt)}>
+              {formatDate(row.createdAt)}
+            </span>
           {:else if key === 'until'}
             {#if row.liftedAt !== null}
-              <span class="small"
-                >{t('sipProtection.bans.liftedBy', {
+              <span class="small">
+                {t('sipProtection.bans.liftedBy', {
                   at: formatDate(row.liftedAt),
                   by: row.liftedBy ? userName(row.liftedBy) : '—'
-                })}</span
-              >
+                })}
+              </span>
             {:else if row.expiresAt === null}
-              <span class="small strong"
-                >{t('sipProtection.bans.permanent')}</span
-              >
+              <span class="small strong">
+                {t('sipProtection.bans.permanent')}
+              </span>
             {:else if row.expiresAt > nowIso}
-              <span class="small" title={formatDateTime(row.expiresAt)}
-                >{t('sipProtection.bans.expires', {
+              <span class="small" title={formatDateTime(row.expiresAt)}>
+                {t('sipProtection.bans.expires', {
                   at: formatRelative(row.expiresAt)
-                })}</span
-              >
+                })}
+              </span>
             {:else}
-              <span class="small muted"
-                >{t('sipProtection.bans.expired', {
+              <span class="small muted">
+                {t('sipProtection.bans.expired', {
                   at: formatDate(row.expiresAt)
-                })}</span
-              >
+                })}
+              </span>
             {/if}
           {:else if key === 'actions'}
             {#if row.liftedAt === null && (row.expiresAt === null || row.expiresAt > nowIso)}
@@ -281,8 +281,10 @@
             size="sm"
             icon={Plus}
             op="sipAllowlist.create"
-            onclick={addEntry}>{t('sipProtection.allow.add')}</Button
+            onclick={addEntry}
           >
+            {t('sipProtection.allow.add')}
+          </Button>
         </div>
       </div>
       <DataTable

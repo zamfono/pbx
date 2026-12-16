@@ -246,16 +246,18 @@
     />
   {/if}
   {#snippet footer()}
-    <Button variant="ghost" onclick={() => (selectedId = null)}
-      >{t('common.close')}</Button
-    >
+    <Button variant="ghost" onclick={() => (selectedId = null)}>
+      {t('common.close')}
+    </Button>
     {#if callbackNumber && callbackNumber !== 'anonymous'}
       <Button
         variant="primary"
         icon={Phone}
         op="calls.originate"
-        onclick={callBack}>{t('calls.callBack')}</Button
+        onclick={callBack}
       >
+        {t('calls.callBack')}
+      </Button>
     {/if}
   {/snippet}
 </Drawer>

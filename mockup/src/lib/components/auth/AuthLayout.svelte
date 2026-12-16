@@ -72,14 +72,18 @@
           type="button"
           class:on={session.locale === 'de'}
           aria-pressed={session.locale === 'de'}
-          onclick={() => setLocale('de')}>DE</button
+          onclick={() => setLocale('de')}
         >
+          DE
+        </button>
         <button
           type="button"
           class:on={session.locale === 'en'}
           aria-pressed={session.locale === 'en'}
-          onclick={() => setLocale('en')}>EN</button
+          onclick={() => setLocale('en')}
         >
+          EN
+        </button>
       </div>
       <button
         type="button"

@@ -37,9 +37,10 @@
           ariaLabel={t('account.language')}
         />
       </div>
-      <a class="open" href={href('/')}
-        >{t('demo.guide.openDemo')} <ArrowRight size={15} /></a
-      >
+      <a class="open" href={href('/')}>
+        {t('demo.guide.openDemo')}
+        <ArrowRight size={15} />
+      </a>
     </div>
   </header>
   <main>

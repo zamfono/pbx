@@ -250,16 +250,18 @@
         icon={Plus}
         op="devices.create"
         onclick={() => openCreate('manual')}
-        >{t('people.devices.addPhone')}</Button
       >
+        {t('people.devices.addPhone')}
+      </Button>
       {#if !hasRingotel}
         <Button
           variant="soft"
           icon={Smartphone}
           op="devices.create"
           onclick={() => openCreate('ringotel')}
-          >{t('people.devices.addRingotel')}</Button
         >
+          {t('people.devices.addRingotel')}
+        </Button>
       {/if}
     </div>
   {/if}
@@ -285,22 +287,26 @@
             <span
               class="glyph"
               class:ringotel={device.kind === 'ringotel'}
-              aria-hidden="true"><Glyph size={20} /></span
+              aria-hidden="true"
             >
+              <Glyph size={20} />
+            </span>
             <div class="titles">
               <div class="row" style="--gap: 6px">
                 <span class="strong">{device.label}</span>
-                <Badge tone={device.kind === 'ringotel' ? 'primary' : 'neutral'}
-                  >{t(`people.devices.kind.${device.kind}`)}</Badge
+                <Badge
+                  tone={device.kind === 'ringotel' ? 'primary' : 'neutral'}
                 >
+                  {t(`people.devices.kind.${device.kind}`)}
+                </Badge>
                 {#if device.transport === 'plain'}
-                  <Badge tone="warn" title={t('people.devices.plainHelp')}
-                    >{t(
+                  <Badge tone="warn" title={t('people.devices.plainHelp')}>
+                    {t(
                       isExpert()
                         ? 'people.devices.plain'
                         : 'people.devices.unencrypted'
-                    )}</Badge
-                  >
+                    )}
+                  </Badge>
                 {/if}
               </div>
               <div class="meta small muted">
@@ -480,12 +486,12 @@
       </p>{/if}
   </div>
   {#snippet footer()}
-    <Button variant="ghost" onclick={() => (creating = false)}
-      >{t('common.cancel')}</Button
-    >
-    <Button variant="primary" op="devices.create" onclick={create}
-      >{t('common.add')}</Button
-    >
+    <Button variant="ghost" onclick={() => (creating = false)}>
+      {t('common.cancel')}
+    </Button>
+    <Button variant="primary" op="devices.create" onclick={create}>
+      {t('common.add')}
+    </Button>
   {/snippet}
 </Drawer>
 
@@ -538,12 +544,12 @@
     </div>
   {/if}
   {#snippet footer()}
-    <Button variant="ghost" onclick={() => (editing = null)}
-      >{t('common.cancel')}</Button
-    >
-    <Button variant="primary" op="devices.update" onclick={saveEdit}
-      >{t('common.save')}</Button
-    >
+    <Button variant="ghost" onclick={() => (editing = null)}>
+      {t('common.cancel')}
+    </Button>
+    <Button variant="primary" op="devices.update" onclick={saveEdit}>
+      {t('common.save')}
+    </Button>
   {/snippet}
 </Drawer>
 
@@ -559,9 +565,9 @@
     </div>
   {/if}
   {#snippet footer()}
-    <Button variant="primary" onclick={() => (shown = null)}
-      >{t('people.done')}</Button
-    >
+    <Button variant="primary" onclick={() => (shown = null)}>
+      {t('people.done')}
+    </Button>
   {/snippet}
 </Dialog>
 

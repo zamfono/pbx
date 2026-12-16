@@ -49,15 +49,16 @@
         placeholder={t('auth.login.emailPlaceholder')}
       />
     </label>
-    <Button type="submit" variant="primary" size="lg" full loading={busy}
-      >{t('auth.forgot.submit')}</Button
-    >
+    <Button type="submit" variant="primary" size="lg" full loading={busy}>
+      {t('auth.forgot.submit')}
+    </Button>
   </form>
 {/if}
 
-<a class="back" href={href('/auth/signin')}
-  ><ArrowLeft size={15} /> {t('auth.backToLogin')}</a
->
+<a class="back" href={href('/auth/signin')}>
+  <ArrowLeft size={15} />
+  {t('auth.backToLogin')}
+</a>
 
 <style>
   .head {

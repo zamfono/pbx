@@ -74,14 +74,14 @@
         : undefined}
     />
   {:else}
-    <span class="glyph" style:width="{size}px" style:height="{size}px"
-      ><Icon icon={glyph} size={Math.round(size * 0.48)} /></span
-    >
+    <span class="glyph" style:width="{size}px" style:height="{size}px">
+      <Icon icon={glyph} size={Math.round(size * 0.48)} />
+    </span>
   {/if}
   <span class="text">
-    <span class="name truncate" class:mono={resolved.name === null}
-      >{title}</span
-    >
+    <span class="name truncate" class:mono={resolved.name === null}>
+      {title}
+    </span>
     {#if second}<span class="second truncate">{second}</span>{/if}
   </span>
 </span>

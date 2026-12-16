@@ -31,11 +31,11 @@
 <span class="status">
   <Badge tone={TONES[trunk.status]} dot>{label}</Badge>
   {#if since && trunk.statusChangedAt}
-    <span class="since"
-      >{t('trunks.since', {
+    <span class="since">
+      {t('trunks.since', {
         when: formatRelative(trunk.statusChangedAt)
-      })}</span
-    >
+      })}
+    </span>
   {/if}
 </span>
 

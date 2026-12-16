@@ -71,21 +71,23 @@
       variant="primary"
       icon={Plus}
       op="blockedNumbers.create"
-      onclick={() => (creating = true)}>{t('blocklist.add')}</Button
+      onclick={() => (creating = true)}
     >
+      {t('blocklist.add')}
+    </Button>
   {/snippet}
 </PageHeader>
 
 <DataTable {rows} {columns} rowKey={row => row.id} caption={t('nav.blocklist')}>
   {#snippet cell(row, key)}
     {#if key === 'number'}
-      <span class="mono strong"
-        >{formatPhone(row.number)}{row.isPrefix ? '…' : ''}</span
-      >
+      <span class="mono strong">
+        {formatPhone(row.number)}{row.isPrefix ? '…' : ''}
+      </span>
     {:else if key === 'match'}
-      <Badge tone={row.isPrefix ? 'warn' : 'neutral'}
-        >{row.isPrefix ? t('blocklist.prefix') : t('blocklist.exact')}</Badge
-      >
+      <Badge tone={row.isPrefix ? 'warn' : 'neutral'}>
+        {row.isPrefix ? t('blocklist.prefix') : t('blocklist.exact')}
+      </Badge>
     {:else if key === 'label'}
       <span class="muted">{row.label ?? '—'}</span>
     {:else if key === 'created'}
@@ -154,11 +156,11 @@
     </FormField>
   </div>
   {#snippet footer()}
-    <Button variant="ghost" onclick={() => (creating = false)}
-      >{t('common.cancel')}</Button
-    >
-    <Button variant="primary" op="blockedNumbers.create" onclick={create}
-      >{t('blocklist.add')}</Button
-    >
+    <Button variant="ghost" onclick={() => (creating = false)}>
+      {t('common.cancel')}
+    </Button>
+    <Button variant="primary" op="blockedNumbers.create" onclick={create}>
+      {t('blocklist.add')}
+    </Button>
   {/snippet}
 </Drawer>

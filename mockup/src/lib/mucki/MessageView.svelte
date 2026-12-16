@@ -38,9 +38,9 @@
   {#if message.options && message.options.length > 0 && !message.streaming}
     <div class="options">
       {#each message.options as chip (chip.label)}
-        <button type="button" class="chip" onclick={() => onchip(chip)}
-          >{chip.label}</button
-        >
+        <button type="button" class="chip" onclick={() => onchip(chip)}>
+          {chip.label}
+        </button>
       {/each}
     </div>
   {/if}

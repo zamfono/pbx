@@ -248,7 +248,7 @@ export const targetSpecSchema: z.ZodType<TargetSpec> = z
       target.kind !== 'webSocket' ||
       target.protocol !== 'twilio' ||
       webSocketSampleRate(target) === TWILIO_SAMPLE_RATE,
-    { message: 'a twilio target is always 8000 Hz', path: ['sampleRate'] }
+    { error: 'a twilio target is always 8000 Hz', path: ['sampleRate'] }
   )
   .overwrite(target =>
     target.kind === 'webSocket'

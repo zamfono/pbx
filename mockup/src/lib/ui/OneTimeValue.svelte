@@ -32,9 +32,9 @@
   {#if label}<span class="label">{label}</span>{/if}
   <div class="box">
     {#if secret && !revealed}
-      <button type="button" class="reveal" onclick={() => (revealed = true)}
-        ><code class="blurred">{value}</code></button
-      >
+      <button type="button" class="reveal" onclick={() => (revealed = true)}>
+        <code class="blurred">{value}</code>
+      </button>
     {:else}
       <code>{value}</code>
     {/if}

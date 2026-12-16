@@ -100,8 +100,10 @@
         variant="primary"
         icon={Plus}
         op="trunks.create"
-        href={href('/trunks/new')}>{t('trunks.add')}</Button
+        href={href('/trunks/new')}
       >
+        {t('trunks.add')}
+      </Button>
     {/snippet}
   </PageHeader>
 
@@ -119,9 +121,9 @@
       body={t('trunks.emptyBody')}
     >
       {#snippet action()}
-        <Button variant="primary" icon={Plus} href={href('/trunks/new')}
-          >{t('trunks.add')}</Button
-        >
+        <Button variant="primary" icon={Plus} href={href('/trunks/new')}>
+          {t('trunks.add')}
+        </Button>
       {/snippet}
     </EmptyState>
   {:else}
@@ -164,15 +166,15 @@
   >
     {#snippet meta()}
       <TrunkStatus {trunk} />
-      {#if trunk.emergency}<Badge tone="danger" icon={Siren}
-          >{t('trunks.emergencyBadge')}</Badge
-        >{/if}
+      {#if trunk.emergency}<Badge tone="danger" icon={Siren}>
+          {t('trunks.emergencyBadge')}
+        </Badge>{/if}
       {#if trunk.authMode === 'registration' && trunk.registeredAt}
-        <span class="small muted"
-          >{t('trunks.lastRegisteredAt', {
+        <span class="small muted">
+          {t('trunks.lastRegisteredAt', {
             at: formatDateTime(trunk.registeredAt)
-          })}</span
-        >
+          })}
+        </span>
       {/if}
       {#if isExpert()}<code class="xs faint">{trunk.id}</code>{/if}
     {/snippet}
@@ -182,15 +184,19 @@
           icon={RefreshCw}
           loading={reregistering}
           op="trunks.reregister"
-          onclick={() => reregister(trunk)}>{t('trunks.reregister')}</Button
+          onclick={() => reregister(trunk)}
         >
+          {t('trunks.reregister')}
+        </Button>
       {/if}
       <Button
         variant="danger"
         icon={Trash2}
         op="trunks.delete"
-        onclick={() => remove(trunk)}>{t('common.delete')}</Button
+        onclick={() => remove(trunk)}
       >
+        {t('common.delete')}
+      </Button>
     {/snippet}
   </PageHeader>
   {#key formKey}

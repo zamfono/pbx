@@ -258,9 +258,9 @@
       <strong class="truncate">{row.name}</strong>
       <span class="truncate">{row.email}</span>
     </div>
-    <button type="button" class="switch" onclick={back}
-      >{t('auth.verify.notYou')}</button
-    >
+    <button type="button" class="switch" onclick={back}>
+      {t('auth.verify.notYou')}
+    </button>
   </div>
 {/snippet}
 
@@ -295,9 +295,9 @@
       <label class="field">
         <span class="label-row">
           {t('auth.login.password')}
-          {#if mailConfigured}<a href={href('/auth/forgot')}
-              >{t('auth.login.forgot')}</a
-            >{/if}
+          {#if mailConfigured}<a href={href('/auth/forgot')}>
+              {t('auth.login.forgot')}
+            </a>{/if}
         </span>
         <input
           type="password"
@@ -313,8 +313,10 @@
         size="lg"
         full
         loading={busy}
-        iconRight={ArrowRight}>{t('auth.login.submit')}</Button
+        iconRight={ArrowRight}
       >
+        {t('auth.login.submit')}
+      </Button>
     </form>
     {#if sso !== null}
       <div class="divider"><span>{t('auth.login.or')}</span></div>
@@ -325,8 +327,9 @@
     {/if}
   {:else if step === 'verify' && user !== undefined}
     <header class="head">
-      <span class="step-icon" aria-hidden="true"><ShieldCheck size={22} /></span
-      >
+      <span class="step-icon" aria-hidden="true">
+        <ShieldCheck size={22} />
+      </span>
       <h1 tabindex="-1" bind:this={heading}>{t('auth.verify.title')}</h1>
       <p class="sub">{t('auth.verify.subtitle')}</p>
     </header>
@@ -334,8 +337,9 @@
     <SecondFactorStep {user} bind:code onverified={() => finish(user)} />
   {:else if step === 'enrol' && user !== undefined}
     <header class="head">
-      <span class="step-icon" aria-hidden="true"><ShieldCheck size={22} /></span
-      >
+      <span class="step-icon" aria-hidden="true">
+        <ShieldCheck size={22} />
+      </span>
       <h1 tabindex="-1" bind:this={heading}>{t('auth.enrol.title')}</h1>
       <p class="sub">{t('auth.enrol.intro')}</p>
     </header>
@@ -355,9 +359,9 @@
     <PasskeyAdd account={user.email ?? user.name} onadd={addPasskey} />
   {:else if step === 'codes' && user !== undefined}
     <header class="head">
-      <span class="step-icon lime" aria-hidden="true"
-        ><ShieldCheck size={22} /></span
-      >
+      <span class="step-icon lime" aria-hidden="true">
+        <ShieldCheck size={22} />
+      </span>
       <h1 tabindex="-1" bind:this={heading}>{t('auth.codes.title')}</h1>
     </header>
     <RecoveryCodes {codes} {companyName} oncontinue={() => finish(user)} />
@@ -383,11 +387,10 @@
                 <Avatar name={persona.user.name} size={40} />
                 <span class="persona-text">
                   <span class="persona-name">{persona.user.name}</span>
-                  <span class="persona-meta"
-                    ><RoleChip role={persona.user.role} />
-                    <span class="truncate">{methodsOf(persona.user)}</span
-                    ></span
-                  >
+                  <span class="persona-meta">
+                    <RoleChip role={persona.user.role} />
+                    <span class="truncate">{methodsOf(persona.user)}</span>
+                  </span>
                 </span>
                 <ChevronRight size={18} />
               </button>
@@ -395,19 +398,20 @@
           {/each}
         </ul>
         {#if mira !== undefined && !hasMfa(mira)}
-          <button type="button" class="demo-link" onclick={tryEnrol}
-            >{t('auth.demo.tryEnrol', {
+          <button type="button" class="demo-link" onclick={tryEnrol}>
+            {t('auth.demo.tryEnrol', {
               name: mira.name.split(' ')[0] ?? mira.name
-            })}</button
-          >
+            })}
+          </button>
         {/if}
         <nav class="pages" aria-label={t('auth.demo.pages')}>
           <span>{t('auth.demo.pages')}</span>
           <a href={href('/auth/forgot')}>{t('auth.forgot.title')}</a>
           <a href={href('/auth/set-password')}>{t('auth.setPassword.title')}</a>
           <a href={href('/auth/consent')}>{t('auth.demo.consentPage')}</a>
-          <a href={href('/auth/error?reason=domain')}>{t('auth.error.title')}</a
-          >
+          <a href={href('/auth/error?reason=domain')}>
+            {t('auth.error.title')}
+          </a>
           <a href={href('/auth/done')}>{t('auth.done.title')}</a>
         </nav>
       {:else}
@@ -431,9 +435,10 @@
             ? t('auth.demo.codesNote')
             : t('auth.demo.codeHint')}
         </p>
-        <button type="button" class="demo-link" onclick={back}
-          ><ArrowLeft size={14} /> {t('auth.demo.backToPersonas')}</button
-        >
+        <button type="button" class="demo-link" onclick={back}>
+          <ArrowLeft size={14} />
+          {t('auth.demo.backToPersonas')}
+        </button>
       {/if}
     </DemoPanel>
   {/snippet}

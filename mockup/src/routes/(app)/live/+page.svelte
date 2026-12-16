@@ -141,12 +141,12 @@
               <span class="slot nums">{entry.slot}</span>
               <span class="grow">
                 <PartyLabel value={entry.caller ?? 'anonymous'} size={30} />
-                <span class="xs muted"
-                  >{t('calls.parking.by', {
+                <span class="xs muted">
+                  {t('calls.parking.by', {
                     name: userById(entry.parkedByUserId)?.name ?? '—',
                     duration: formatDuration(secondsSince(entry.parkedAt))
-                  })}</span
-                >
+                  })}
+                </span>
               </span>
               <Button
                 size="sm"
@@ -161,8 +161,10 @@
                       success: 'calls.parking.retrieved',
                       successParams: { slot: entry.slot }
                     }
-                  )}>{t('calls.parking.retrieve')}</Button
+                  )}
               >
+                {t('calls.parking.retrieve')}
+              </Button>
             </li>
           {/each}
         </ul>

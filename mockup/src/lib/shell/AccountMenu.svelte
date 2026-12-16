@@ -59,20 +59,27 @@
         onclick={() => {
           open = false;
           go('/me/profile');
-        }}><UserCog size={16} /> {t('nav.me')}</button
+        }}
       >
+        <UserCog size={16} />
+        {t('nav.me')}
+      </button>
       <button
         type="button"
         onclick={() => {
           open = false;
           go('/me/security');
-        }}><ShieldCheck size={16} /> {t('account.security')}</button
+        }}
       >
+        <ShieldCheck size={16} />
+        {t('account.security')}
+      </button>
       <div class="prefs">
         <div class="pref">
-          <span class="pref-label"
-            ><Languages size={16} /> {t('account.language')}</span
-          >
+          <span class="pref-label">
+            <Languages size={16} />
+            {t('account.language')}
+          </span>
           <Segmented
             size="sm"
             value={session.locale}
@@ -85,9 +92,10 @@
           />
         </div>
         <div class="pref">
-          <span class="pref-label"
-            ><SunMoon size={16} /> {t('account.theme')}</span
-          >
+          <span class="pref-label">
+            <SunMoon size={16} />
+            {t('account.theme')}
+          </span>
           <Segmented
             size="sm"
             value={session.theme}
@@ -108,8 +116,11 @@
           open = false;
           signOut();
           go('/auth/signin');
-        }}><LogOut size={16} /> {t('account.signOut')}</button
+        }}
       >
+        <LogOut size={16} />
+        {t('account.signOut')}
+      </button>
     </div>
   {/if}
 </div>

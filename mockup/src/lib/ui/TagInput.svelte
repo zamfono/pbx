@@ -61,8 +61,10 @@
         <button
           type="button"
           aria-label={t('common.remove')}
-          onclick={() => remove(value)}><X size={12} /></button
+          onclick={() => remove(value)}
         >
+          <X size={12} />
+        </button>
       {/if}
     </span>
   {/each}

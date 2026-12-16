@@ -127,9 +127,9 @@
           <span class="step-icon"><Glyph size={18} /></span>
           <span class="step-text">
             <strong>{t(`groups.hours.step.${step.key}`)}</strong>
-            <span class="small muted"
-              >{t(`groups.hours.step.${step.key}.body`)}</span
-            >
+            <span class="small muted">
+              {t(`groups.hours.step.${step.key}.body`)}
+            </span>
           </span>
         </li>
       {/each}
@@ -159,9 +159,9 @@
           <a class="who" href={href(row.path)}>
             <span class="who-icon"><Glyph size={14} /></span>
             <span class="strong">{row.name}</span>
-            <span class="xs muted"
-              >{t(`groups.hours.kind.${row.scope.kind}`)}</span
-            >
+            <span class="xs muted">
+              {t(`groups.hours.kind.${row.scope.kind}`)}
+            </span>
           </a>
         {:else if key === 'hours'}
           {#if row.hours === null}
@@ -174,11 +174,9 @@
         {:else if key === 'ooo'}
           {@const rule = nextRule(row.rules)}
           {#if rule === undefined}
-            <span class="faint small"
-              >{row.rules.length > 0
-                ? t('groups.hours.oooInactiveOnly')
-                : '—'}</span
-            >
+            <span class="faint small">
+              {row.rules.length > 0 ? t('groups.hours.oooInactiveOnly') : '—'}
+            </span>
           {:else if ruleInEffect(rule, now)}
             <Badge tone="mucki" dot>
               {rule.expiresAt === null

@@ -56,8 +56,10 @@
     type="button"
     class="menu-btn"
     aria-label={t('topbar.menu')}
-    onclick={onmenu}><Menu size={20} /></button
+    onclick={onmenu}
   >
+    <Menu size={20} />
+  </button>
   <a class="brand" href="/overview">
     <Logo size={30} />
     <span class="brand-text">
@@ -79,13 +81,13 @@
       {#if searchOpen}<X size={18} />{:else}<Search size={18} />{/if}
     </button>
     {#if me?.extension}
-      <span class="presence-slot"
-        ><PresenceToggle
+      <span class="presence-slot">
+        <PresenceToggle
           userId={actor.id}
           status={presenceOf(actor.id)}
           compact
-        /></span
-      >
+        />
+      </span>
     {/if}
     <EventBell />
     <button

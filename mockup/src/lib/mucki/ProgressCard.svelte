@@ -30,9 +30,9 @@
 <div class="progress" class:finished={message.finished}>
   <div class="head">
     <strong class="nums">{t(message.labelKey, { done, total })}</strong>
-    {#if isExpert() && message.operation}<code
-        >{message.operation} × {total}</code
-      >{/if}
+    {#if isExpert() && message.operation}<code>
+        {message.operation} × {total}
+      </code>{/if}
   </div>
   <div
     class="bar"

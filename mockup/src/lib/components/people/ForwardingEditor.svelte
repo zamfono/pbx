@@ -96,8 +96,9 @@
     {@const shadowed = unconditional && condition !== 'unconditional'}
     <section class="rule" class:on={target !== null} class:shadowed>
       <header class="rule-head">
-        <span class="icon" aria-hidden="true"><PhoneForwarded size={18} /></span
-        >
+        <span class="icon" aria-hidden="true">
+          <PhoneForwarded size={18} />
+        </span>
         <div class="titles">
           <h3>{t(`people.forwarding.${condition}`)}</h3>
           <p class="small muted">{t(`people.forwarding.${condition}.help`)}</p>
@@ -138,8 +139,9 @@
       <Button
         variant="ghost"
         onclick={() => ((draft = { ...base }), (error = null))}
-        >{t('people.discard')}</Button
       >
+        {t('people.discard')}
+      </Button>
     {:else}
       <span class="grow"></span>
     {/if}
@@ -148,8 +150,10 @@
       op="users.setForwarding"
       loading={saving}
       disabled={!dirty}
-      onclick={save}>{t('common.save')}</Button
+      onclick={save}
     >
+      {t('common.save')}
+    </Button>
   </div>
 </div>
 

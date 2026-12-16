@@ -151,8 +151,10 @@
       variant="primary"
       icon={Plus}
       disabled={liveTrunks().length === 0}
-      onclick={add}>{t('outboundRoutes.add')}</Button
+      onclick={add}
     >
+      {t('outboundRoutes.add')}
+    </Button>
   {/snippet}
 </PageHeader>
 
@@ -161,11 +163,11 @@
     {#if shadowed}
       <div class="alert" role="status">
         <TriangleAlert size={18} />
-        <span
-          >{t('outboundRoutes.catchAllNotLast', {
+        <span>
+          {t('outboundRoutes.catchAllNotLast', {
             position: catchAllIndex + 1
-          })}</span
-        >
+          })}
+        </span>
       </div>
     {:else if routes.length > 0 && !lastIsCatchAll}
       <div class="alert" role="status">
@@ -184,9 +186,9 @@
           {#if liveTrunks().length === 0}
             <Button href={href('/trunks/new')}>{t('trunks.add')}</Button>
           {:else}
-            <Button variant="primary" icon={Plus} onclick={add}
-              >{t('outboundRoutes.add')}</Button
-            >
+            <Button variant="primary" icon={Plus} onclick={add}>
+              {t('outboundRoutes.add')}
+            </Button>
           {/if}
         {/snippet}
       </EmptyState>
@@ -204,9 +206,9 @@
                 edit(routes.filter((_, position) => position !== index))}
             />
             {#if index < routes.length - 1}
-              <span class="next" aria-hidden="true"
-                >{t('outboundRoutes.thenNext')}</span
-              >
+              <span class="next" aria-hidden="true">
+                {t('outboundRoutes.thenNext')}
+              </span>
             {/if}
           </li>
         {/each}
@@ -227,14 +229,18 @@
           onclick={() => {
             edited = null;
             problem = null;
-          }}>{t('trunks.discard')}</Button
+          }}
         >
+          {t('trunks.discard')}
+        </Button>
         <Button
           variant="primary"
           loading={saving}
           op="outboundRoutes.replace"
-          onclick={save}>{t('outboundRoutes.save')}</Button
+          onclick={save}
         >
+          {t('outboundRoutes.save')}
+        </Button>
       </div>
     {/if}
   </div>

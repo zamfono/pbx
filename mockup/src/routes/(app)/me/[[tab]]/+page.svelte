@@ -68,9 +68,9 @@
       <h1>{me.name}</h1>
       <div class="row" style="--gap: 6px">
         <RoleChip role={me.role} />
-        {#if me.extension}<Badge tone="primary"
-            >{t('people.ext', { ext: me.extension })}</Badge
-          >{/if}
+        {#if me.extension}<Badge tone="primary">
+            {t('people.ext', { ext: me.extension })}
+          </Badge>{/if}
         {#if me.email}<span class="small muted truncate">{me.email}</span>{/if}
         {#if isExpert()}<code class="xs faint">{me.id}</code>{/if}
       </div>

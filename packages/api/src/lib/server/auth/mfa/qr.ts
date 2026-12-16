@@ -11,8 +11,7 @@ export function qrSvg(text: string): string {
   return toSvgSource(generate(text), {
     on: '#000',
     off: '#fff',
-    padX: QUIET_ZONE,
-    padY: QUIET_ZONE,
+    pad: QUIET_ZONE,
     xmlDeclaration: false
   });
 }

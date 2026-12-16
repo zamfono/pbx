@@ -95,13 +95,13 @@
             class:new={!saved.includes(slot)}
           >
             <span class="ext nums">{slot}</span>
-            <span class="state xs"
-              >{entry
+            <span class="state xs">
+              {entry
                 ? t('calls.parking.occupied')
                 : saved.includes(slot)
                   ? t('calls.parking.free')
-                  : t('calls.parking.unsaved')}</span
-            >
+                  : t('calls.parking.unsaved')}
+            </span>
           </div>
         {/each}
       </div>
@@ -141,8 +141,10 @@
                       ref.kind === 'user'
                         ? `/users/${ref.id}`
                         : `/ring-groups/${ref.id}`
-                    )}>{ref.label}</a
+                    )}
                   >
+                    {ref.label}
+                  </a>
                 </li>
               {/each}
             </ul>
@@ -155,16 +157,20 @@
             op="parking.set"
             loading={saving}
             disabled={!dirty}
-            onclick={save}>{t('common.save')}</Button
+            onclick={save}
           >
+            {t('common.save')}
+          </Button>
           {#if dirty}
             <Button
               variant="ghost"
               onclick={() => {
                 draft = null;
                 failure = null;
-              }}>{t('common.cancel')}</Button
+              }}
             >
+              {t('common.cancel')}
+            </Button>
           {/if}
         </div>
       </div>
@@ -185,12 +191,12 @@
                 <span class="badge nums">{entry.slot}</span>
                 <span class="grow">
                   <PartyLabel value={entry.caller ?? 'anonymous'} size={30} />
-                  <span class="xs muted"
-                    >{t('calls.parking.by', {
+                  <span class="xs muted">
+                    {t('calls.parking.by', {
                       name: userById(entry.parkedByUserId)?.name ?? '—',
                       duration: formatDuration(secondsSince(entry.parkedAt))
-                    })}</span
-                  >
+                    })}
+                  </span>
                 </span>
                 <Button
                   size="sm"
@@ -205,8 +211,10 @@
                         success: 'calls.parking.retrieved',
                         successParams: { slot: entry.slot }
                       }
-                    )}>{t('calls.parking.retrieve')}</Button
+                    )}
                 >
+                  {t('calls.parking.retrieve')}
+                </Button>
               </li>
             {/each}
           </ul>
@@ -214,9 +222,9 @@
       </Card>
       <Card title={t('calls.parking.timeout')} icon={Timer}>
         <p class="timeout">
-          <span class="value nums"
-            >{formatSeconds(settings.parkingTimeoutS)}</span
-          >
+          <span class="value nums">
+            {formatSeconds(settings.parkingTimeoutS)}
+          </span>
         </p>
         <p class="small muted">{t('calls.parking.timeoutHelp')}</p>
         <p class="small">

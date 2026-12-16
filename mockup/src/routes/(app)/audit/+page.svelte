@@ -185,55 +185,51 @@
     ariaLabel={t('audit.filter.state')}
   />
   <div class="filter-grid">
-    <Field label={t('audit.filter.kind')} id="audit-kind"
-      ><Select
-        id="audit-kind"
-        bind:value={entityKind}
-        options={kindOptions}
-      /></Field
-    >
-    <Field label={t('audit.filter.actor')} id="audit-actor"
-      ><Select
+    <Field label={t('audit.filter.kind')} id="audit-kind">
+      <Select id="audit-kind" bind:value={entityKind} options={kindOptions} />
+    </Field>
+    <Field label={t('audit.filter.actor')} id="audit-actor">
+      <Select
         id="audit-actor"
         bind:value={actorUserId}
         options={actorOptions}
-      /></Field
-    >
-    <Field label={t('audit.filter.operation')} id="audit-operation"
-      ><Select
+      />
+    </Field>
+    <Field label={t('audit.filter.operation')} id="audit-operation">
+      <Select
         id="audit-operation"
         bind:value={operation}
         options={operationOptions}
-      /></Field
-    >
-    <Field label={t('audit.filter.from')} id="audit-from"
-      ><TextInput id="audit-from" type="date" bind:value={from} /></Field
-    >
-    <Field label={t('audit.filter.to')} id="audit-to"
-      ><TextInput id="audit-to" type="date" bind:value={to} /></Field
-    >
+      />
+    </Field>
+    <Field label={t('audit.filter.from')} id="audit-from">
+      <TextInput id="audit-from" type="date" bind:value={from} />
+    </Field>
+    <Field label={t('audit.filter.to')} id="audit-to">
+      <TextInput id="audit-to" type="date" bind:value={to} />
+    </Field>
     {#if isExpert()}
-      <Field label={t('audit.filter.channel')} id="audit-channel" expert
-        ><Select
+      <Field label={t('audit.filter.channel')} id="audit-channel" expert>
+        <Select
           id="audit-channel"
           bind:value={channel}
           options={channelOptions}
-        /></Field
-      >
-      <Field label={t('audit.filter.client')} id="audit-client" expert
-        ><Select
+        />
+      </Field>
+      <Field label={t('audit.filter.client')} id="audit-client" expert>
+        <Select
           id="audit-client"
           bind:value={clientId}
           options={clientOptions}
-        /></Field
-      >
+        />
+      </Field>
     {/if}
   </div>
   {#if filtered}
     <div>
-      <Button size="sm" variant="ghost" icon={FilterX} onclick={reset}
-        >{t('audit.filter.reset')}</Button
-      >
+      <Button size="sm" variant="ghost" icon={FilterX} onclick={reset}>
+        {t('audit.filter.reset')}
+      </Button>
     </div>
   {/if}
 </section>
@@ -276,29 +272,31 @@
             <span
               class="time small muted"
               title={formatDateTime(entry.createdAt)}
-              >{formatRelative(entry.createdAt)}</span
             >
+              {formatRelative(entry.createdAt)}
+            </span>
           </div>
           <div class="meta">
             {#if href !== null}
-              <a class="entity" {href}
-                >{entityLabel(entry.entityKind, entry.entityId)}<ArrowRight
+              <a class="entity" {href}>
+                {entityLabel(entry.entityKind, entry.entityId)}<ArrowRight
                   size={13}
-                /></a
-              >
+                />
+              </a>
             {:else}
-              <span class="entity plain"
-                >{entityLabel(entry.entityKind, entry.entityId)}</span
-              >
+              <span class="entity plain">
+                {entityLabel(entry.entityKind, entry.entityId)}
+              </span>
             {/if}
             {#if entry.channel === 'mcp'}
-              <Badge tone="mucki" icon={Bot}
-                >{entry.clientName ?? t('audit.channel.mcp')}</Badge
-              >
+              <Badge tone="mucki" icon={Bot}>
+                {entry.clientName ?? t('audit.channel.mcp')}
+              </Badge>
             {/if}
             {#if isExpert()}
-              <Badge tone="neutral">{t(`audit.channel.${entry.channel}`)}</Badge
-              >
+              <Badge tone="neutral">
+                {t(`audit.channel.${entry.channel}`)}
+              </Badge>
               <OpBadge op={entry.operation} />
             {/if}
             {#if entry.undoneAt !== null}
@@ -306,18 +304,20 @@
                 tone="warn"
                 icon={Undo2}
                 title={formatDateTime(entry.undoneAt)}
-                >{t('audit.undoneBadge', {
-                  at: formatRelative(entry.undoneAt)
-                })}</Badge
               >
+                {t('audit.undoneBadge', {
+                  at: formatRelative(entry.undoneAt)
+                })}
+              </Badge>
             {/if}
             {#if reverted !== undefined}
               <button
                 type="button"
                 class="link small"
                 onclick={() => showEntry(reverted.id)}
-                >{t('audit.reverts', { what: operationText(reverted) })}</button
               >
+                {t('audit.reverts', { what: operationText(reverted) })}
+              </button>
             {/if}
             {#if !entry.undoable && entry.revertsId === null && entry.undoneAt === null}
               <span class="xs faint">{t('audit.notUndoable')}</span>
@@ -330,8 +330,10 @@
                   <dt>
                     {fieldLabel(entry.entityKind, change.field)}
                     {#if isExpert() && fieldLabel(entry.entityKind, change.field) !== change.field}<code
-                        class="xs faint">{change.field}</code
-                      >{/if}
+                        class="xs faint"
+                      >
+                        {change.field}
+                      </code>{/if}
                   </dt>
                   <dd>
                     <span class="from">
@@ -355,9 +357,9 @@
           {#if isExpert()}
             <div class="ids xs faint">
               <code>{entry.id}</code>
-              {#if entry.entityId}<code
-                  >{entry.entityKind}:{entry.entityId}</code
-                >{/if}
+              {#if entry.entityId}<code>
+                  {entry.entityKind}:{entry.entityId}
+                </code>{/if}
               {#if entry.clientId}<code>{entry.clientId}</code>{/if}
             </div>
           {/if}
@@ -374,8 +376,10 @@
                   'audit.undo',
                   { id: entry.id },
                   { success: 'audit.undone' }
-                )}>{t('common.undo')}</Button
+                )}
             >
+              {t('common.undo')}
+            </Button>
           {/if}
         </div>
       </li>
@@ -383,9 +387,9 @@
   </ol>
   {#if entries.length > shown}
     <div class="more">
-      <Button variant="ghost" onclick={() => (shown += PAGE)}
-        >{t('audit.more', { count: entries.length - shown })}</Button
-      >
+      <Button variant="ghost" onclick={() => (shown += PAGE)}>
+        {t('audit.more', { count: entries.length - shown })}
+      </Button>
     </div>
   {/if}
 {/if}

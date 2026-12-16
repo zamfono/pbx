@@ -304,8 +304,10 @@
       variant="primary"
       icon={Upload}
       op="audio.create"
-      onclick={() => openUpload()}>{t('groups.audio.upload')}</Button
+      onclick={() => openUpload()}
     >
+      {t('groups.audio.upload')}
+    </Button>
   {/snippet}
 </PageHeader>
 
@@ -322,8 +324,10 @@
           variant="ghost"
           icon={Upload}
           op="audio.create"
-          onclick={() => openUpload(section.kind)}>{t('common.add')}</Button
+          onclick={() => openUpload(section.kind)}
         >
+          {t('common.add')}
+        </Button>
       {/snippet}
       {#if section.items.length === 0}
         <p class="small muted">{t('groups.audio.none')}</p>
@@ -356,9 +360,9 @@
                 <div class="title-row">
                   <span class="label strong truncate">{asset.label}</span>
                   {#if asset.bundled}
-                    <Badge tone="lime" title={t('groups.audio.bundledHelp')}
-                      >{t('groups.audio.bundled')}</Badge
-                    >
+                    <Badge tone="lime" title={t('groups.audio.bundledHelp')}>
+                      {t('groups.audio.bundled')}
+                    </Badge>
                   {/if}
                 </div>
                 <button
@@ -391,15 +395,15 @@
                 <div class="meta xs muted">
                   <span class="nums">{formatDuration(asset.durationS)}</span>
                   <span aria-hidden="true">·</span>
-                  <span
-                    >{asset.bundled
+                  <span>
+                    {asset.bundled
                       ? t('groups.audio.since', {
                           date: formatDate(asset.createdAt)
                         })
                       : t('groups.audio.uploaded', {
                           date: formatDate(asset.createdAt)
-                        })}</span
-                  >
+                        })}
+                  </span>
                   {#if isExpert()}<code class="faint">{asset.id}</code>{/if}
                 </div>
               </div>
@@ -409,9 +413,9 @@
                 {:else}
                   <span class="xs muted">{t('groups.audio.usedBy')}</span>
                   {#each refs as ref (`${ref.kind}:${ref.id}:${ref.label}`)}
-                    <a class="chip" href={refHref(ref) ?? undefined}
-                      >{ref.label}</a
-                    >
+                    <a class="chip" href={refHref(ref) ?? undefined}>
+                      {ref.label}
+                    </a>
                   {/each}
                 {/if}
               </div>
@@ -480,21 +484,21 @@
             void pick(event.dataTransfer?.files[0]);
           }}
         >
-          <span class="drop-icon"
-            >{#if picked === null}<Upload size={22} />{:else}<FileAudio
+          <span class="drop-icon">
+            {#if picked === null}<Upload size={22} />{:else}<FileAudio
                 size={22}
-              />{/if}</span
-          >
+              />{/if}
+          </span>
           {#if picked === null}
             <span class="strong">{t('groups.audio.dropTitle')}</span>
             <span class="xs muted">{t('groups.audio.dropHint')}</span>
           {:else}
             <span class="strong truncate">{picked.file.name}</span>
-            <span class="xs muted nums"
-              >{formatBytes(picked.file.size)} · {formatDuration(
+            <span class="xs muted nums">
+              {formatBytes(picked.file.size)} · {formatDuration(
                 picked.durationS
-              )} · {picked.mimeType}</span
-            >
+              )} · {picked.mimeType}
+            </span>
           {/if}
           <input
             id="audio-file"
@@ -556,10 +560,9 @@
     {#if phase === 'transcoding'}
       <div class="transcode" role="status">
         <span class="small strong">{t('groups.audio.transcoding')}</span>
-        <span class="bar"
-          ><span class="fill" style:animation-duration="{TRANSCODE_MS}ms"
-          ></span></span
-        >
+        <span class="bar">
+          <span class="fill" style:animation-duration="{TRANSCODE_MS}ms"></span>
+        </span>
       </div>
     {/if}
     {#if uploadError !== null && uploadError.field !== 'upload' && uploadError.field !== 'label'}
@@ -570,15 +573,19 @@
     <Button
       variant="ghost"
       disabled={phase !== 'idle'}
-      onclick={() => (uploading = false)}>{t('common.cancel')}</Button
+      onclick={() => (uploading = false)}
     >
+      {t('common.cancel')}
+    </Button>
     <Button
       variant="primary"
       icon={Upload}
       loading={phase !== 'idle'}
       op="audio.create"
-      onclick={submit}>{t('groups.audio.uploadAction')}</Button
+      onclick={submit}
     >
+      {t('groups.audio.uploadAction')}
+    </Button>
   {/snippet}
 </Drawer>
 
@@ -599,12 +606,12 @@
     {/snippet}
   </FormField>
   {#snippet footer()}
-    <Button variant="ghost" onclick={() => (renaming = null)}
-      >{t('common.cancel')}</Button
-    >
-    <Button variant="primary" op="audio.update" onclick={rename}
-      >{t('common.save')}</Button
-    >
+    <Button variant="ghost" onclick={() => (renaming = null)}>
+      {t('common.cancel')}
+    </Button>
+    <Button variant="primary" op="audio.update" onclick={rename}>
+      {t('common.save')}
+    </Button>
   {/snippet}
 </Dialog>
 

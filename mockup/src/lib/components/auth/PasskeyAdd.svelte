@@ -47,8 +47,10 @@
     {variant}
     icon={FingerprintPattern}
     loading={busy}
-    op="auth.passkeyAdd">{t('auth.passkey.add')}</Button
+    op="auth.passkeyAdd"
   >
+    {t('auth.passkey.add')}
+  </Button>
   {#if failed}<p class="error" role="alert">
       {t('errors.auth.passkeyFailed')}
     </p>{/if}

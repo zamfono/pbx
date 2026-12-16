@@ -8,6 +8,7 @@ import { migratedTestDb, seedSettings } from '@zamfono/shared/testDb.js';
 import { testKeyring } from '#testing/fixtures.js';
 
 import { voicemailAttachment } from '../audio/transcode.js';
+import { BinaryResult } from '../binaryResult.js';
 import { relayFromSettings } from './relay.js';
 import { sendMail, type SetupOrResetRequest } from './send.js';
 
@@ -145,11 +146,11 @@ describe('sendMail', () => {
     await insertSettings(db, { smtpHost: 'smtp.example.test' });
     await insertUser(db, 'u1', 'user@example.test');
     const { transport, sent } = fakeTransport();
-    vi.mocked(voicemailAttachment).mockReturnValueOnce({
-      filename: 'vm1.mp3',
-      read: () => Promise.reject(new Error('ffmpeg: exit 1')),
-      contentType: 'audio/mpeg'
-    });
+    vi.mocked(voicemailAttachment).mockReturnValueOnce(
+      new BinaryResult('audio/mpeg', 'vm1.mp3', () =>
+        Promise.reject(new Error('ffmpeg: exit 1'))
+      )
+    );
 
     const req: MailRequest = {
       kind: 'voicemail',

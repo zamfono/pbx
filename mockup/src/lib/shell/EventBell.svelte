@@ -108,10 +108,10 @@
           {#each events as event (event.id)}
             <li class:new={event.at > seenAt}>
               <span class="what">{describe(event)}</span>
-              <span class="when"
-                >{formatRelative(event.at)}{#if isExpert()}
-                  · <code>{event.type}</code>{/if}</span
-              >
+              <span class="when">
+                {formatRelative(event.at)}{#if isExpert()}
+                  · <code>{event.type}</code>{/if}
+              </span>
             </li>
           {/each}
         </ul>

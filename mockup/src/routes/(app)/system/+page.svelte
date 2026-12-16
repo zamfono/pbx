@@ -109,8 +109,10 @@
       icon={RefreshCw}
       op="system.checkUpdate"
       loading={checking}
-      onclick={check}>{t('system.check.now')}</Button
+      onclick={check}
     >
+      {t('system.check.now')}
+    </Button>
   {/snippet}
 </PageHeader>
 
@@ -119,9 +121,9 @@
     <div class="banner maintenance" role="status">
       <LoaderCircle size={20} class="spin" />
       <div>
-        <strong
-          >{t('system.maintenance.title', { version: last.to ?? '' })}</strong
-        >
+        <strong>
+          {t('system.maintenance.title', { version: last.to ?? '' })}
+        </strong>
         <span class="small">{t('system.maintenance.body')}</span>
       </div>
     </div>
@@ -133,42 +135,43 @@
         {#if update.latest !== null && update.updatable && !info.maintenance}
           <div class="release">
             <span class="version">{update.latest.version}</span>
-            <span class="small"
-              >{t('system.update.available', {
+            <span class="small">
+              {t('system.update.available', {
                 current: update.current ?? '—',
                 date: formatDate(update.latest.publishedAt)
-              })}</span
-            >
+              })}
+            </span>
             <a
               class="notes small"
               href={update.latest.url}
               target="_blank"
               rel="noreferrer"
-              >{t('system.update.notes')}<ExternalLink size={13} /></a
             >
+              {t('system.update.notes')}<ExternalLink size={13} />
+            </a>
           </div>
           {#if canUpdate}
             <div class="update-box">
               <div class="rule" class:ok={backupFresh}>
                 {#if backupFresh}
                   <CircleCheck size={16} />
-                  <span
-                    >{t('system.update.backupOk', {
+                  <span>
+                    {t('system.update.backupOk', {
                       at: formatRelative(lastGood)
-                    })}</span
-                  >
+                    })}
+                  </span>
                 {:else}
                   <DatabaseBackup size={16} />
-                  <span
-                    >{backupRunning
+                  <span>
+                    {backupRunning
                       ? t('system.update.backupRunning')
                       : t('system.update.backupNeeded', {
                           at:
                             lastGood === null
                               ? t('backups.schedule.never')
                               : formatRelative(lastGood)
-                        })}</span
-                  >
+                        })}
+                  </span>
                 {/if}
               </div>
               {#if isExpert()}
@@ -188,12 +191,14 @@
                   variant="lime"
                   icon={Rocket}
                   op="system.update"
-                  onclick={startUpdate}>{t('system.update.now')}</Button
+                  onclick={startUpdate}
                 >
+                  {t('system.update.now')}
+                </Button>
                 {#if !backupFresh}
-                  <Button variant="ghost" icon={DatabaseBackup} href="/backups"
-                    >{t('system.update.toBackups')}</Button
-                  >
+                  <Button variant="ghost" icon={DatabaseBackup} href="/backups">
+                    {t('system.update.toBackups')}
+                  </Button>
                 {/if}
               </div>
             </div>
@@ -207,11 +212,11 @@
         {:else if !info.maintenance}
           <div class="current">
             <CircleCheck size={20} />
-            <span
-              >{t('system.update.upToDate', {
+            <span>
+              {t('system.update.upToDate', {
                 version: update.current ?? '—'
-              })}</span
-            >
+              })}
+            </span>
           </div>
         {/if}
         <div class="last">
@@ -222,15 +227,19 @@
             <span class="small">
               {#if last.state === 'running'}<Badge
                   tone="info"
-                  icon={LoaderCircle}>{t('system.update.state.running')}</Badge
+                  icon={LoaderCircle}
                 >
+                  {t('system.update.state.running')}
+                </Badge>
               {:else if last.state === 'succeeded'}<Badge
                   tone="ok"
-                  icon={CircleCheck}>{t('system.update.state.succeeded')}</Badge
+                  icon={CircleCheck}
                 >
-              {:else}<Badge tone="danger" icon={CircleAlert}
-                  >{t('system.update.state.failed')}</Badge
-                >{/if}
+                  {t('system.update.state.succeeded')}
+                </Badge>
+              {:else}<Badge tone="danger" icon={CircleAlert}>
+                  {t('system.update.state.failed')}
+                </Badge>{/if}
               {t('system.update.lastLine', {
                 from: last.from ?? '—',
                 to: last.to ?? '—'
@@ -290,14 +299,14 @@
     <div class="grid-3">
       <Card title={t('system.auto.title')} icon={RefreshCw}>
         <div class="status-line">
-          <Badge tone={info.autoUpdate.enabled ? 'ok' : 'neutral'} dot
-            >{info.autoUpdate.enabled ? t('common.on') : t('common.off')}</Badge
-          >
-          <span class="small muted"
-            >{info.autoUpdate.enabled
+          <Badge tone={info.autoUpdate.enabled ? 'ok' : 'neutral'} dot>
+            {info.autoUpdate.enabled ? t('common.on') : t('common.off')}
+          </Badge>
+          <span class="small muted">
+            {info.autoUpdate.enabled
               ? t('system.auto.onBody')
-              : t('system.auto.offBody')}</span
-          >
+              : t('system.auto.offBody')}
+          </span>
         </div>
         {#if info.autoUpdate.failed !== null}
           <p class="small problem">
@@ -307,9 +316,9 @@
             })}
           </p>
         {/if}
-        <a class="more small" href="/settings/updates"
-          >{t('system.goSettings')}<ArrowRight size={13} /></a
-        >
+        <a class="more small" href="/settings/updates">
+          {t('system.goSettings')}<ArrowRight size={13} />
+        </a>
       </Card>
 
       <Card title={t('system.mail.title')} icon={Mail}>
@@ -320,25 +329,25 @@
             <Badge tone="ok" dot>{t('system.mail.ok')}</Badge>
             <span class="small muted">{formatRelative(info.mail.at)}</span>
           {:else}
-            <Badge tone="danger" dot
-              >{t(
+            <Badge tone="danger" dot>
+              {t(
                 `system.relayError.${info.mail.error?.class ?? 'unreachable'}`
-              )}</Badge
-            >
+              )}
+            </Badge>
             <span class="small muted">{info.mail.error?.message ?? ''}</span>
           {/if}
         </div>
-        <a class="more small" href="/settings/mail"
-          >{t('system.goSettings')}<ArrowRight size={13} /></a
-        >
+        <a class="more small" href="/settings/mail">
+          {t('system.goSettings')}<ArrowRight size={13} />
+        </a>
       </Card>
 
       <Card title={t('system.ringotel.title')} icon={Cloud}>
         <div class="status-line">
           {#if info.ringotel.profilePending || info.ringotel.rosterPending}
-            <Badge tone="info" icon={LoaderCircle}
-              >{t('system.ringotel.pending')}</Badge
-            >
+            <Badge tone="info" icon={LoaderCircle}>
+              {t('system.ringotel.pending')}
+            </Badge>
             <span class="small muted">
               {[
                 info.ringotel.profilePending
@@ -376,9 +385,11 @@
             dense
           >
             {#snippet cell(row, key)}
-              {#if key === 'type'}<code>{row.type}</code
-                >{:else if key === 'id'}<code class="xs">{row.id}</code
-                >{:else}<code class="xs">{row.field}</code>{/if}
+              {#if key === 'type'}<code>
+                  {row.type}
+                </code>{:else if key === 'id'}<code class="xs">
+                  {row.id}
+                </code>{:else}<code class="xs">{row.field}</code>{/if}
             {/snippet}
           </DataTable>
         {/if}

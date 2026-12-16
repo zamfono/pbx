@@ -170,9 +170,9 @@
       {:else}
         <DisplayValue mono>
           {formatPhone(did.number)}
-          {#if !isNumeric(did.number)}<span class="hint"
-              >{t('numbers.verbatim')}</span
-            >{/if}
+          {#if !isNumeric(did.number)}<span class="hint">
+              {t('numbers.verbatim')}
+            </span>{/if}
         </DisplayValue>
       {/if}
     </FormField>
@@ -213,9 +213,9 @@
   {#snippet footer()}
     {#if did !== null && !isMain}
       <span class="left">
-        <Button variant="ghost" icon={Trash2} op="dids.delete" onclick={remove}
-          >{t('common.delete')}</Button
-        >
+        <Button variant="ghost" icon={Trash2} op="dids.delete" onclick={remove}>
+          {t('common.delete')}
+        </Button>
       </span>
     {/if}
     <Button variant="ghost" onclick={onclose}>{t('common.cancel')}</Button>

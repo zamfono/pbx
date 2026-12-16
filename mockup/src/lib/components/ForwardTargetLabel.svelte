@@ -118,15 +118,16 @@
 <span class="target">
   <span class="icon"><Glyph size={14} /></span>
   {#if link && view.path}
-    <a href={href(view.path)} onclick={event => event.stopPropagation()}
-      >{view.text}</a
-    >
+    <a href={href(view.path)} onclick={event => event.stopPropagation()}>
+      {view.text}
+    </a>
   {:else}
     <span>{view.text}</span>
   {/if}
   {#if target}<span class="kind">{t(`target.kind.${target.kind}`)}</span>{/if}
-  {#if view.recorded}<span class="rec" title={t('target.recorded')}>REC</span
-    >{/if}
+  {#if view.recorded}<span class="rec" title={t('target.recorded')}>
+      REC
+    </span>{/if}
 </span>
 
 <style>

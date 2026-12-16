@@ -55,8 +55,10 @@
           {#each columns as column (column.key)}
             <th
               style:width={column.width}
-              style:text-align={column.align ?? 'left'}>{column.label}</th
+              style:text-align={column.align ?? 'left'}
             >
+              {column.label}
+            </th>
           {/each}
         </tr>
       </thead>
@@ -73,9 +75,9 @@
             tabindex={onRowClick ? 0 : undefined}
           >
             {#each columns as column (column.key)}
-              <td style:text-align={column.align ?? 'left'}
-                >{@render cell(row, column.key)}</td
-              >
+              <td style:text-align={column.align ?? 'left'}>
+                {@render cell(row, column.key)}
+              </td>
             {/each}
           </tr>
         {/each}

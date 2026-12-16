@@ -46,16 +46,18 @@
     <div class="bar">
       <span class="small muted">{t('settings.unsaved')}</span>
       <div class="row">
-        <Button variant="ghost" size="sm" onclick={() => form.discard()}
-          >{t('settings.discard')}</Button
-        >
+        <Button variant="ghost" size="sm" onclick={() => form.discard()}>
+          {t('settings.discard')}
+        </Button>
         <Button
           variant="primary"
           size="sm"
           op="settings.update"
           loading={form.saving}
-          onclick={() => form.save()}>{t('common.save')}</Button
+          onclick={() => form.save()}
         >
+          {t('common.save')}
+        </Button>
       </div>
     </div>
   {/if}

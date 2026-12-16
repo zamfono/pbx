@@ -50,9 +50,9 @@
       <div>
         <strong>{cronSentence(value)}</strong>
         {#if runs.length > 0}
-          <span class="muted small"
-            >{t('system.cron.next', { runs: runs.join(' · ') })}</span
-          >
+          <span class="muted small">
+            {t('system.cron.next', { runs: runs.join(' · ') })}
+          </span>
         {/if}
       </div>
     {:else}

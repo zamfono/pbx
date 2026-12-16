@@ -38,9 +38,9 @@
   >
     {#if index === -1}<option value="-1" disabled>—</option>{/if}
     {#each options as option, position (position)}
-      <option value={String(position)} disabled={option.disabled}
-        >{option.label}</option
-      >
+      <option value={String(position)} disabled={option.disabled}>
+        {option.label}
+      </option>
     {/each}
   </select>
 </div>

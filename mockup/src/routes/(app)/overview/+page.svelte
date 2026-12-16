@@ -226,9 +226,9 @@
       <h1>{t(`calls.overview.greeting.${greeting}`, { name: firstName })}</h1>
       <div class="presence-row">
         <PresenceToggle userId={actor.id} {status} />
-        <span class="presence-note"
-          >{t(`calls.overview.presence.${status}`)}</span
-        >
+        <span class="presence-note">
+          {t(`calls.overview.presence.${status}`)}
+        </span>
       </div>
       {#if myLive.length > 0}
         <a class="on-call" href={href('/calls')}>
@@ -310,8 +310,10 @@
           size="sm"
           variant="ghost"
           iconRight={ArrowRight}
-          href={href('/calls')}>{t('calls.overview.allCalls')}</Button
+          href={href('/calls')}
         >
+          {t('calls.overview.allCalls')}
+        </Button>
       {/snippet}
       {#if recent.length === 0}
         <EmptyState icon={History} title={t('calls.mine.empty')} />
@@ -340,8 +342,9 @@
             variant="ghost"
             iconRight={ArrowRight}
             href={href('/voicemail')}
-            >{t('calls.overview.openVoicemail')}</Button
           >
+            {t('calls.overview.openVoicemail')}
+          </Button>
         {/snippet}
         {#if unread.length === 0}
           <p class="quiet">
@@ -355,11 +358,11 @@
                 <a href={href('/voicemail')} class="row-link">
                   <span class="unread-dot"></span>
                   <PartyLabel value={vm.caller} size={32} secondary="detail" />
-                  <span class="right xs muted"
-                    >{formatRelative(vm.createdAt)} · {formatDuration(
+                  <span class="right xs muted">
+                    {formatRelative(vm.createdAt)} · {formatDuration(
                       vm.durationS
-                    )}</span
-                  >
+                    )}
+                  </span>
                 </a>
               </li>
             {/each}
@@ -396,8 +399,10 @@
                           success: 'calls.parking.retrieved',
                           successParams: { slot: entry.slot }
                         }
-                      )}>{t('calls.parking.retrieve')}</Button
+                      )}
                   >
+                    {t('calls.parking.retrieve')}
+                  </Button>
                 </span>
               </li>
             {/each}
@@ -420,8 +425,10 @@
             size="sm"
             variant="ghost"
             iconRight={ArrowRight}
-            href={href('/live')}>{t('calls.overview.openLive')}</Button
+            href={href('/live')}
           >
+            {t('calls.overview.openLive')}
+          </Button>
         {/snippet}
         {#if live.length === 0}
           <p class="quiet">{t('calls.live.empty')}</p>
@@ -434,14 +441,14 @@
                     class="live-dot"
                     class:ringing={call.state === 'ringing'}
                   ></span>
-                  <span class="grow truncate small"
-                    ><span class="strong">{partyName(call.from)}</span> → {partyName(
+                  <span class="grow truncate small">
+                    <span class="strong">{partyName(call.from)}</span> → {partyName(
                       call.to
-                    )}</span
-                  >
-                  <span class="nums small strong"
-                    >{formatDuration(secondsSince(call.startedAt))}</span
-                  >
+                    )}
+                  </span>
+                  <span class="nums small strong">
+                    {formatDuration(secondsSince(call.startedAt))}
+                  </span>
                 </a>
               </li>
             {/each}
@@ -453,12 +460,12 @@
         <ul class="facts">
           {#each trunks as trunk (trunk.id)}
             <li>
-              <a href={href(`/trunks/${trunk.id}`)} class="strong"
-                >{trunk.name}</a
-              >
-              <Badge tone={TRUNK_TONE[trunk.status]} dot
-                >{t(`trunk.status.${trunk.status}`)}</Badge
-              >
+              <a href={href(`/trunks/${trunk.id}`)} class="strong">
+                {trunk.name}
+              </a>
+              <Badge tone={TRUNK_TONE[trunk.status]} dot>
+                {t(`trunk.status.${trunk.status}`)}
+              </Badge>
             </li>
             {#if trunk.registeredAt && trunk.status === 'registered'}
               <li class="xs muted">
@@ -478,45 +485,46 @@
           {#if system}
             <li>
               <span>{t('calls.overview.version')}</span>
-              <span class="mono small"
-                >{isExpert() ? system.api.display : system.api.version}</span
-              >
+              <span class="mono small">
+                {isExpert() ? system.api.display : system.api.version}
+              </span>
             </li>
             <li>
               <span>{t('calls.overview.updates')}</span>
               {#if system.update.latest && system.update.latest.version !== system.update.current}
-                <a href={href('/system')}
-                  ><Badge tone="lime"
-                    >{t('calls.overview.updateAvailable', {
+                <a href={href('/system')}>
+                  <Badge tone="lime">
+                    {t('calls.overview.updateAvailable', {
                       version: system.update.latest.version
-                    })}</Badge
-                  ></a
-                >
+                    })}
+                  </Badge>
+                </a>
               {:else}
                 <Badge tone="ok" dot>{t('calls.overview.upToDate')}</Badge>
               {/if}
             </li>
           {/if}
           <li>
-            <span class="row" style="--gap: 6px"
-              ><DatabaseBackup size={14} /> {t('calls.overview.backups')}</span
-            >
-            <a href={href('/backups')}
-              ><Badge tone={backupsOk ? 'ok' : 'danger'} dot
-                >{backupsOk
+            <span class="row" style="--gap: 6px">
+              <DatabaseBackup size={14} />
+              {t('calls.overview.backups')}
+            </span>
+            <a href={href('/backups')}>
+              <Badge tone={backupsOk ? 'ok' : 'danger'} dot>
+                {backupsOk
                   ? t('calls.overview.backupsOk')
-                  : t('calls.overview.backupsFailed')}</Badge
-              ></a
-            >
+                  : t('calls.overview.backupsFailed')}
+              </Badge>
+            </a>
           </li>
           {#each lastRuns as entry (entry.target.id)}
             <li class="xs muted">
               <span>{entry.target.kind.toUpperCase()}</span>
-              <span
-                >{entry.run
+              <span>
+                {entry.run
                   ? formatRelative(entry.run.finishedAt ?? entry.run.startedAt)
-                  : '—'}</span
-              >
+                  : '—'}
+              </span>
             </li>
           {/each}
         </ul>
@@ -525,18 +533,20 @@
 
     <Card title={t('calls.overview.volumeToday')} icon={ChartColumn}>
       {#snippet actions()}
-        <span class="small muted"
-          >{t('calls.overview.volumeSummary', {
+        <span class="small muted">
+          {t('calls.overview.volumeSummary', {
             count: formatNumber(callsToday),
             rate: rate === null ? '—' : `${Math.round(rate * 100)} %`
-          })}</span
-        >
+          })}
+        </span>
         <Button
           size="sm"
           variant="ghost"
           iconRight={ArrowRight}
-          href={href('/stats')}>{t('calls.overview.openStats')}</Button
+          href={href('/stats')}
         >
+          {t('calls.overview.openStats')}
+        </Button>
       {/snippet}
       <TimeChart
         buckets={volume}

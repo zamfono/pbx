@@ -38,8 +38,8 @@
   <h1 class="auth-title">{shown.title}</h1>
   <p class="auth-error">{shown.text}</p>
   {#if signIn}
-    <a class="auth-link" href={resolve('/oauth/authorize')}
-      >{dictionary.error.backToLogin}</a
-    >
+    <a class="auth-link" href={resolve('/oauth/authorize')}>
+      {dictionary.error.backToLogin}
+    </a>
   {/if}
 </div>

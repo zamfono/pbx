@@ -48,12 +48,13 @@
     {/each}
   </ol>
   <div class="actions">
-    <Button size="sm" icon={copied ? Check : Copy} onclick={copy}
-      >{copied ? t('common.copied') : t('common.copy')}</Button
-    >
-    <a class="download" href={download} download="recovery-codes.txt"
-      ><Download size={15} /> {t('auth.codes.download')}</a
-    >
+    <Button size="sm" icon={copied ? Check : Copy} onclick={copy}>
+      {copied ? t('common.copied') : t('common.copy')}
+    </Button>
+    <a class="download" href={download} download="recovery-codes.txt">
+      <Download size={15} />
+      {t('auth.codes.download')}
+    </a>
   </div>
   {#if oncontinue}
     <label class="saved">
@@ -65,8 +66,10 @@
       size="lg"
       full
       disabled={!saved}
-      onclick={oncontinue}>{continueLabel ?? t('auth.codes.continue')}</Button
+      onclick={oncontinue}
     >
+      {continueLabel ?? t('auth.codes.continue')}
+    </Button>
   {/if}
 </div>
 

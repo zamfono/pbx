@@ -262,9 +262,9 @@
           {:else if tenantSchedule !== null}
             <span class="small muted">{t('groups.sched.companyInactive')}</span>
           {:else}
-            <span class="small muted"
-              >{t('groups.sched.followsCompanyBody')}</span
-            >
+            <span class="small muted">
+              {t('groups.sched.followsCompanyBody')}
+            </span>
           {/if}
         {/if}
       </div>
@@ -362,8 +362,9 @@
               variant="ghost"
               size="sm"
               onclick={() => ((draft = null), (error = null))}
-              >{t('common.cancel')}</Button
             >
+              {t('common.cancel')}
+            </Button>
             <Button
               variant="primary"
               size="sm"
@@ -371,8 +372,10 @@
               disabled={!changed ||
                 scheduleError !== undefined ||
                 current.closedTarget === null}
-              onclick={save}>{t('common.save')}</Button
+              onclick={save}
             >
+              {t('common.save')}
+            </Button>
           {/if}
         </div>
       {/if}

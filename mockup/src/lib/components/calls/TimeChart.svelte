@@ -116,9 +116,14 @@
             y1={y(value)}
             y2={y(value)}
           />
-          <text class="axis" x={PAD.left - 8} y={y(value) + 4} text-anchor="end"
-            >{format(value)}</text
+          <text
+            class="axis"
+            x={PAD.left - 8}
+            y={y(value) + 4}
+            text-anchor="end"
           >
+            {format(value)}
+          </text>
         {/each}
       {/if}
       {#if kind === 'bar'}
@@ -160,9 +165,9 @@
         />
         {#each buckets as bucket, index (bucket.start)}
           {#if index % labelEvery === 0}
-            <text class="axis" x={x(index)} y={height - 8} text-anchor="middle"
-              >{tick(bucket.start)}</text
-            >
+            <text class="axis" x={x(index)} y={height - 8} text-anchor="middle">
+              {tick(bucket.start)}
+            </text>
           {/if}
         {/each}
       {/if}
@@ -185,11 +190,11 @@
         style:left="{Math.min(Math.max(x(hover), 60), width - 60)}px"
       >
         <span class="xs muted">{(long ?? tick)(readout.start)}</span>
-        <strong class="nums"
-          >{readout.value === null
+        <strong class="nums">
+          {readout.value === null
             ? t('calls.stats.noData')
-            : format(readout.value)}</strong
-        >
+            : format(readout.value)}
+        </strong>
       </div>
     {/if}
   </div>
@@ -197,13 +202,13 @@
     <caption>{label}</caption>
     <tbody>
       {#each buckets as bucket (bucket.start)}
-        <tr
-          ><th scope="row">{(long ?? tick)(bucket.start)}</th><td
-            >{bucket.value === null
+        <tr>
+          <th scope="row">{(long ?? tick)(bucket.start)}</th><td>
+            {bucket.value === null
               ? t('calls.stats.noData')
-              : format(bucket.value)}</td
-          ></tr
-        >
+              : format(bucket.value)}
+          </td>
+        </tr>
       {/each}
     </tbody>
   </table>

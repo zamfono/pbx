@@ -337,8 +337,10 @@
         variant="primary"
         icon={Plus}
         op="menus.create"
-        onclick={openCreate}>{t('groups.menu.add')}</Button
+        onclick={openCreate}
       >
+        {t('groups.menu.add')}
+      </Button>
     {/snippet}
   </PageHeader>
 
@@ -353,11 +355,10 @@
       {#if key === 'name'}
         <a class="strong" href={href(`/menus/${row.id}`)}>{row.name}</a>
       {:else if key === 'audio'}
-        <span class="audio-cell small"
-          ><Megaphone size={14} />
-          <span class="truncate">{audioById(row.audioId)?.label ?? '—'}</span
-          ></span
-        >
+        <span class="audio-cell small">
+          <Megaphone size={14} />
+          <span class="truncate">{audioById(row.audioId)?.label ?? '—'}</span>
+        </span>
       {:else if key === 'keys'}
         <span class="digits">
           {#each sortByDigits(row.targets) as option (option.digits)}
@@ -383,8 +384,10 @@
             variant="primary"
             icon={Plus}
             op="menus.create"
-            onclick={openCreate}>{t('groups.menu.add')}</Button
+            onclick={openCreate}
           >
+            {t('groups.menu.add')}
+          </Button>
         {/snippet}
       </EmptyState>
     {/snippet}
@@ -406,21 +409,22 @@
   >
     {#snippet meta()}
       <span class="row" style="--gap: 6px">
-        <Badge tone="primary" icon={Grid3x3}
-          >{t('groups.menu.keyCount', { count: menu.targets.length })}</Badge
-        >
+        <Badge tone="primary" icon={Grid3x3}>
+          {t('groups.menu.keyCount', { count: menu.targets.length })}
+        </Badge>
         {#each reachedVia.slice(0, 3) as ref (`${ref.kind}:${ref.id}:${ref.label}`)}
-          <a class="chip" href={refHref(ref) ?? undefined}
-            ><PhoneIncoming size={12} /> {ref.label}</a
-          >
+          <a class="chip" href={refHref(ref) ?? undefined}>
+            <PhoneIncoming size={12} />
+            {ref.label}
+          </a>
         {/each}
         {#if isExpert()}<code class="xs faint">{menu.id}</code>{/if}
       </span>
     {/snippet}
     {#snippet actions()}
-      <Button variant="ghost" icon={Trash2} op="menus.delete" onclick={remove}
-        >{t('common.delete')}</Button
-      >
+      <Button variant="ghost" icon={Trash2} op="menus.delete" onclick={remove}>
+        {t('common.delete')}
+      </Button>
     {/snippet}
   </PageHeader>
 
@@ -485,8 +489,9 @@
                   />
                 {/snippet}
               </FormField>
-              <a class="small" href={href('/audio')}>{t('groups.rg.toAudio')}</a
-              >
+              <a class="small" href={href('/audio')}>
+                {t('groups.rg.toAudio')}
+              </a>
             </div>
           </Card>
           <Card title={t('groups.menu.cardBehaviour')} icon={Repeat}>
@@ -571,11 +576,12 @@
             <Button
               variant="ghost"
               onclick={() => ((edits = {}), (settingsError = null))}
-              >{t('common.cancel')}</Button
             >
-            <Button variant="primary" op="menus.update" onclick={saveSettings}
-              >{t('common.save')}</Button
-            >
+              {t('common.cancel')}
+            </Button>
+            <Button variant="primary" op="menus.update" onclick={saveSettings}>
+              {t('common.save')}
+            </Button>
           </div>
         {/if}
       </div>
@@ -584,32 +590,33 @@
         <ol class="flow" aria-label={t('groups.menu.flowLabel')}>
           <li>
             <span class="flow-icon"><Megaphone size={16} /></span>
-            <span class="flow-text"
-              ><span class="xs muted">{t('groups.menu.flowGreeting')}</span
-              ><strong class="truncate"
-                >{audioById(menu.audioId)?.label ?? '—'}</strong
-              ></span
-            >
+            <span class="flow-text">
+              <span class="xs muted">
+                {t('groups.menu.flowGreeting')}
+              </span><strong class="truncate">
+                {audioById(menu.audioId)?.label ?? '—'}
+              </strong>
+            </span>
           </li>
           <li>
             <span class="flow-icon"><Grid3x3 size={16} /></span>
-            <span class="flow-text"
-              ><span class="xs muted">{t('groups.menu.flowWait')}</span><strong
-                >{t('groups.menu.flowWaitValue', {
+            <span class="flow-text">
+              <span class="xs muted">{t('groups.menu.flowWait')}</span><strong>
+                {t('groups.menu.flowWaitValue', {
                   seconds: menu.timeoutS
-                })}</strong
-              ></span
-            >
+                })}
+              </strong>
+            </span>
           </li>
           <li>
             <span class="flow-icon"><Repeat size={16} /></span>
-            <span class="flow-text"
-              ><span class="xs muted"
-                >{t('groups.menu.flowFallback', {
+            <span class="flow-text">
+              <span class="xs muted">
+                {t('groups.menu.flowFallback', {
                   attempts: menu.maxAttempts
-                })}</span
-              ><ForwardTargetLabel target={menu.fallbackTarget} /></span
-            >
+                })}
+              </span><ForwardTargetLabel target={menu.fallbackTarget} />
+            </span>
           </li>
         </ol>
 
@@ -652,8 +659,9 @@
               </div>
 
               <div class="sequences">
-                <span class="xs muted strong">{t('groups.menu.sequences')}</span
-                >
+                <span class="xs muted strong">
+                  {t('groups.menu.sequences')}
+                </span>
                 {#if sequences.length > 0}
                   <div class="row" style="--gap: 6px">
                     {#each sequences as option (option.digits)}
@@ -662,8 +670,9 @@
                         class="seq mono"
                         class:selected={selected === option.digits}
                         onclick={() => (selected = option.digits)}
-                        >{option.digits}</button
                       >
+                        {option.digits}
+                      </button>
                     {/each}
                   </div>
                 {/if}
@@ -676,9 +685,9 @@
                     invalid={sequenceError !== null}
                     onenter={addSequence}
                   />
-                  <Button size="sm" icon={Plus} onclick={addSequence}
-                    >{t('common.add')}</Button
-                  >
+                  <Button size="sm" icon={Plus} onclick={addSequence}>
+                    {t('common.add')}
+                  </Button>
                 </div>
                 {#if sequenceError !== null}<p
                     class="form-error xs"
@@ -713,8 +722,9 @@
                     variant="ghost"
                     icon={Trash2}
                     onclick={() => setKey(selected, null)}
-                    >{t('groups.menu.unassign')}</Button
                   >
+                    {t('groups.menu.unassign')}
+                  </Button>
                 </div>
               {:else}
                 <div class="unmapped">
@@ -727,8 +737,9 @@
                     variant="soft"
                     icon={Plus}
                     onclick={() => assign(selected)}
-                    >{t('groups.menu.assign')}</Button
                   >
+                    {t('groups.menu.assign')}
+                  </Button>
                 </div>
               {/if}
 
@@ -761,11 +772,12 @@
             <Button
               variant="ghost"
               onclick={() => ((mapEdits = null), (mapError = null))}
-              >{t('common.cancel')}</Button
             >
-            <Button variant="primary" op="menus.setTargets" onclick={saveMap}
-              >{t('common.save')}</Button
-            >
+              {t('common.cancel')}
+            </Button>
+            <Button variant="primary" op="menus.setTargets" onclick={saveMap}>
+              {t('common.save')}
+            </Button>
           </div>
         {/if}
       </div>
@@ -842,12 +854,12 @@
     {/if}
   </div>
   {#snippet footer()}
-    <Button variant="ghost" onclick={() => (creating = false)}
-      >{t('common.cancel')}</Button
-    >
-    <Button variant="primary" op="menus.create" onclick={create}
-      >{t('common.create')}</Button
-    >
+    <Button variant="ghost" onclick={() => (creating = false)}>
+      {t('common.cancel')}
+    </Button>
+    <Button variant="primary" op="menus.create" onclick={create}>
+      {t('common.create')}
+    </Button>
   {/snippet}
 </Drawer>
 

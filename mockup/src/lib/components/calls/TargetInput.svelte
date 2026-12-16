@@ -187,12 +187,12 @@
               status={item.userId ? presenceOf(item.userId) : undefined}
             />
           {:else}
-            <span class="glyph"
-              ><Icon
+            <span class="glyph">
+              <Icon
                 icon={item.kind === 'ringGroup' ? RadioTower : BookUser}
                 size={14}
-              /></span
-            >
+              />
+            </span>
           {/if}
           <span class="text">
             <span class="name truncate">{item.name}</span>

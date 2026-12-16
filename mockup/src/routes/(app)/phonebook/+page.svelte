@@ -197,8 +197,10 @@
         variant="primary"
         icon={Plus}
         op="contacts.create"
-        onclick={openNew}>{t('calls.book.add')}</Button
+        onclick={openNew}
       >
+        {t('calls.book.add')}
+      </Button>
     {/if}
   {/snippet}
 </PageHeader>
@@ -241,14 +243,16 @@
                 {#if contact.company && contact.company !== contact.displayName}<span
                     class="row"
                     style="--gap: 4px"
-                    ><Building2 size={12} />{contact.company}</span
-                  >{/if}
+                  >
+                    <Building2 size={12} />{contact.company}
+                  </span>{/if}
                 {#if contact.email}<a
                     class="row"
                     style="--gap: 4px"
                     href="mailto:{contact.email}"
-                    ><Mail size={12} />{contact.email}</a
-                  >{/if}
+                  >
+                    <Mail size={12} />{contact.email}
+                  </a>{/if}
               </span>
               {#if isExpert()}<code class="xs faint">{contact.id}</code>{/if}
             </div>
@@ -306,14 +310,14 @@
           <li>
             <Avatar name={user.name} size={36} status={presenceOf(user.id)} />
             <div class="info">
-              <span class="name"
-                >{user.name}{user.id === actor.id
+              <span class="name">
+                {user.name}{user.id === actor.id
                   ? ` · ${t('calls.live.you')}`
-                  : ''}</span
-              >
-              <span class="sub"
-                ><Presence status={presenceOf(user.id)} label size={7} /></span
-              >
+                  : ''}
+              </span>
+              <span class="sub">
+                <Presence status={presenceOf(user.id)} label size={7} />
+              </span>
             </div>
             <span class="ext nums">{user.extension}</span>
             {#if user.id !== actor.id && user.extension}
@@ -341,14 +345,14 @@
             <span class="glyph"><RadioTower size={18} /></span>
             <div class="info">
               <span class="name">{group.name}</span>
-              <span class="sub"
-                >{t('calls.book.members', {
+              <span class="sub">
+                {t('calls.book.members', {
                   count: members.length,
                   available: members.filter(
                     id => presenceOf(id) === 'available'
                   ).length
-                })}</span
-              >
+                })}
+              </span>
             </div>
             <span class="ext nums">{group.ext}</span>
             <IconButton
@@ -437,23 +441,26 @@
             variant="ghost"
             icon={Plus}
             onclick={() => draft.phones.push({ label: '', number: '' })}
-            >{t('calls.book.addPhone')}</Button
           >
+            {t('calls.book.addPhone')}
+          </Button>
         </div>
       </FormField>
       {#if errors._}<p class="error small">{errors._}</p>{/if}
     </div>
   {/if}
   {#snippet footer()}
-    <Button variant="ghost" onclick={() => (editing = false)}
-      >{t('common.cancel')}</Button
-    >
+    <Button variant="ghost" onclick={() => (editing = false)}>
+      {t('common.cancel')}
+    </Button>
     <Button
       variant="primary"
       loading={saving}
       op={draft.id ? 'contacts.update' : 'contacts.create'}
-      onclick={save}>{draft.id ? t('common.save') : t('common.create')}</Button
+      onclick={save}
     >
+      {draft.id ? t('common.save') : t('common.create')}
+    </Button>
   {/snippet}
 </Drawer>
 

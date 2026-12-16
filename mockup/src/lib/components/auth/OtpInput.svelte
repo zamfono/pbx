@@ -64,8 +64,10 @@
         class="box"
         class:filled={digit !== ''}
         class:current={focused && index === active}
-        class:gap={index === 2}>{digit}</span
+        class:gap={index === 2}
       >
+        {digit}
+      </span>
     {/each}
   </div>
 </div>

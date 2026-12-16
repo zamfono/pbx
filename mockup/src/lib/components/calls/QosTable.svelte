@@ -67,8 +67,9 @@
         <div class="leg">
           <div class="leg-head">
             <span class="strong">{t(`calls.qos.role.${row.leg.role}`)}</span>
-            {#if isExpert()}<code class="xs faint">{row.leg.channelId}</code
-              >{/if}
+            {#if isExpert()}<code class="xs faint">
+                {row.leg.channelId}
+              </code>{/if}
           </div>
           {#if isExpert()}<dl>
               <div class="metric {row.jitter}">

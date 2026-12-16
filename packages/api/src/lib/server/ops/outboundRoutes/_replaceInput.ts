@@ -44,7 +44,7 @@ const routeInputSchema = z
     users: z
       .array(z.string().min(1))
       .refine(users => new Set(users).size === users.length, {
-        message: 'duplicate user in route'
+        error: 'duplicate user in route'
       })
       .describe(
         'User ids allowed to call over this route; with userGroups also empty, every caller, legs the system dials included.'
@@ -52,7 +52,7 @@ const routeInputSchema = z
     userGroups: z
       .array(z.string().min(1))
       .refine(userGroups => new Set(userGroups).size === userGroups.length, {
-        message: 'duplicate user group in route'
+        error: 'duplicate user group in route'
       })
       .describe(
         'User group ids, nested groups flattened, whose members may call over this route.'
@@ -62,7 +62,7 @@ const routeInputSchema = z
       .refine(
         numbers =>
           new Set(numbers.map(number => number.number)).size === numbers.length,
-        { message: 'duplicate number in route' }
+        { error: 'duplicate number in route' }
       )
       .describe('The dialled numbers this route carries; empty: every number.')
   })

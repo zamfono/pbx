@@ -48,9 +48,9 @@
 >
   {initials}
   {#if status}
-    <span class="status"
-      ><Presence {status} size={Math.max(8, size * 0.28)} /></span
-    >
+    <span class="status">
+      <Presence {status} size={Math.max(8, size * 0.28)} />
+    </span>
   {/if}
 </span>
 

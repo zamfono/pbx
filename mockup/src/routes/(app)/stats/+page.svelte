@@ -381,11 +381,11 @@
                 <span class="person">
                   <span class="small strong truncate">{person.user.name}</span>
                   {#if person.entry}
-                    <span class="xs muted"
-                      >{t('calls.stats.presence.since', {
+                    <span class="xs muted">
+                      {t('calls.stats.presence.since', {
                         time: formatTime(person.entry.since)
-                      })}</span
-                    >
+                      })}
+                    </span>
                   {/if}
                 </span>
               </li>

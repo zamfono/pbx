@@ -48,10 +48,9 @@
   bind:this={element}
 >
   <div class="label-row">
-    <label for={id}
-      >{label}{#if required}<span class="req" aria-hidden="true">*</span
-        >{/if}</label
-    >
+    <label for={id}>
+      {label}{#if required}<span class="req" aria-hidden="true">*</span>{/if}
+    </label>
     {#if expert}<ExpertTag />{/if}
   </div>
   <div class="control">{@render children()}</div>

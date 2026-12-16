@@ -59,11 +59,11 @@
     </span>
     <span class="text">
       <span class="strong">{t('presence.dnd')}</span>
-      <span class="small"
-        >{user.dnd
+      <span class="small">
+        {user.dnd
           ? t('people.presence.dndOnHelp')
-          : t('people.presence.dndOffHelp')}</span
-      >
+          : t('people.presence.dndOffHelp')}
+      </span>
     </span>
     <span class="track" aria-hidden="true"><span class="thumb"></span></span>
   </button>

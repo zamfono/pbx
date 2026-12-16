@@ -278,27 +278,29 @@
       variant="primary"
       icon={Plus}
       op="backups.targets.create"
-      onclick={openCreate}>{t('backups.target.add')}</Button
+      onclick={openCreate}
     >
+      {t('backups.target.add')}
+    </Button>
   {/snippet}
 </PageHeader>
 
 <div class="stack" style="--gap: 24px">
   <Card title={t('backups.schedule.title')} icon={CalendarClock}>
     {#snippet actions()}
-      <Button size="sm" variant="ghost" href="/settings/updates"
-        >{t('backups.schedule.change')}</Button
-      >
+      <Button size="sm" variant="ghost" href="/settings/updates">
+        {t('backups.schedule.change')}
+      </Button>
     {/snippet}
     <div class="schedule">
       <div>
         <span class="xs muted strong">{t('backups.schedule.when')}</span>
-        <strong
-          >{settings === null ? '—' : cronSentence(settings.backupCron)}</strong
-        >
-        {#if isExpert() && settings !== null}<code class="xs faint"
-            >{settings.backupCron}</code
-          >{/if}
+        <strong>
+          {settings === null ? '—' : cronSentence(settings.backupCron)}
+        </strong>
+        {#if isExpert() && settings !== null}<code class="xs faint">
+            {settings.backupCron}
+          </code>{/if}
       </div>
       <div>
         <span class="xs muted strong">{t('backups.schedule.next')}</span>
@@ -306,11 +308,11 @@
       </div>
       <div>
         <span class="xs muted strong">{t('backups.schedule.lastGood')}</span>
-        <strong title={formatDateTime(lastGood)}
-          >{lastGood === null
+        <strong title={formatDateTime(lastGood)}>
+          {lastGood === null
             ? t('backups.schedule.never')
-            : formatRelative(lastGood)}</strong
-        >
+            : formatRelative(lastGood)}
+        </strong>
       </div>
     </div>
     <p class="xs muted hint">{t('backups.schedule.hint')}</p>
@@ -335,14 +337,16 @@
             <div class="grow">
               <div class="row" style="--gap: 6px">
                 <Badge tone="primary">{t(`backups.kind.${target.kind}`)}</Badge>
-                {#if !target.enabled}<Badge tone="neutral"
-                    >{t('backups.target.disabled')}</Badge
-                  >{/if}
+                {#if !target.enabled}<Badge tone="neutral">
+                    {t('backups.target.disabled')}
+                  </Badge>{/if}
               </div>
               <h3 class="location mono">{targetLocation(target)}</h3>
               {#if typeof target.params.path === 'string' && target.kind !== 'local'}<span
-                  class="xs muted mono">{target.params.path}</span
-                >{/if}
+                  class="xs muted mono"
+                >
+                  {target.params.path}
+                </span>{/if}
             </div>
             <Menu
               label={t('common.more')}
@@ -374,43 +378,42 @@
               {#if last === undefined}
                 <span class="small">{t('backups.schedule.never')}</span>
               {:else if last.status === 'running'}
-                <span class="small run running"
-                  ><LoaderCircle size={14} class="spin" />{t(
+                <span class="small run running">
+                  <LoaderCircle size={14} class="spin" />{t(
                     'backups.status.running'
-                  )}</span
-                >
+                  )}
+                </span>
               {:else if last.status === 'ok'}
                 <span
                   class="small run ok"
                   title={formatDateTime(last.finishedAt)}
-                  ><CircleCheck size={14} />{formatRelative(
-                    last.finishedAt
-                  )}</span
                 >
+                  <CircleCheck size={14} />{formatRelative(last.finishedAt)}
+                </span>
               {:else}
-                <span class="small run failed" title={last.error ?? ''}
-                  ><CircleX size={14} />{t('backups.status.failedAt', {
+                <span class="small run failed" title={last.error ?? ''}>
+                  <CircleX size={14} />{t('backups.status.failedAt', {
                     at: formatRelative(last.startedAt)
-                  })}</span
-                >
+                  })}
+                </span>
               {/if}
             </div>
             <div>
               <span class="xs muted">{t('backups.target.size')}</span>
-              <span class="small nums"
-                >{formatBytes(
+              <span class="small nums">
+                {formatBytes(
                   runs.find(
                     each =>
                       each.targetId === target.id && each.bytesTotal !== null
                   )?.bytesTotal
-                )}</span
-              >
+                )}
+              </span>
             </div>
             <div>
               <span class="xs muted">{t('backups.target.keeps')}</span>
-              <span class="small"
-                >{t('backups.forget.summary', { ...forget })}</span
-              >
+              <span class="small">
+                {t('backups.forget.summary', { ...forget })}
+              </span>
             </div>
           </div>
           <footer>
@@ -436,8 +439,10 @@
               icon={Play}
               op="backups.runs.start"
               loading={last?.status === 'running'}
-              onclick={() => backUpNow(target)}>{t('backups.run.now')}</Button
+              onclick={() => backUpNow(target)}
             >
+              {t('backups.run.now')}
+            </Button>
           </footer>
           {#if isExpert()}<code class="xs faint id">{target.id}</code>{/if}
         </section>
@@ -463,37 +468,38 @@
       >
         {#snippet cell(row, key)}
           {#if key === 'started'}
-            <span class="small strong" title={formatDateTime(row.startedAt)}
-              >{formatDateTime(row.startedAt)}</span
-            >
+            <span class="small strong" title={formatDateTime(row.startedAt)}>
+              {formatDateTime(row.startedAt)}
+            </span>
           {:else if key === 'target'}
             <span class="small">{targetName(row.targetId)}</span>
           {:else if key === 'status'}
             {#if row.status === 'running'}
-              <Badge tone="info" icon={LoaderCircle}
-                >{t('backups.status.running')}</Badge
-              >
+              <Badge tone="info" icon={LoaderCircle}>
+                {t('backups.status.running')}
+              </Badge>
             {:else if row.status === 'ok'}
-              <Badge tone="ok" icon={CircleCheck}
-                >{t('backups.status.ok')}</Badge
-              >
+              <Badge tone="ok" icon={CircleCheck}>
+                {t('backups.status.ok')}
+              </Badge>
             {:else}
               <span class="failed-cell">
-                <Badge tone="danger" icon={CircleX}
-                  >{t('backups.status.failed')}</Badge
-                >
-                {#if row.error}<span class="xs mono muted err">{row.error}</span
-                  >{/if}
+                <Badge tone="danger" icon={CircleX}>
+                  {t('backups.status.failed')}
+                </Badge>
+                {#if row.error}<span class="xs mono muted err">
+                    {row.error}
+                  </span>{/if}
               </span>
             {/if}
           {:else if key === 'duration'}
             <span class="small nums muted">{duration(row)}</span>
           {:else if key === 'added'}
-            <span class="small nums"
-              >{row.bytesAdded === null
+            <span class="small nums">
+              {row.bytesAdded === null
                 ? '—'
-                : `+${formatBytes(row.bytesAdded)}`}</span
-            >
+                : `+${formatBytes(row.bytesAdded)}`}
+            </span>
           {:else if key === 'total'}
             <span class="small nums muted">{formatBytes(row.bytesTotal)}</span>
           {:else if key === 'snapshot'}
@@ -609,8 +615,9 @@
                   size="sm"
                   variant="secondary"
                   onclick={() => draft !== null && (draft.changeSecret = true)}
-                  >{t('backups.secret.change')}</Button
                 >
+                  {t('backups.secret.change')}
+                </Button>
               </div>
             {:else}
               <div class="stack" style="--gap: 12px">
@@ -669,9 +676,9 @@
     </div>
   {/if}
   {#snippet footer()}
-    <Button variant="ghost" onclick={() => (draft = null)}
-      >{t('common.cancel')}</Button
-    >
+    <Button variant="ghost" onclick={() => (draft = null)}>
+      {t('common.cancel')}
+    </Button>
     <Button
       variant="primary"
       loading={saving}

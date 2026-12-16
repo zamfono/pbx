@@ -83,9 +83,9 @@
           {/each}
         </ul>
         <p class="demo">{t('auth.sso.demoNote')}</p>
-        <button type="button" class="cancel" onclick={() => onpick(null)}
-          >{t('common.cancel')}</button
-        >
+        <button type="button" class="cancel" onclick={() => onpick(null)}>
+          {t('common.cancel')}
+        </button>
       </div>
     </div>
   {/if}

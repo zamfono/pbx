@@ -143,9 +143,9 @@
         }
       }}
     />
-    <span class="time nums"
-      >{formatDuration(current)} / {formatDuration(total)}</span
-    >
+    <span class="time nums">
+      {formatDuration(current)} / {formatDuration(total)}
+    </span>
   </div>
   {#if stereo}
     <div class="channels" role="radiogroup" aria-label={t('audio.channels')}>
@@ -159,8 +159,10 @@
             ensureGraph();
             channel = value as typeof channel;
             applyChannel();
-          }}>{label}</button
+          }}
         >
+          {label}
+        </button>
       {/each}
     </div>
   {/if}
@@ -170,8 +172,10 @@
       href={url}
       download={filename ?? `${clip}.mp3`}
       title={t('audio.download')}
-      aria-label={t('audio.download')}><Download size={16} /></a
+      aria-label={t('audio.download')}
     >
+      <Download size={16} />
+    </a>
   {/if}
 </div>
 

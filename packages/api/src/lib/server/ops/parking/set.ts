@@ -21,7 +21,7 @@ const inputSchema = z
     slots: z
       .array(z.string().regex(EXT_PATTERN))
       .refine(slots => new Set(slots).size === slots.length, {
-        message: 'parking: duplicate slot'
+        error: 'parking: duplicate slot'
       })
       .describe(
         "Every parking-slot extension, of the tenant's extension length; *70 parks a call on the lowest free slot, dialling a slot retrieves it, and settings.parkingTimeoutS rings the parker back."

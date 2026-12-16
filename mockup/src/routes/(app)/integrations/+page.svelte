@@ -169,28 +169,28 @@
       </div>
       <ol class="steps">
         <li>
-          <strong>{t('integrations.mcp.step1')}</strong><span
-            >{t('integrations.mcp.step1Body')}</span
-          >
+          <strong>{t('integrations.mcp.step1')}</strong><span>
+            {t('integrations.mcp.step1Body')}
+          </span>
         </li>
         <li>
-          <strong>{t('integrations.mcp.step2')}</strong><span
-            >{t('integrations.mcp.step2Body')}</span
-          >
+          <strong>{t('integrations.mcp.step2')}</strong><span>
+            {t('integrations.mcp.step2Body')}
+          </span>
         </li>
         <li>
-          <strong>{t('integrations.mcp.step3')}</strong><span
-            >{t('integrations.mcp.step3Body')}</span
-          >
+          <strong>{t('integrations.mcp.step3')}</strong><span>
+            {t('integrations.mcp.step3Body')}
+          </span>
         </li>
       </ol>
     </div>
     <div class="mucki">
       <span class="mucki-icon"><WandSparkles size={18} /></span>
       <p class="small">{t('integrations.mcp.mucki')}</p>
-      <Button size="sm" variant="ghost" icon={ScrollText} href="/audit"
-        >{t('nav.audit')}</Button
-      >
+      <Button size="sm" variant="ghost" icon={ScrollText} href="/audit">
+        {t('nav.audit')}
+      </Button>
     </div>
   </Card>
 
@@ -206,8 +206,10 @@
         size="sm"
         icon={Plus}
         op="webhooks.create"
-        onclick={openCreate}>{t('integrations.webhook.add')}</Button
+        onclick={openCreate}
       >
+        {t('integrations.webhook.add')}
+      </Button>
     </div>
     <div class="table-pad">
       <DataTable
@@ -228,9 +230,12 @@
             {:else}
               <span class="events">
                 {#each row.eventTypes as type (type)}{#if isExpert()}<code
-                      class="event">{type}</code
-                    >{:else}<Badge>{t(`integrations.event.${type}`)}</Badge
-                    >{/if}{/each}
+                      class="event"
+                    >
+                      {type}
+                    </code>{:else}<Badge>
+                      {t(`integrations.event.${type}`)}
+                    </Badge>{/if}{/each}
               </span>
             {/if}
           {:else if key === 'status'}
@@ -238,19 +243,19 @@
               <Badge tone="neutral">{t('integrations.webhook.inactive')}</Badge>
             {:else if row.lastStatus === 'failing'}
               <div class="status">
-                <Badge tone="danger" dot
-                  >{t('integrations.webhook.failingSince', {
+                <Badge tone="danger" dot>
+                  {t('integrations.webhook.failingSince', {
                     since: formatRelative(row.failingSince)
-                  })}</Badge
-                >
-                <span class="xs muted"
-                  >{t('integrations.webhook.failedCount', {
+                  })}
+                </Badge>
+                <span class="xs muted">
+                  {t('integrations.webhook.failedCount', {
                     count: row.failedDeliveries
-                  })}</span
-                >
-                {#if row.lastError}<span class="xs mono danger-text"
-                    >{row.lastError}</span
-                  >{/if}
+                  })}
+                </span>
+                {#if row.lastError}<span class="xs mono danger-text">
+                    {row.lastError}
+                  </span>{/if}
               </div>
             {:else if row.lastStatus === 'ok'}
               <div class="status">
@@ -258,23 +263,24 @@
                 <span
                   class="xs muted"
                   title={formatDateTime(row.lastDeliveryAt)}
-                  >{t('integrations.webhook.lastDelivery', {
-                    at: formatRelative(row.lastDeliveryAt)
-                  })}</span
                 >
+                  {t('integrations.webhook.lastDelivery', {
+                    at: formatRelative(row.lastDeliveryAt)
+                  })}
+                </span>
                 {#if row.lastError && row.lastErrorAt}
-                  <span class="xs faint"
-                    >{t('integrations.webhook.lastError', {
+                  <span class="xs faint">
+                    {t('integrations.webhook.lastError', {
                       error: row.lastError,
                       at: formatDateTime(row.lastErrorAt)
-                    })}</span
-                  >
+                    })}
+                  </span>
                 {/if}
               </div>
             {:else}
-              <Badge tone="neutral"
-                >{t('integrations.webhook.noDelivery')}</Badge
-              >
+              <Badge tone="neutral">
+                {t('integrations.webhook.noDelivery')}
+              </Badge>
             {/if}
           {:else if key === 'active'}
             <Switch
@@ -331,9 +337,9 @@
       description={t('integrations.tokens.body')}
       icon={KeyRound}
     >
-      <Button size="sm" variant="soft" icon={KeyRound} href="/me/tokens"
-        >{t('integrations.tokens.open')}</Button
-      >
+      <Button size="sm" variant="soft" icon={KeyRound} href="/me/tokens">
+        {t('integrations.tokens.open')}
+      </Button>
     </Card>
     {#if isExpert()}
       <Card
@@ -413,8 +419,9 @@
                   size="sm"
                   icon={Bot}
                   onclick={generateSecret}
-                  >{t('integrations.webhook.generate')}</Button
                 >
+                  {t('integrations.webhook.generate')}
+                </Button>
               </div>
             {:else}
               <SecretInput
@@ -452,11 +459,12 @@
                           toggleEvent(type, event.currentTarget.checked)}
                       />
                       <span>
-                        <span class="strong small"
-                          >{t(`integrations.event.${type}`)}</span
-                        >
-                        {#if isExpert()}<code class="xs faint">{type}</code
-                          >{/if}
+                        <span class="strong small">
+                          {t(`integrations.event.${type}`)}
+                        </span>
+                        {#if isExpert()}<code class="xs faint">
+                            {type}
+                          </code>{/if}
                       </span>
                     </label>
                   {/each}
@@ -482,9 +490,9 @@
     </div>
   {/if}
   {#snippet footer()}
-    <Button variant="ghost" onclick={() => (editing = null)}
-      >{t('common.cancel')}</Button
-    >
+    <Button variant="ghost" onclick={() => (editing = null)}>
+      {t('common.cancel')}
+    </Button>
     <Button
       variant="primary"
       loading={saving}

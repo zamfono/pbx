@@ -47,10 +47,10 @@
       <ChevronDown size={12} />
     </button>
   {:else}
-    <span class="label"
-      ><Sparkles size={13} />
-      <span class="label-text">{t('demo.label')}</span></span
-    >
+    <span class="label">
+      <Sparkles size={13} />
+      <span class="label-text">{t('demo.label')}</span>
+    </span>
     <div class="personas" role="radiogroup" aria-label={t('demo.persona')}>
       {#each PERSONAS as persona (persona.key)}
         {@const user = userById(persona.userId)}
@@ -96,9 +96,9 @@
       {#if session.simulatorPaused}<Play size={13} />{:else}<Pause
           size={13}
         />{/if}
-      <span class="hide-sm"
-        >{session.simulatorPaused ? t('demo.resume') : t('demo.pause')}</span
-      >
+      <span class="hide-sm">
+        {session.simulatorPaused ? t('demo.resume') : t('demo.pause')}
+      </span>
     </button>
     <button
       type="button"

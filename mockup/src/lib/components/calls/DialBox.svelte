@@ -95,8 +95,10 @@
       op="calls.originate"
       loading={busy}
       disabled={target.trim() === ''}
-      onclick={dial}>{t('calls.dial.action')}</Button
+      onclick={dial}
     >
+      {t('calls.dial.action')}
+    </Button>
   </div>
   {#if (onBehalf && actor.role !== 'user') || clirOption}
     <div class="options">

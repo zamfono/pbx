@@ -54,8 +54,10 @@
           type="button"
           class="close"
           aria-label={t('common.close')}
-          onclick={onclose}><X size={18} /></button
+          onclick={onclose}
         >
+          <X size={18} />
+        </button>
       </header>
       <div class="body">{@render children()}</div>
       {#if footer}<footer>{@render footer()}</footer>{/if}

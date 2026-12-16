@@ -49,25 +49,29 @@
         onclick={() => {
           editing = false;
           value = undefined;
-        }}>{t('common.cancel')}</Button
+        }}
       >
+        {t('common.cancel')}
+      </Button>
     {/if}
   {:else if value === null}
     <Badge tone="warn">{t('secret.willClear')}</Badge>
-    <Button size="sm" variant="ghost" onclick={() => (value = undefined)}
-      >{t('common.undo')}</Button
-    >
+    <Button size="sm" variant="ghost" onclick={() => (value = undefined)}>
+      {t('common.undo')}
+    </Button>
   {:else}
     <Badge tone="ok" icon={KeyRound}>{t('secret.set')}</Badge>
     {#if !disabled}
-      <Button size="sm" variant="secondary" onclick={() => (editing = true)}
-        >{t('secret.change')}</Button
-      >
+      <Button size="sm" variant="secondary" onclick={() => (editing = true)}>
+        {t('secret.change')}
+      </Button>
       {#if clearable}<Button
           size="sm"
           variant="ghost"
-          onclick={() => (value = null)}>{t('secret.clear')}</Button
-        >{/if}
+          onclick={() => (value = null)}
+        >
+          {t('secret.clear')}
+        </Button>{/if}
     {/if}
   {/if}
 </div>

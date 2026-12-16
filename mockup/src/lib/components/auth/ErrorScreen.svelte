@@ -33,9 +33,10 @@
   <h1>{t('auth.error.title')}</h1>
 </header>
 <p class="alert" role="alert">{message}</p>
-<a class="back" href={href('/auth/signin')}
-  ><ArrowLeft size={15} /> {t('auth.backToLogin')}</a
->
+<a class="back" href={href('/auth/signin')}>
+  <ArrowLeft size={15} />
+  {t('auth.backToLogin')}
+</a>
 
 <style>
   .icon {

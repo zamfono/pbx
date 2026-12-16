@@ -87,9 +87,9 @@
               <li class="member {member.reason}">
                 <Avatar {name} size={24} />
                 <span class="member-name">{name}</span>
-                <span class="reason"
-                  >{t(`calls.why.reason.${member.reason}`)}</span
-                >
+                <span class="reason">
+                  {t(`calls.why.reason.${member.reason}`)}
+                </span>
               </li>
             {/each}
           </ul>
@@ -100,11 +100,11 @@
       {/if}
       {#if why.forward}
         <li class="row">
-          <span
-            >{t('calls.why.forward', {
+          <span>
+            {t('calls.why.forward', {
               condition: t(`calls.condition.${why.forward.condition}`)
-            })}</span
-          >
+            })}
+          </span>
           <ForwardTargetLabel target={why.forward.target} />
         </li>
       {:else if why.mailbox}
@@ -121,17 +121,17 @@
         <span class="clock nums">{TIME.format(new Date(step.at))}</span>
         <span class="offset nums">+{formatDuration(step.offset)}</span>
       </span>
-      <span class="node"
-        ><Icon icon={step.view.icon} size={14} strokeWidth={2.4} /></span
-      >
+      <span class="node">
+        <Icon icon={step.view.icon} size={14} strokeWidth={2.4} />
+      </span>
       <span class="what">
         <span class="text">{step.view.text}</span>
-        {#if step.view.target}<span class="target"
-            ><ForwardTargetLabel target={step.view.target} /></span
-          >{/if}
-        {#if step.view.note && isExpert()}<span class="note mono"
-            >{step.view.note}</span
-          >{/if}
+        {#if step.view.target}<span class="target">
+            <ForwardTargetLabel target={step.view.target} />
+          </span>{/if}
+        {#if step.view.note && isExpert()}<span class="note mono">
+            {step.view.note}
+          </span>{/if}
       </span>
     </li>
   {:else}

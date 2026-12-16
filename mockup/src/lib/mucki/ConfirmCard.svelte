@@ -26,10 +26,11 @@
   role="group"
   aria-label={message.title}
 >
-  <span class="kicker"
-    >{t('mucki.confirm.label')}{#if isExpert()}<code>{message.operation}</code
-      >{/if}</span
-  >
+  <span class="kicker">
+    {t('mucki.confirm.label')}{#if isExpert()}<code>
+        {message.operation}
+      </code>{/if}
+  </span>
   <strong class="title">{message.title}</strong>
   <p class="body">{message.body}</p>
   {#if message.irreversible}
@@ -48,19 +49,21 @@
       >
         {message.action}
       </Button>
-      <Button variant="ghost" size="sm" onclick={() => ondecide(false)}
-        >{t('mucki.confirm.cancel')}</Button
-      >
+      <Button variant="ghost" size="sm" onclick={() => ondecide(false)}>
+        {t('mucki.confirm.cancel')}
+      </Button>
     </div>
     <p class="hint">{t('mucki.confirm.nothingYet')}</p>
   {:else if message.state === 'confirmed'}
-    <span class="decided ok"
-      ><CircleCheck size={15} /> {t('mucki.confirm.confirmed')}</span
-    >
+    <span class="decided ok">
+      <CircleCheck size={15} />
+      {t('mucki.confirm.confirmed')}
+    </span>
   {:else}
-    <span class="decided"
-      ><CircleX size={15} /> {t('mucki.confirm.cancelled')}</span
-    >
+    <span class="decided">
+      <CircleX size={15} />
+      {t('mucki.confirm.cancelled')}
+    </span>
   {/if}
 </div>
 

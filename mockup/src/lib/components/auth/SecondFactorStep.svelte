@@ -124,8 +124,10 @@
         full
         loading={busy}
         disabled={code.length !== 6}
-        op="auth.secondFactor">{t('auth.verify.submit')}</Button
+        op="auth.secondFactor"
       >
+        {t('auth.verify.submit')}
+      </Button>
     </form>
   {:else if method === 'passkey'}
     <div class="pane passkey">
@@ -141,8 +143,10 @@
         icon={FingerprintPattern}
         loading={busy}
         op="auth.secondFactor"
-        onclick={() => (prompting = true)}>{t('auth.verify.usePasskey')}</Button
+        onclick={() => (prompting = true)}
       >
+        {t('auth.verify.usePasskey')}
+      </Button>
     </div>
   {:else}
     <form
@@ -175,8 +179,10 @@
         full
         loading={busy}
         disabled={recovery.trim() === ''}
-        op="auth.secondFactor">{t('auth.verify.submit')}</Button
+        op="auth.secondFactor"
       >
+        {t('auth.verify.submit')}
+      </Button>
     </form>
   {/if}
 </div>

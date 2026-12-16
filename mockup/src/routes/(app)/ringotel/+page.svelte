@@ -114,17 +114,17 @@
             <CircleCheck size={20} />
             <div>
               <strong>{t('ringotel.status.connected')}</strong>
-              <span class="small muted"
-                >{t('ringotel.status.connectedBody')}</span
-              >
+              <span class="small muted">
+                {t('ringotel.status.connectedBody')}
+              </span>
             </div>
           {:else}
             <Cloud size={20} />
             <div>
               <strong>{t('ringotel.status.notConnected')}</strong>
-              <span class="small muted"
-                >{t('ringotel.status.notConnectedBody')}</span
-              >
+              <span class="small muted">
+                {t('ringotel.status.notConnectedBody')}
+              </span>
             </div>
           {/if}
         </div>
@@ -169,8 +169,10 @@
             size="sm"
             variant="ghost"
             icon={KeyRound}
-            href="/settings/ringotel">{t('ringotel.toSettings')}</Button
+            href="/settings/ringotel"
           >
+            {t('ringotel.toSettings')}
+          </Button>
         </div>
       </Card>
     </div>
@@ -191,10 +193,9 @@
             variant="ghost"
             iconRight={ChevronDown}
             onclick={() => (showSetup = !showSetup)}
-            >{showSetup
-              ? t('ringotel.setup.hide')
-              : t('ringotel.setup.show')}</Button
           >
+            {showSetup ? t('ringotel.setup.hide') : t('ringotel.setup.show')}
+          </Button>
         {/if}
       {/snippet}
       {#if !connected || showSetup}
@@ -264,8 +265,10 @@
                 icon={Building}
                 op="provisioning.ringotelSetup"
                 loading={busy}
-                onclick={submit}>{t('ringotel.setup.create')}</Button
+                onclick={submit}
               >
+                {t('ringotel.setup.create')}
+              </Button>
             </div>
           {:else}
             <p class="small muted">{t('ringotel.setup.adoptBody')}</p>
@@ -321,8 +324,10 @@
                 icon={Link2}
                 op="provisioning.ringotelAdopt"
                 loading={busy}
-                onclick={submit}>{t('ringotel.setup.adoptAction')}</Button
+                onclick={submit}
               >
+                {t('ringotel.setup.adoptAction')}
+              </Button>
             </div>
           {/if}
         </div>
@@ -330,9 +335,9 @@
           <p class="xs faint">{t('ringotel.setup.expert')}</p>
         {/if}
       {:else}
-        <Badge tone="ok" icon={CircleCheck}
-          >{t('ringotel.status.connected')}</Badge
-        >
+        <Badge tone="ok" icon={CircleCheck}>
+          {t('ringotel.status.connected')}
+        </Badge>
       {/if}
     </Card>
   </div>

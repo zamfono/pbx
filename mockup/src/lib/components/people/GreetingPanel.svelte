@@ -156,9 +156,9 @@
       <div>
         <dt>{t('field.user.mailboxEnabled')}</dt>
         <dd>
-          <Badge tone={user.mailboxEnabled ? 'ok' : 'neutral'} dot
-            >{user.mailboxEnabled ? t('common.on') : t('common.off')}</Badge
-          >
+          <Badge tone={user.mailboxEnabled ? 'ok' : 'neutral'} dot>
+            {user.mailboxEnabled ? t('common.on') : t('common.off')}
+          </Badge>
         </dd>
       </div>
       <div>

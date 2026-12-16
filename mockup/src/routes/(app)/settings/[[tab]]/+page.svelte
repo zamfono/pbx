@@ -315,9 +315,9 @@
                 onchange={value => company.set('language', value)}
               />
             {:else}
-              <DisplayValue
-                >{t(`settings.language.${settings.language}`)}</DisplayValue
-              >
+              <DisplayValue>
+                {t(`settings.language.${settings.language}`)}
+              </DisplayValue>
             {/if}
           {/snippet}
         </FormField>
@@ -343,10 +343,9 @@
                 onchange={value => region.set('country', value)}
               />
             {:else}
-              <DisplayValue
-                >{regionNames.of(settings.country) ??
-                  settings.country}</DisplayValue
-              >
+              <DisplayValue>
+                {regionNames.of(settings.country) ?? settings.country}
+              </DisplayValue>
             {/if}
           {/snippet}
         </FormField>
@@ -364,20 +363,19 @@
                 onchange={value => region.set('timezone', value)}
               />
             {:else}
-              <DisplayValue
-                >{settings.timezone ??
-                  t('settings.timezone.stack')}</DisplayValue
-              >
+              <DisplayValue>
+                {settings.timezone ?? t('settings.timezone.stack')}
+              </DisplayValue>
             {/if}
           {/snippet}
         </FormField>
         <FormField entity="settings" key="extLength">
           {#snippet children()}
-            <DisplayValue
-              >{t('settings.extLength.value', {
+            <DisplayValue>
+              {t('settings.extLength.value', {
                 digits: settings.extLength
-              })}</DisplayValue
-            >
+              })}
+            </DisplayValue>
           {/snippet}
         </FormField>
       </SettingsCard>
@@ -514,12 +512,12 @@
                   onchange={value => fallback.set('fallbackTarget', value)}
                 />
               {:else}
-                <DisplayValue
-                  ><ForwardTargetLabel
+                <DisplayValue>
+                  <ForwardTargetLabel
                     target={settings.fallbackTarget}
                     nullLabel={t('settings.fallback.none')}
-                  /></DisplayValue
-                >
+                  />
+                </DisplayValue>
               {/if}
             {/snippet}
           </FormField>
@@ -545,12 +543,13 @@
                 {@const error = codes.error(`featureCodes.${key}`)}
                 <div class="code-row" class:invalid={error !== null}>
                   <div class="code-text">
-                    <label for="fc-{key}" class="strong"
-                      >{t(`settings.fc.${key}`)}</label
-                    >
+                    <label for="fc-{key}" class="strong">
+                      {t(`settings.fc.${key}`)}
+                    </label>
                     <span class="xs muted">{t(`settings.fc.${key}.help`)}</span>
-                    {#if error !== null}<span class="xs danger">{error}</span
-                      >{/if}
+                    {#if error !== null}<span class="xs danger">
+                        {error}
+                      </span>{/if}
                   </div>
                   {#if editable}
                     <TextInput
@@ -595,9 +594,9 @@
                 onchange={values => emergency.set('emergencyNumbers', values)}
               />
             {:else}
-              <DisplayValue mono
-                >{settings.emergencyNumbers.join(', ')}</DisplayValue
-              >
+              <DisplayValue mono>
+                {settings.emergencyNumbers.join(', ')}
+              </DisplayValue>
             {/if}
           {/snippet}
         </FormField>
@@ -628,10 +627,9 @@
                     mail.set('smtpHost', value.trim() === '' ? null : value)}
                 />
               {:else}
-                <DisplayValue mono
-                  >{settings.smtpHost ??
-                    t('settings.mail.noRelay')}</DisplayValue
-                >
+                <DisplayValue mono>
+                  {settings.smtpHost ?? t('settings.mail.noRelay')}
+                </DisplayValue>
               {/if}
             {/snippet}
           </FormField>
@@ -671,11 +669,9 @@
                 onchange={value => mail.set('smtpSecurity', value)}
               />
             {:else}
-              <DisplayValue
-                >{t(
-                  `settings.smtpSecurity.${settings.smtpSecurity}`
-                )}</DisplayValue
-              >
+              <DisplayValue>
+                {t(`settings.smtpSecurity.${settings.smtpSecurity}`)}
+              </DisplayValue>
             {/if}
           {/snippet}
         </FormField>
@@ -756,38 +752,38 @@
           <div>
             {#if relay === null}
               <strong>{t('settings.mail.statusNone')}</strong>
-              <span class="small muted"
-                >{t('settings.mail.statusNoneBody')}</span
-              >
+              <span class="small muted">
+                {t('settings.mail.statusNoneBody')}
+              </span>
             {:else if relay.ok}
               <strong>{t('settings.mail.statusOk')}</strong>
-              <span class="small muted"
-                >{t('settings.mail.checkedAt', {
+              <span class="small muted">
+                {t('settings.mail.checkedAt', {
                   at: formatRelative(relay.at)
-                })}</span
-              >
+                })}
+              </span>
             {:else}
-              <strong
-                >{t('settings.mail.statusFailing', {
+              <strong>
+                {t('settings.mail.statusFailing', {
                   class: relay.error
                     ? t(`system.relayError.${relay.error.class}`)
                     : ''
-                })}</strong
-              >
+                })}
+              </strong>
               <span class="small">{relay.error?.message ?? ''}</span>
-              <span class="small muted"
-                >{t('settings.mail.checkedAt', {
+              <span class="small muted">
+                {t('settings.mail.checkedAt', {
                   at: formatRelative(relay.at)
-                })}</span
-              >
+                })}
+              </span>
             {/if}
           </div>
         </div>
         <p class="small muted">{t('settings.mail.templatesHint')}</p>
         <div>
-          <Button size="sm" variant="soft" href="/mail-templates" icon={Mail}
-            >{t('nav.mailTemplates')}</Button
-          >
+          <Button size="sm" variant="soft" href="/mail-templates" icon={Mail}>
+            {t('nav.mailTemplates')}
+          </Button>
         </div>
       </div>
     </div>
@@ -809,11 +805,11 @@
                 onchange={value => mfa.set('mfaRequiredForAll', value)}
               />
             {:else}
-              <DisplayValue
-                >{settings.mfaRequiredForAll
+              <DisplayValue>
+                {settings.mfaRequiredForAll
                   ? t('settings.mfa.on')
-                  : t('settings.mfa.off')}</DisplayValue
-              >
+                  : t('settings.mfa.off')}
+              </DisplayValue>
             {/if}
           {/snippet}
         </FormField>
@@ -835,11 +831,9 @@
                 onchange={value => sso.set('ssoProvider', value)}
               />
             {:else}
-              <DisplayValue
-                >{t(
-                  `settings.sso.provider.${settings.ssoProvider ?? 'none'}`
-                )}</DisplayValue
-              >
+              <DisplayValue>
+                {t(`settings.sso.provider.${settings.ssoProvider ?? 'none'}`)}
+              </DisplayValue>
             {/if}
           {/snippet}
         </FormField>
@@ -860,10 +854,9 @@
                     sso.set('ssoLabel', value.trim() === '' ? null : value)}
                 />
               {:else}
-                <DisplayValue
-                  >{settings.ssoLabel ??
-                    t('settings.sso.labelDefault')}</DisplayValue
-                >
+                <DisplayValue>
+                  {settings.ssoLabel ?? t('settings.sso.labelDefault')}
+                </DisplayValue>
               {/if}
             {/snippet}
           </FormField>
@@ -950,11 +943,11 @@
                     )}
                 />
               {:else}
-                <DisplayValue mono
-                  >{settings.ssoAllowedDomain
+                <DisplayValue mono>
+                  {settings.ssoAllowedDomain
                     ? `@${settings.ssoAllowedDomain}`
-                    : t('settings.sso.anyDomain')}</DisplayValue
-                >
+                    : t('settings.sso.anyDomain')}
+                </DisplayValue>
               {/if}
             {/snippet}
           </FormField>
@@ -1055,11 +1048,11 @@
                 onchange={value => updates.set('autoUpdate', value)}
               />
             {:else}
-              <DisplayValue
-                >{settings.autoUpdate
+              <DisplayValue>
+                {settings.autoUpdate
                   ? t('settings.autoUpdate.on')
-                  : t('settings.autoUpdate.off')}</DisplayValue
-              >
+                  : t('settings.autoUpdate.off')}
+              </DisplayValue>
             {/if}
           {/snippet}
         </FormField>
@@ -1078,9 +1071,9 @@
           {/snippet}
         </FormField>
         <div>
-          <Button size="sm" variant="soft" href="/system" icon={RefreshCw}
-            >{t('nav.system')}</Button
-          >
+          <Button size="sm" variant="soft" href="/system" icon={RefreshCw}>
+            {t('nav.system')}
+          </Button>
         </div>
       </SettingsCard>
 
@@ -1105,9 +1098,9 @@
           {/snippet}
         </FormField>
         <div>
-          <Button size="sm" variant="soft" href="/backups" icon={CalendarClock}
-            >{t('nav.backups')}</Button
-          >
+          <Button size="sm" variant="soft" href="/backups" icon={CalendarClock}>
+            {t('nav.backups')}
+          </Button>
         </div>
       </SettingsCard>
     </div>
@@ -1157,11 +1150,11 @@
                 onchange={value => ringotel.set('ringotelMaxRegs', value ?? 1)}
               />
             {:else}
-              <DisplayValue
-                >{t('settings.ringotel.maxRegsValue', {
+              <DisplayValue>
+                {t('settings.ringotel.maxRegsValue', {
                   count: settings.ringotelMaxRegs
-                })}</DisplayValue
-              >
+                })}
+              </DisplayValue>
             {/if}
           {/snippet}
         </FormField>
@@ -1182,9 +1175,9 @@
         {/if}
         {#if isOwner}
           <div>
-            <Button size="sm" variant="soft" href="/ringotel" icon={Cloud}
-              >{t('nav.ringotel')}</Button
-            >
+            <Button size="sm" variant="soft" href="/ringotel" icon={Cloud}>
+              {t('nav.ringotel')}
+            </Button>
           </div>
         {/if}
       </SettingsCard>

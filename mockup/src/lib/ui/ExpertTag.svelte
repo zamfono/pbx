@@ -15,9 +15,9 @@
 </script>
 
 {#if always || !inExpertScope()}
-  <span class="tag"
-    ><FlaskConical size={11} strokeWidth={2.5} />{t('common.expert')}</span
-  >
+  <span class="tag">
+    <FlaskConical size={11} strokeWidth={2.5} />{t('common.expert')}
+  </span>
 {/if}
 
 <style>

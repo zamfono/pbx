@@ -262,12 +262,12 @@
       <MuckiAvatar size={36} {busy} />
       <div class="who">
         <strong>{t('mucki.title')}</strong>
-        <span
-          >{t('mucki.actsAs', {
+        <span>
+          {t('mucki.actsAs', {
             name: actor.name,
             role: t(`role.${actor.role}`)
-          })}</span
-        >
+          })}
+        </span>
       </div>
       <IconButton
         icon={MessageSquarePlus}
@@ -291,9 +291,13 @@
           </div>
           <div class="starters">
             {#each starterChips(actor.role) as chip (chip.label)}
-              <button type="button" class="starter" onclick={() => onchip(chip)}
-                >{chip.label}</button
+              <button
+                type="button"
+                class="starter"
+                onclick={() => onchip(chip)}
               >
+                {chip.label}
+              </button>
             {/each}
           </div>
         </div>
@@ -338,8 +342,10 @@
             <button
               type="button"
               class="suggestion"
-              onclick={() => onchip(chip)}>{chip.label}</button
+              onclick={() => onchip(chip)}
             >
+              {chip.label}
+            </button>
           {/each}
         </div>
       {/if}

@@ -44,9 +44,9 @@
         disabled={disabled || option.disabled}
         onchange={() => onchange(option.value)}
       />
-      <span class="title"
-        ><span class="dot" aria-hidden="true"></span>{option.label}</span
-      >
+      <span class="title">
+        <span class="dot" aria-hidden="true"></span>{option.label}
+      </span>
       <span class="description">{option.description}</span>
     </label>
   {/each}

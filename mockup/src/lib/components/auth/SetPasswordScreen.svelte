@@ -32,9 +32,9 @@
 
 {#if expired}
   <p class="alert" role="alert">{t('auth.setPassword.invalid')}</p>
-  <a class="link" href={href('/auth/forgot')}
-    >{t('auth.setPassword.requestNew')}</a
-  >
+  <a class="link" href={href('/auth/forgot')}>
+    {t('auth.setPassword.requestNew')}
+  </a>
 {:else if done}
   <div class="done" role="status">
     <CircleCheck size={26} />
@@ -45,8 +45,10 @@
     size="lg"
     full
     href={href('/auth/signin')}
-    iconRight={ArrowRight}>{t('auth.setPassword.toLogin')}</Button
+    iconRight={ArrowRight}
   >
+    {t('auth.setPassword.toLogin')}
+  </Button>
 {:else}
   <form
     class="form"
@@ -89,16 +91,16 @@
       </span>
     </label>
     <p class="rule" class:met={longEnough} id="password-rule">
-      <span class="tick" aria-hidden="true"
-        ><Check size={12} strokeWidth={3} /></span
-      >
+      <span class="tick" aria-hidden="true">
+        <Check size={12} strokeWidth={3} />
+      </span>
       {t('auth.setPassword.rule', { min: MIN_PASSWORD_LENGTH })}
     </p>
     {#if error !== null}<p class="alert" role="alert">{error}</p>{/if}
     <p class="note">{t('auth.setPassword.note')}</p>
-    <Button type="submit" variant="primary" size="lg" full loading={busy}
-      >{t('auth.setPassword.submit')}</Button
-    >
+    <Button type="submit" variant="primary" size="lg" full loading={busy}>
+      {t('auth.setPassword.submit')}
+    </Button>
   </form>
 {/if}
 

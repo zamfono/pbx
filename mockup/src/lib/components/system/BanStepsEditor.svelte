@@ -67,9 +67,9 @@
     <ol class:invalid>
       {#each finite as step, index (index)}
         <li>
-          <span class="label"
-            >{t('sipProtection.steps.nth', { n: index + 1 })}</span
-          >
+          <span class="label">
+            {t('sipProtection.steps.nth', { n: index + 1 })}
+          </span>
           <DurationInput
             value={step}
             min={60}
@@ -86,17 +86,17 @@
       {/each}
       {#if permanent}
         <li>
-          <span class="label"
-            >{t('sipProtection.steps.nth', { n: finite.length + 1 })}</span
-          >
+          <span class="label">
+            {t('sipProtection.steps.nth', { n: finite.length + 1 })}
+          </span>
           <span class="permanent">{t('sipProtection.steps.permanent')}</span>
         </li>
       {/if}
     </ol>
     <div class="row spread">
-      <Button size="sm" variant="ghost" icon={Plus} onclick={addStep}
-        >{t('sipProtection.steps.add')}</Button
-      >
+      <Button size="sm" variant="ghost" icon={Plus} onclick={addStep}>
+        {t('sipProtection.steps.add')}
+      </Button>
       <Switch
         id="{id}-permanent"
         size="sm"

@@ -269,9 +269,9 @@
             op="auth.totpConfirm"
             onconfirm={confirmTotp}
           />
-          <Button variant="ghost" onclick={() => (setupSecret = null)}
-            >{t('common.cancel')}</Button
-          >
+          <Button variant="ghost" onclick={() => (setupSecret = null)}>
+            {t('common.cancel')}
+          </Button>
         </div>
         <div class="setup-demo">
           <DemoAuthenticator
@@ -301,8 +301,10 @@
             icon={Trash}
             loading={busy === 'totpRemove'}
             op="auth.totpRemove"
-            onclick={removeTotp}>{t('security.totp.remove')}</Button
+            onclick={removeTotp}
           >
+            {t('security.totp.remove')}
+          </Button>
         {/if}
       </div>
     {/if}
@@ -325,17 +327,19 @@
           <span class="pip" class:used={index >= status.recoveryCodesLeft}
           ></span>
         {/each}
-        <span class="pips-text"
-          >{t('security.codes.left', { count: status.recoveryCodesLeft })}</span
-        >
+        <span class="pips-text">
+          {t('security.codes.left', { count: status.recoveryCodesLeft })}
+        </span>
       </div>
       <div class="row">
         <Button
           icon={RefreshCw}
           loading={busy === 'codes'}
           op="auth.recoveryCodes"
-          onclick={regenerate}>{t('security.codes.regenerate')}</Button
+          onclick={regenerate}
         >
+          {t('security.codes.regenerate')}
+        </Button>
       </div>
       <p class="hint">{t('security.codes.regenerateNote')}</p>
     {:else}

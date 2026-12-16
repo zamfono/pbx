@@ -286,21 +286,21 @@
     {#if users.length > 0}
       <span class="avatars">
         {#each users.slice(0, AVATARS_SHOWN) as member (member.id)}
-          <span class="avatar" title={userById(member.id)?.name}
-            ><Avatar name={userById(member.id)?.name ?? '?'} size={26} /></span
-          >
+          <span class="avatar" title={userById(member.id)?.name}>
+            <Avatar name={userById(member.id)?.name ?? '?'} size={26} />
+          </span>
         {/each}
-        {#if users.length > AVATARS_SHOWN}<span class="more nums"
-            >+{users.length - AVATARS_SHOWN}</span
-          >{/if}
+        {#if users.length > AVATARS_SHOWN}<span class="more nums">
+            +{users.length - AVATARS_SHOWN}
+          </span>{/if}
       </span>
     {/if}
     {#each userGroups as member (member.id)}
       <Badge icon={UsersRound}>{userGroupById(member.id)?.name ?? '—'}</Badge>
     {/each}
-    {#if target.members.length === 0}<span class="muted small"
-        >{t('groups.rg.noMembers')}</span
-      >{/if}
+    {#if target.members.length === 0}<span class="muted small">
+        {t('groups.rg.noMembers')}
+      </span>{/if}
   </span>
 {/snippet}
 
@@ -337,12 +337,12 @@
         onclick={() => onpick(option.value)}
       >
         <span class="strategy-icon"><Glyph size={18} /></span>
-        <span class="strategy-title"
-          >{t(`groups.rg.strategy.${option.value}`)}</span
-        >
-        <span class="strategy-desc"
-          >{t(`groups.rg.strategy.${option.value}.desc`)}</span
-        >
+        <span class="strategy-title">
+          {t(`groups.rg.strategy.${option.value}`)}
+        </span>
+        <span class="strategy-desc">
+          {t(`groups.rg.strategy.${option.value}.desc`)}
+        </span>
       </button>
     {/each}
   </div>
@@ -355,8 +355,10 @@
         variant="primary"
         icon={Plus}
         op="ringGroups.create"
-        onclick={openCreate}>{t('groups.rg.add')}</Button
+        onclick={openCreate}
       >
+        {t('groups.rg.add')}
+      </Button>
     {/snippet}
   </PageHeader>
 
@@ -379,18 +381,20 @@
         {@render memberStack(row)}
       {:else if key === 'features'}
         <span class="row" style="--gap: 4px">
-          {#if row.mailboxEnabled}<Badge icon={Voicemail} tone="info"
-              >{t('groups.rg.mailbox')}</Badge
-            >{/if}
-          {#if row.recordCalls}<Badge icon={Disc3} tone="danger"
-              >{t('groups.rg.recording')}</Badge
-            >{/if}
-          {#if row.mohAudioId !== null}<Badge icon={Music}
-              >{t('groups.rg.music')}</Badge
-            >{/if}
+          {#if row.mailboxEnabled}<Badge icon={Voicemail} tone="info">
+              {t('groups.rg.mailbox')}
+            </Badge>{/if}
+          {#if row.recordCalls}<Badge icon={Disc3} tone="danger">
+              {t('groups.rg.recording')}
+            </Badge>{/if}
+          {#if row.mohAudioId !== null}<Badge icon={Music}>
+              {t('groups.rg.music')}
+            </Badge>{/if}
           {#if !row.mailboxEnabled && !row.recordCalls && row.mohAudioId === null}<span
-              class="faint">—</span
-            >{/if}
+              class="faint"
+            >
+              —
+            </span>{/if}
         </span>
       {:else if key === 'now'}
         {@render nowBadge(row)}
@@ -409,8 +413,10 @@
             variant="primary"
             icon={Plus}
             op="ringGroups.create"
-            onclick={openCreate}>{t('groups.rg.add')}</Button
+            onclick={openCreate}
           >
+            {t('groups.rg.add')}
+          </Button>
         {/snippet}
       </EmptyState>
     {/snippet}
@@ -432,9 +438,9 @@
   >
     {#snippet meta()}
       <span class="row" style="--gap: 6px">
-        <Badge tone="primary"
-          >{t('groups.rg.extShort', { ext: group.ext })}</Badge
-        >
+        <Badge tone="primary">
+          {t('groups.rg.extShort', { ext: group.ext })}
+        </Badge>
         <Badge>{t(`groups.rg.strategy.${group.strategy}`)}</Badge>
         {@render nowBadge(group)}
         {#if isExpert()}<code class="xs faint">{group.id}</code>{/if}
@@ -445,8 +451,10 @@
         variant="ghost"
         icon={Trash2}
         op="ringGroups.delete"
-        onclick={remove}>{t('common.delete')}</Button
+        onclick={remove}
       >
+        {t('common.delete')}
+      </Button>
     {/snippet}
   </PageHeader>
 
@@ -528,13 +536,16 @@
             <Button
               variant="ghost"
               onclick={() => ((ruleEdits = null), (forwardingError = null))}
-              >{t('common.cancel')}</Button
             >
+              {t('common.cancel')}
+            </Button>
             <Button
               variant="primary"
               op="ringGroups.setForwarding"
-              onclick={saveForwarding}>{t('common.save')}</Button
+              onclick={saveForwarding}
             >
+              {t('common.save')}
+            </Button>
           </div>
         {/if}
       </div>
@@ -576,14 +587,15 @@
               </FormField>
               {#if reachedVia.length > 0}
                 <div class="reached">
-                  <span class="xs muted strong"
-                    >{t('groups.rg.reachedVia')}</span
-                  >
+                  <span class="xs muted strong">
+                    {t('groups.rg.reachedVia')}
+                  </span>
                   <span class="row" style="--gap: 6px">
                     {#each reachedVia as ref (`${ref.kind}:${ref.id}:${ref.label}`)}
-                      <a class="chip" href={refHref(ref) ?? undefined}
-                        ><PhoneIncoming size={12} /> {ref.label}</a
-                      >
+                      <a class="chip" href={refHref(ref) ?? undefined}>
+                        <PhoneIncoming size={12} />
+                        {ref.label}
+                      </a>
                     {/each}
                   </span>
                 </div>
@@ -666,8 +678,10 @@
                       />
                     {/if}
                     {#if current.strategy === 'simultaneous'}<span
-                        class="xs muted">{t('groups.rg.capSimultaneous')}</span
-                      >{/if}
+                        class="xs muted"
+                      >
+                        {t('groups.rg.capSimultaneous')}
+                      </span>{/if}
                   </div>
                 {/snippet}
               </FormField>
@@ -731,8 +745,9 @@
                   />
                 {/snippet}
               </FormField>
-              <a class="small" href={href('/audio')}>{t('groups.rg.toAudio')}</a
-              >
+              <a class="small" href={href('/audio')}>
+                {t('groups.rg.toAudio')}
+              </a>
             </div>
           </Card>
         </div>
@@ -823,13 +838,16 @@
             <Button
               variant="ghost"
               onclick={() => ((edits = {}), (settingsError = null))}
-              >{t('common.cancel')}</Button
             >
+              {t('common.cancel')}
+            </Button>
             <Button
               variant="primary"
               op="ringGroups.update"
-              onclick={saveSettings}>{t('common.save')}</Button
+              onclick={saveSettings}
             >
+              {t('common.save')}
+            </Button>
           </div>
         {/if}
       </div>
@@ -905,12 +923,12 @@
     {/if}
   </div>
   {#snippet footer()}
-    <Button variant="ghost" onclick={() => (creating = false)}
-      >{t('common.cancel')}</Button
-    >
-    <Button variant="primary" op="ringGroups.create" onclick={create}
-      >{t('common.create')}</Button
-    >
+    <Button variant="ghost" onclick={() => (creating = false)}>
+      {t('common.cancel')}
+    </Button>
+    <Button variant="primary" op="ringGroups.create" onclick={create}>
+      {t('common.create')}
+    </Button>
   {/snippet}
 </Drawer>
 

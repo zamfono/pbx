@@ -129,8 +129,9 @@
         icon={Plus}
         op="ooo.create"
         onclick={() => (editing = { rule: null })}
-        >{t('groups.sched.oooAdd')}</Button
       >
+        {t('groups.sched.oooAdd')}
+      </Button>
     {/if}
   {/snippet}
 
@@ -182,9 +183,9 @@
               </div>
               {#if isExpert()}<code class="xs faint">{rule.id}</code>{/if}
             </div>
-            <Badge tone={TONES[state]} dot={state === 'now'}
-              >{t(`groups.sched.state.${state}`)}</Badge
-            >
+            <Badge tone={TONES[state]} dot={state === 'now'}>
+              {t(`groups.sched.state.${state}`)}
+            </Badge>
             {#if canCreate}
               <div class="tools">
                 <Switch

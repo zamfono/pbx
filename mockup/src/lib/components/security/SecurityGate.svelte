@@ -103,13 +103,13 @@
       </label>
       <p class="hint">{t('security.gate.demoHint')}</p>
       <div class="buttons">
-        <Button type="submit" variant="primary" loading={busy}
-          >{t('auth.login.submit')}</Button
-        >
+        <Button type="submit" variant="primary" loading={busy}>
+          {t('auth.login.submit')}
+        </Button>
         {#if sso !== null}
-          <Button icon={Building} loading={ssoBusy} onclick={viaSso}
-            >{t('auth.login.sso', { provider: sso })}</Button
-          >
+          <Button icon={Building} loading={ssoBusy} onclick={viaSso}>
+            {t('auth.login.sso', { provider: sso })}
+          </Button>
         {/if}
       </div>
     </form>
@@ -121,8 +121,10 @@
           type="button"
           class="back"
           onclick={() => (step = 'credentials')}
-          ><ArrowLeft size={14} /> {t('common.back')}</button
         >
+          <ArrowLeft size={14} />
+          {t('common.back')}
+        </button>
       </div>
       {#if user.mfa.totp}
         <div class="demo">

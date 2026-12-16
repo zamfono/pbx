@@ -26,9 +26,9 @@
   <h1 class="auth-title">{dict.title}</h1>
   {#if data.done}
     <p class="auth-note" role="status">{dict.success}</p>
-    <a class="auth-link" href={resolve('/oauth/authorize')}
-      >{dict.successLoginLink}</a
-    >
+    <a class="auth-link" href={resolve('/oauth/authorize')}>
+      {dict.successLoginLink}
+    </a>
   {:else}
     {#if refusal !== null}
       <p class="auth-error" id="refusal" role="alert">{refusal.message}</p>
