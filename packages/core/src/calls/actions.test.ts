@@ -34,6 +34,7 @@ import {
 } from '../testing/seedRows.js';
 import { CallActions } from './actions.js';
 import { callerChannel, newCall, type Call } from './call.js';
+import { pickupRingOf } from './pickup.js';
 import type { Pipeline } from './pipeline.js';
 import { sipToHangupCause } from './releaseCause.js';
 import { ringGroup } from './ringGroup.js';
@@ -903,6 +904,8 @@ describe('CallActions', () => {
       expect(originates().map(entry => entry.endpoint)).toEqual([
         contactEndpoint('e101-a')
       ]);
+      // Dialled is not yet ringing: the leg counts once its originate has answered.
+      expect(pickupRingOf(pipeline, call)).not.toBeNull();
     });
 
     await actions.pickup(call.id, { actorUserId: pickerId });
