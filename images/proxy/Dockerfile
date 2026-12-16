@@ -9,7 +9,7 @@
 # `images/proxy/Dockerfile`, which alone names them"), each with its digest; Dependabot bumps
 # tag and digest in a pull request that passes CI (the docker ecosystem entry for /images/proxy,
 # .github/dependabot.yaml), the plugin's pin moves by hand.
-FROM caddy:2.11.9-builder@sha256:345264d8c6b50f44f4a4d507d4e6b6bcae40eef2f210d70f76e717fd8cc31baf AS build
+FROM caddy:2.11.9-builder@sha256:409a9e515de42fb07fda78ac23b0c37f75d6a039858c399cad3de5c1c97eeeeb AS build
 WORKDIR /build
 # The builder image bakes in CADDY_VERSION matching its FROM tag, so `xcaddy build --with …` alone
 # builds that Caddy version with the plugin added. XCADDY_SETCAP=0 overrides the builder's 1, which
@@ -21,7 +21,7 @@ WORKDIR /build
 # ships one Go module, `events.handlers.exec`.
 RUN XCADDY_SETCAP=0 xcaddy build --with github.com/mholt/caddy-events-exec@v0.1.0 --output /build/caddy
 
-FROM caddy:2.11.9@sha256:4e2425f6009577e7c651010f16679c28f7d12df3e7b1914f941a7a3370746b3c AS runtime
+FROM caddy:2.11.9@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7 AS runtime
 # Links the published package to its repository (§6.3 "Images").
 LABEL org.opencontainers.image.source=https://github.com/zamfono/pbx
 
