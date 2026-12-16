@@ -11,6 +11,8 @@ why the specified behaviour changed; the commit history, how.
 
 ## [Unreleased]
 
+## [0.11.3] - 2026-12-16
+
 ### Added
 
 - `devices.resendActivation` (`POST /api/v1/devices/{id}/resendActivation`, admin) sends the
@@ -1512,7 +1514,8 @@ The first 0.2 release; its `v0.2.0` tag was never published.
 
 The first tagged version, before any deployment.
 
-[Unreleased]: https://github.com/zamfono/pbx/compare/v0.11.2...HEAD
+[Unreleased]: https://github.com/zamfono/pbx/compare/v0.11.3...HEAD
+[0.11.3]: https://github.com/zamfono/pbx/compare/v0.11.2...v0.11.3
 [0.11.2]: https://github.com/zamfono/pbx/compare/v0.11.1...v0.11.2
 [0.11.1]: https://github.com/zamfono/pbx/compare/v0.11.0...v0.11.1
 [0.11.0]: https://github.com/zamfono/pbx/compare/v0.10.2...v0.11.0
