@@ -28,8 +28,8 @@ an undo. See the `undo` recipe for the full walk-through.
 ## Deletes are soft, then confirmed, then purged
 
 `DELETE` on a config entity sets `deletedAt` rather than removing the row; the row stays reachable
-for undo until `settings.softDeleteRetentionDays` passes. Every `DELETE`, plus `users.erase`
-and `devices.rotate`, additionally requires an explicit confirmation: the first call without
+for undo until `settings.softDeleteRetentionDays` passes. Every `DELETE`, plus `users.erase`,
+`devices.rotate` and `devices.resendActivation`, additionally requires an explicit confirmation: the first call without
 `confirm: true` answers 409 with the question to ask a human ("Delete Anna Huber (extension
 101)? …"); the retry with `confirm: true` performs it. Over MCP, a capable client (Claude Code)
 asks this through elicitation instead of a second tool call; a client that lacks it, or declines,

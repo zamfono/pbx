@@ -39,6 +39,13 @@ QR code instead of typing SIP credentials. The owner connects the stack once.
    SIP account reaches Asterisk, Ringotel registers it and sends the activation e-mail to the
    user's address, so the user needs one.
 
+If an employee lost the activation e-mail or never received it, check their address with
+`users.get` and correct it with `users.update`, then call `devices.resendActivation`
+(`POST /api/v1/devices/{id}/resendActivation`) on their `ringotel` device. Ringotel sends a new
+welcome mail with a new app password, so the app signs out on their phones until they sign in
+with it; the call asks for confirmation first and cannot be undone. A user without an e-mail
+address gets a 409.
+
 Every push that follows a device's creation or password rotation leaves a `ringotel.push` entry on
 the device in `audit.list` (`GET /api/v1/audit?entityKind=device&entityId=…`): its `outcome` is
 `pushed` with the Ringotel user id, `refused` with Ringotel's reason, or `skipped` while Ringotel is

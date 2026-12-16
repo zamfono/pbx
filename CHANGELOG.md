@@ -11,6 +11,13 @@ why the specified behaviour changed; the commit history, how.
 
 ## [Unreleased]
 
+### Added
+
+- `devices.resendActivation` (`POST /api/v1/devices/{id}/resendActivation`, admin) sends the
+  owner of a Ringotel device a new welcome mail, for a person whose activation e-mail was lost.
+  Ringotel gives them a new app password with it, so the app signs out on their phones until
+  they sign in again; the call asks for confirmation and cannot be undone.
+
 ## [0.11.2] - 2026-12-04
 
 ### Changed

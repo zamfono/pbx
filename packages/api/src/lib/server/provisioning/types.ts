@@ -40,4 +40,6 @@ export type ProvisioningProvider = {
   onTenantProfileChanged?(settings: SettingsRow): Promise<void>;
   /** Asterisk restarted and holds no registration: a provider whose apps register re-registers them. */
   onPbxRestarted?(): Promise<void>;
+  /** `POST /devices/{id}/resendActivation`: the provider mails the person a new app sign-in. */
+  resendActivation?: (device: DeviceRow) => Promise<void>;
 };

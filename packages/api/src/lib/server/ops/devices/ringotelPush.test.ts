@@ -312,3 +312,102 @@ describe('a ringotel device reaches Ringotel once Asterisk holds it (§10.4)', (
     expect(device.deletedAt).not.toBeNull();
   });
 });
+
+describe('devices.resendActivation (§10.4)', () => {
+  async function ringotelDevice(db: Db, userId: string): Promise<string> {
+    const created = (await runOperation(
+      db,
+      'devices.create',
+      { userId, label: 'Phone', kind: 'ringotel' },
+      admin
+    )) as { device: { id: string } };
+    return created.device.id;
+  }
+
+  it('has Ringotel reset the app password with a mail, and never returns or audits the password', async () => {
+    const db = await makeTestDb();
+    const userId = await seed(db);
+    const fake = install();
+    const deviceId = await ringotelDevice(db, userId);
+
+    const output = await runOperation(
+      db,
+      'devices.resendActivation',
+      { id: deviceId },
+      admin
+    );
+
+    expect(output).toEqual({ id: deviceId });
+    expect(
+      fake.calls.filter(call => call.method === 'resetUserPassword')
+    ).toEqual([
+      {
+        method: 'resetUserPassword',
+        params: { orgid: 'org-1', id: fake.users[0]?.id, noemail: false }
+      }
+    ]);
+    const row = await db
+      .selectFrom('auditLog')
+      .selectAll()
+      .where('operation', '=', 'devices.resendActivation')
+      .executeTakeFirstOrThrow();
+    expect(row.undoable).toBe(0);
+    expect(JSON.stringify(row)).not.toContain('fake-app-password');
+  });
+
+  it('asks for confirmation first', async () => {
+    const db = await makeTestDb();
+    const userId = await seed(db);
+    const fake = install();
+    const deviceId = await ringotelDevice(db, userId);
+
+    await expect(
+      runOperation(
+        db,
+        'devices.resendActivation',
+        { id: deviceId },
+        { ...admin, confirm: undefined }
+      )
+    ).rejects.toMatchObject({ status: 409 });
+    expect(fake.calls.map(call => call.method)).not.toContain(
+      'resetUserPassword'
+    );
+  });
+
+  it('refuses a user without an e-mail address, sending nothing', async () => {
+    const db = await makeTestDb();
+    const userId = await seed(db);
+    const fake = install();
+    const deviceId = await ringotelDevice(db, userId);
+    await db
+      .updateTable('users')
+      .set({ email: null })
+      .where('id', '=', userId)
+      .execute();
+
+    await expect(
+      runOperation(db, 'devices.resendActivation', { id: deviceId }, admin)
+    ).rejects.toMatchObject({ status: 409 });
+    expect(fake.calls.map(call => call.method)).not.toContain(
+      'resetUserPassword'
+    );
+  });
+
+  it('answers 502 with no audit row when Ringotel refuses', async () => {
+    const db = await makeTestDb();
+    const userId = await seed(db);
+    const fake = install();
+    const deviceId = await ringotelDevice(db, userId);
+    fake.failing.add('resetUserPassword');
+
+    await expect(
+      runOperation(db, 'devices.resendActivation', { id: deviceId }, admin)
+    ).rejects.toMatchObject({ status: 502 });
+    const rows = await db
+      .selectFrom('auditLog')
+      .select('id')
+      .where('operation', '=', 'devices.resendActivation')
+      .execute();
+    expect(rows).toEqual([]);
+  });
+});

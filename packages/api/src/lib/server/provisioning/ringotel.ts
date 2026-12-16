@@ -97,7 +97,28 @@ async function ringotelBlfChanged(
   });
 }
 
-/** `ringotel` (§10.4): drives the Ringotel Admin API for the seven `ProvisioningProvider` hooks. */
+/**
+ * `resendActivation` (§10.4): `resetUserPassword`, which gives the device's Ringotel user a new
+ * app password, signing the app out wherever it is signed in, and mails a new welcome mail. The
+ * reply carries that password; it is dropped here and never logged.
+ */
+async function ringotelResendActivation(
+  deps: RingotelProviderDeps,
+  device: DeviceRow
+): Promise<void> {
+  const { orgId } = await resolveIds(deps.db);
+  const { ext } = await userProfile(deps.db, device.userId);
+  // ponytail: a device whose Ringotel user is missing gets it from `createUser`, which mails
+  // once, and then this reset mails again; only the second mail's password works.
+  const remoteId = await ensureRemoteUser(deps, device, ext);
+  await deps.client.call('resetUserPassword', {
+    orgid: orgId,
+    id: remoteId,
+    noemail: false
+  });
+}
+
+/** `ringotel` (§10.4): drives the Ringotel Admin API for the `ProvisioningProvider` hooks. */
 export function createRingotelProvider(
   deps: RingotelProviderDeps
 ): ProvisioningProvider {
@@ -112,6 +133,7 @@ export function createRingotelProvider(
     onRosterChanged: users => ringotelRosterChanged(deps, users),
     onTenantProfileChanged: settings =>
       ringotelTenantProfileChanged(deps, settings),
-    onPbxRestarted: () => ringotelPbxRestarted(deps)
+    onPbxRestarted: () => ringotelPbxRestarted(deps),
+    resendActivation: device => ringotelResendActivation(deps, device)
   };
 }

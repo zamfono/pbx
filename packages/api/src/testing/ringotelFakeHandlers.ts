@@ -141,6 +141,16 @@ export const HANDLERS: Record<string, Handler> = {
     fake.deletedUsers.push(user);
     return null;
   },
+  // The Shell's "Reset user's password": a new app password, mailed unless `noemail`, and
+  // answered with the app sign-in, as the real API does.
+  resetUserPassword: (fake, params) => {
+    const user = userById(fake, text(params, 'id'));
+    return {
+      domain: 'testco',
+      username: user.extension,
+      password: 'fake-app-password'
+    };
+  },
   recoverDeletedUser: (fake, params) => {
     const domain = text(params, 'domain');
     if (!fake.organizations.some(org => org.domain === domain)) {

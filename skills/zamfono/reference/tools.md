@@ -44,6 +44,7 @@
 | `devices.getBlf` | `GET /api/v1/devices/{id}/blf` | Reads a device's key list: a ringotel device's BLF panel, or a manual device's line keys. | user | no |
 | `devices.list` | `GET /api/v1/users/{id}/devices` | Lists a user's live devices, paginated. | user | no |
 | `devices.provisioningLink` | `POST /api/v1/devices/{id}/provisioningLink` | Replaces a yealink desk phone's provisioning link, shown once; the old link stops working. | admin | no |
+| `devices.resendActivation` | `POST /api/v1/devices/{id}/resendActivation` | Has Ringotel mail the owner of a ringotel device a new welcome mail with a new app password; signs the app out until they sign in again. | admin | yes |
 | `devices.revealCredentials` | `GET /api/v1/devices/{id}/credentials` | Reveals a device's SIP credentials; a manual or yealink device's as its full connection settings. | admin | no |
 | `devices.rotate` | `POST /api/v1/devices/{id}/rotate` | Rotates a device's SIP password. | admin | yes |
 | `devices.setBlf` | `PUT /api/v1/devices/{id}/blf` | Replaces a device's key list as a whole: a ringotel device's BLF panel, or a yealink device's line keys. | user | no |
