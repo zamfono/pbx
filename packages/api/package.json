@@ -22,7 +22,7 @@
     "jose": "^6.2.16",
     "kysely": "^0.29.8",
     "lean-qr": "^2.7.4",
-    "nodemailer": "^10.4.0",
+    "nodemailer": "^10.6.6",
     "pino": "^10.4.0",
     "sodium-native": "^5.2.0",
     "ws": "^8.23.2",
