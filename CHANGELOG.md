@@ -19,6 +19,8 @@ why the specified behaviour changed; the commit history, how.
 - After a person has entered a secret on the page Claude's app showed them, `zamfono.secret` tells
   the assistant so, and whether the value was saved, so it no longer hands them the same link
   again.
+- The buttons of the sign-in, upload and secret pages no longer sit right against the field above
+  them.
 
 ## [0.11.5] - 2026-12-21
 

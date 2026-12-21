@@ -76,6 +76,20 @@ body {
   font-size: 0.9rem;
 }
 
+/* A form inside a card spaces its children as the card does its own: every field, check box and
+   paragraph takes a row of its own, buttons share one and wrap. A plain block would set a button
+   right against the field above it. `.auth-actions` lays out its own row. */
+.auth-card form:not(.auth-actions) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-2);
+}
+
+.auth-card form:not(.auth-actions) > :not(.auth-button) {
+  flex-basis: 100%;
+}
+
 .auth-field {
   display: flex;
   flex-direction: column;
