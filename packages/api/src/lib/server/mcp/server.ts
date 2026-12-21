@@ -12,7 +12,8 @@ import { HELP_TOOL_NAME } from './guide.js';
 import INSTRUCTIONS_RAW from './instructions.txt?raw';
 import { listPrompts, promptArgsSchema, renderPrompt } from './prompts.js';
 import { serverInfo } from './results.js';
-import { helpCall, operationCall } from './toolCall.js';
+import { SECRET_TOOL_NAME } from './secret.js';
+import { helpCall, operationCall, secretToolCall } from './toolCall.js';
 import { listTools } from './tools.js';
 
 // The protocol itself, JSON-RPC, Streamable HTTP, `server/discover`, the per-request `_meta` and
@@ -86,11 +87,16 @@ export function mcpServer(): McpServer {
       ...config,
       inputSchema: boundedValidation(inputSchema)
     };
-    server.registerTool(name, definition, (args, ctx) =>
-      name === HELP_TOOL_NAME
-        ? helpCall(args)
-        : operationCall(callOf(ctx), name, args, ctx)
-    );
+    server.registerTool(name, definition, (args, ctx) => {
+      switch (name) {
+        case HELP_TOOL_NAME:
+          return helpCall(args);
+        case SECRET_TOOL_NAME:
+          return secretToolCall(callOf(ctx), args as { label: string }, ctx);
+        default:
+          return operationCall(callOf(ctx), name, args, ctx);
+      }
+    });
   }
   for (const prompt of listPrompts()) {
     server.registerPrompt(

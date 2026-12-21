@@ -81,9 +81,10 @@ export function signAccessToken(
 
 /**
  * A link's token (§10.5): the user and client a file tool call ran as, `ep` the user's
- * `credential_epoch` then (§5.2), `aud` the one REST path it opens. Its `typ`, `download+jwt` or
- * `upload+jwt`, sets it apart from an access token and from the other kind of link (RFC 8725
- * §3.11), so it never authenticates as either.
+ * `credential_epoch` then (§5.2), `aud` the one path it opens: a REST path, or a secret page's
+ * (§10.5 "Secrets"). Its `typ`, `download+jwt`, `upload+jwt` or `secret+jwt`, sets it apart from
+ * an access token and from the other kinds of link (RFC 8725 §3.11), so it never authenticates as
+ * any of them.
  */
 export type LinkPayload = {
   sub: string;
@@ -103,8 +104,9 @@ const LinkPayloadSchema = z.object({
   exp: z.number()
 });
 
-/** What a link does with its path: `download` the file a `GET` answers, `upload` one it takes. */
-export type LinkKind = 'download' | 'upload';
+/** What a link does with its path: `download` the file a `GET` answers, `upload` one it takes,
+ *  `secret` a value the person enters on its page. */
+export type LinkKind = 'download' | 'upload' | 'secret';
 
 /** Encodes `payload` as an HS256 link token of `kind` signed with `secret`. */
 export function encodeLinkToken(

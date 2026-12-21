@@ -9,7 +9,7 @@ import pl from './pl.json' with { type: 'json' };
 import ru from './ru.json' with { type: 'json' };
 
 /** One dictionary section per page `api` serves: the authentication pages (§5.2 "Authentication
- *  pages" table) and the upload page (§10.5 "Uploads"). */
+ *  pages" table), the upload page (§10.5 "Uploads") and the secret page (§10.5 "Secrets"). */
 export type Dictionary = {
   login: {
     title: string;
@@ -120,6 +120,17 @@ export type Dictionary = {
     invalid: string;
     error: string;
     failed: string;
+  };
+  /** The page a person enters a secret on for an assistant (§10.5 "Secrets"). */
+  secret: {
+    title: string;
+    intro: string;
+    introNoClient: string;
+    note: string;
+    value: string;
+    submit: string;
+    saved: string;
+    expired: string;
   };
 };
 

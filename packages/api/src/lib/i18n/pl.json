@@ -106,5 +106,15 @@
     "invalid": "Można przesyłać tylko pliki WAV i MP3.",
     "failed": "Nie udało się przesłać pliku. Spróbuj ponownie.",
     "error": "Nie udało się przesłać pliku. Można przesłać tylko plik WAV lub MP3 o rozmiarze do 50 MB."
+  },
+  "secret": {
+    "title": "Wprowadź tajną wartość",
+    "intro": "{client} prosi o wprowadzenie:",
+    "introNoClient": "Twój asystent prosi o wprowadzenie:",
+    "note": "Zamfono przechowuje ją zaszyfrowaną tam, gdzie użyje jej Twój asystent, i nigdy więcej jej nie pokazuje, także asystentowi. Wprowadź tylko to, o co Cię poproszono.",
+    "value": "Wartość",
+    "submit": "Zapisz",
+    "saved": "Zapisano. Wróć do czatu i powiedz o tym asystentowi.",
+    "expired": "Ten link wygasł. Poproś asystenta o nowy."
   }
 }

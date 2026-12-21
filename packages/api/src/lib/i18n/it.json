@@ -106,5 +106,15 @@
     "invalid": "Si possono caricare solo file WAV e MP3.",
     "failed": "Non è stato possibile caricare il file. Riprova.",
     "error": "Non è stato possibile caricare il file. Sono accettati file WAV o MP3 fino a 50 MB."
+  },
+  "secret": {
+    "title": "Inserisci un segreto",
+    "intro": "{client} ti chiede di inserire:",
+    "introNoClient": "Il tuo assistente ti chiede di inserire:",
+    "note": "Zamfono lo conserva cifrato dove lo usa il tuo assistente e non lo mostra mai più, nemmeno all'assistente. Inserisci solo ciò che ti è stato chiesto.",
+    "value": "Valore",
+    "submit": "Salva",
+    "saved": "Salvato. Torna alla chat e avvisa il tuo assistente.",
+    "expired": "Questo link è scaduto. Chiedine uno nuovo al tuo assistente."
   }
 }

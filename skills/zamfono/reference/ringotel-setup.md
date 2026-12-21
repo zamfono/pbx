@@ -13,7 +13,8 @@ device is pushed to Ringotel, and the employee onboards through Ringotel's activ
 QR code instead of typing SIP credentials. The owner connects the stack once.
 
 1. Store the Ringotel Admin API key: `settings.update` (`PATCH /api/v1/settings`) with
-   `ringotelApiToken`. Skip this where `settings.get` (`GET /api/v1/settings`) already reports
+   `ringotelApiToken`; over MCP, ask the person for it with `zamfono.secret` and pass its
+   reference (`guardrails`), never the key typed into the chat. Skip this where `settings.get` (`GET /api/v1/settings`) already reports
    `ringotelApiTokenSet: true`: the operator gave the key to `setup.sh`, and the stack stored it at
    its first start without checking it, so a wrong key shows in the next step's refusal. The key is
    the account's, so it reaches every organization in that Ringotel account, other customers'

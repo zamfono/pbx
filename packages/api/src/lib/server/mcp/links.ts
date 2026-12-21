@@ -19,6 +19,7 @@ import {
   uploadRoute,
   type RouteEntry
 } from '../restRoutes.js';
+import { SECRET_PREFIX } from '../secretEntry.js';
 import { UPLOAD_PREFIX } from '../uploadLink.js';
 import type { McpDeps } from './auth.js';
 
@@ -34,6 +35,28 @@ export const operationLink = z.object({
   expiresAt: z.string()
 });
 export type OperationLink = z.infer<typeof operationLink>;
+
+/** A link token of `kind` for `auth`'s user, client and `credential_epoch` (§5.2), opening `aud`
+ *  alone until `exp`. */
+async function linkToken(
+  deps: McpDeps,
+  auth: Authenticated,
+  kind: LinkKind,
+  aud: string,
+  exp: number
+): Promise<string> {
+  if (auth.credentialEpoch === undefined) {
+    throw new Error('a link is signed only for a user credential');
+  }
+  return encodeLinkToken(deps.jwtSecret, kind, {
+    sub: auth.actor.id,
+    cid: auth.clientId ?? null,
+    ep: auth.credentialEpoch,
+    aud,
+    iat: epochSeconds(Date.now()),
+    exp
+  });
+}
 
 /**
  * The link of `kind` to `route` for `args`, the tool call's input: the path's captures from their
@@ -61,19 +84,8 @@ async function signedLink(
       query.set(field, String(value));
     }
   }
-  if (auth.credentialEpoch === undefined) {
-    throw new Error('a link is signed only for a user credential');
-  }
-  const nowS = epochSeconds(Date.now());
-  const exp = nowS + LINK_TTL_S;
-  const token = await encodeLinkToken(deps.jwtSecret, kind, {
-    sub: auth.actor.id,
-    cid: auth.clientId ?? null,
-    ep: auth.credentialEpoch,
-    aud: `${API_PREFIX}${path}`,
-    iat: nowS,
-    exp
-  });
+  const exp = epochSeconds(Date.now()) + LINK_TTL_S;
+  const token = await linkToken(deps, auth, kind, `${API_PREFIX}${path}`, exp);
   query.set(ACCESS_TOKEN_PARAM, token);
   const prefix = kind === 'download' ? API_PREFIX : UPLOAD_PREFIX;
   return {
@@ -124,4 +136,26 @@ export async function uploadLink(
   }
   await checkAccess(deps.db, op, parsed.data, run);
   return signedLink(deps, auth, 'upload', route, args);
+}
+
+/** The page link of secret entry `id` (§10.5 "Secrets"), opening as long as the entry lives. */
+export async function secretLink(
+  deps: McpDeps,
+  auth: Authenticated,
+  id: string,
+  expiresAtMs: number
+): Promise<OperationLink> {
+  const path = `${SECRET_PREFIX}/${id}`;
+  const token = await linkToken(
+    deps,
+    auth,
+    'secret',
+    path,
+    Math.floor(expiresAtMs / MS_PER_SECOND)
+  );
+  const query = new URLSearchParams({ [ACCESS_TOKEN_PARAM]: token });
+  return {
+    url: `${deps.origin}${path}?${query.toString()}`,
+    expiresAt: new Date(expiresAtMs).toISOString()
+  };
 }

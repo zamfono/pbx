@@ -106,5 +106,15 @@
     "invalid": "Es können nur WAV- und MP3-Dateien hochgeladen werden.",
     "failed": "Die Datei konnte nicht hochgeladen werden. Bitte versuchen Sie es erneut.",
     "error": "Die Datei konnte nicht hochgeladen werden. Hochgeladen werden können WAV- oder MP3-Dateien bis 50 MB."
+  },
+  "secret": {
+    "title": "Geheimen Wert eingeben",
+    "intro": "{client} bittet Sie um folgende Eingabe:",
+    "introNoClient": "Ihr Assistent bittet Sie um folgende Eingabe:",
+    "note": "Zamfono speichert den Wert verschlüsselt dort, wo Ihr Assistent ihn einsetzt, und zeigt ihn nie wieder an, auch dem Assistenten nicht. Geben Sie nur ein, worum Sie gebeten wurden.",
+    "value": "Wert",
+    "submit": "Speichern",
+    "saved": "Gespeichert. Kehren Sie zum Chat zurück und sagen Sie es Ihrem Assistenten.",
+    "expired": "Dieser Link ist abgelaufen. Bitten Sie Ihren Assistenten um einen neuen."
   }
 }

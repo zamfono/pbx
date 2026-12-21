@@ -11,6 +11,16 @@ why the specified behaviour changed; the commit history, how.
 
 ## [Unreleased]
 
+### Added
+
+- Over MCP, a password or API key no longer has to be typed into the chat, which assistants such as
+  Claude refuse to take: the new tool `zamfono.secret` has the person enter it on a page of the
+  stack, linked from the chat, and the assistant passes the reference it gets, `zsr_…`, in place
+  of the value: the Ringotel API token, the SMTP password, the SSO client secret, a trunk's
+  password, a backup target's credentials, and the secrets and secret headers of webhooks, HTTP
+  requests and after-call requests. A reference works once, for the same user and assistant, and
+  `api` keeps the value in memory for at most ten minutes.
+
 ## [0.11.4] - 2026-12-16
 
 ### Changed

@@ -11,6 +11,7 @@ import { registry, type ErasedOperation } from '../ops/registry.js';
 import { UPLOAD_FIELD, uploadRoute } from '../restRoutes.js';
 import { HELP_TOOL } from './guide.js';
 import { operationLink } from './links.js';
+import { SECRET_TOOL } from './secret.js';
 
 /** A tool as `McpServer.registerTool` takes it: the SDK publishes the zod schemas as JSON Schema
  * and validates each call's arguments against `inputSchema` before the tool runs. The two hints
@@ -53,7 +54,8 @@ function outputSchema(op: ErasedOperation): z.ZodType {
     : unnamedRoot(publishedOutput(op));
 }
 
-/** Every registered operation plus the always-present help tool, sorted by name (§10.5). */
+/** Every registered operation plus the always-present help and secret tools, sorted by name
+ *  (§10.5). */
 export function listTools(): ToolDefinition[] {
   const tools = [...registry.values()]
     .filter(op => offered(op))
@@ -67,7 +69,7 @@ export function listTools(): ToolDefinition[] {
         destructiveHint: Boolean(op.confirm)
       }
     }));
-  tools.push(HELP_TOOL);
+  tools.push(HELP_TOOL, SECRET_TOOL);
   // Code-point order, not `localeCompare`: collation is locale-dependent, and clients rely on a
   // stable order to hit their prompt cache across deployments (§10.5). `McpServer` lists tools in
   // the order they were registered.

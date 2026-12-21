@@ -16,6 +16,7 @@ import '../ops/index.js';
 import { runOperation, type RunInput } from '../ops/runner.js';
 import { ConfirmationRequired, OpError } from '../ops/types.js';
 import { uploadRoute } from '../restRoutes.js';
+import { closeSecretEntries, resolveSecretRefs } from '../secretEntry.js';
 import {
   CONFIRM_KEY,
   confirmElicitation,
@@ -25,6 +26,7 @@ import {
 import { callHelp, HELP_TOOL_NAME } from './guide.js';
 import { downloadLink, uploadLink } from './links.js';
 import { toolErrorResult, toolResult } from './results.js';
+import { SECRET_TOOL_NAME, secretCall } from './secret.js';
 import type { McpCall } from './server.js';
 
 // MCP splits a failed `tools/call` in two. A request the server cannot even dispatch — a tool it
@@ -87,9 +89,21 @@ export function helpCall(args: { topic?: string }): Promise<ToolCallAnswer> {
   );
 }
 
+/** `zamfono.secret` (§10.5 "Secrets"), its arguments as `McpServer` validated them. */
+export function secretToolCall(
+  call: McpCall,
+  args: { label: string },
+  ctx: ServerContext
+): Promise<ToolCallAnswer> {
+  return asToolResult(SECRET_TOOL_NAME, () =>
+    secretCall(call, args, ctx, clientCapabilities(ctx))
+  );
+}
+
 /**
  * Operation `name`'s tool call (§10.5), its arguments as `McpServer` validated them against the
- * operation's own input: the operation run through the runner with channel `mcp`. A
+ * operation's own input: the operation run through the runner with channel `mcp`, a secret
+ * reference in its arguments replaced by its value and closed once the call succeeded. A
  * `confirm`-guarded operation called unconfirmed asks through elicitation where the client can
  * answer it, as `input_required`, the client calling again with its answer; otherwise, or once
  * the person declines, it mirrors the REST contract: the `confirmationRequired` problem, answered
@@ -106,7 +120,11 @@ export function operationCall(
     // `confirm` travels alongside the operation's own input (§10.5's fallback "second call
     // carries `confirm: true`"), so it must not reach a confirm-guarded operation's own zod
     // schema, which rejects unknown keys.
-    const { confirm: confirmArg, ...args } = rawArgs;
+    const { confirm: confirmArg, ...given } = rawArgs;
+    const { args, used } = resolveSecretRefs(given, {
+      userId: call.auth.actor.id,
+      clientId: call.auth.clientId ?? null
+    });
     const run: RunInput = {
       actor: call.auth.actor,
       channel: 'mcp',
@@ -117,7 +135,9 @@ export function operationCall(
       confirm: isAffirmative(answer) || confirmArg === true
     };
     try {
-      return toolResult(await runTool(call, name, args, run));
+      const result = toolResult(await runTool(call, name, args, run));
+      closeSecretEntries(used);
+      return result;
     } catch (error) {
       // A client that already answered, and did not accept, is not asked again (§10.5).
       if (

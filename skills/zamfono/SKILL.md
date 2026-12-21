@@ -32,8 +32,8 @@ this paragraph.
 `reference/tools.md` lists every operation, generated from the stack's own operation registry and
 REST route table so it never drifts from either. An operation's name is the MCP tool's name: the
 guide writes a step as `` `users.create` (`POST /api/v1/users`) ``, where the first is the tool to
-call and the parenthesis the same call over REST. The `zamfono.help` tool itself is not an operation
-and so is not in that list; see below for it.
+call and the parenthesis the same call over REST. The `zamfono.help` and `zamfono.secret` tools are
+not operations and so are not in that list; see below for them.
 
 ## Working with the stack
 
@@ -44,3 +44,6 @@ and so is not in that list; see below for it.
   question it raises, do not retry blindly with different arguments.
 - Call `zamfono.help(topic)` for anything not already read from `reference/` — it serves the same
   guide sections live from the connected stack.
+- Never ask for a password or API key in the chat: `zamfono.secret(label)` has the person enter it
+  on the stack's own page, and its `zsr_…` reference goes in the secret field in its place
+  (`reference/guardrails.md`).

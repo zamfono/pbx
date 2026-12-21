@@ -73,6 +73,20 @@ the same rule or schedule, and so does an `ooo.update` that leaves `target` out.
 admin's target in full instead, rebuilt from its fields or changed, is refused with 422, naming
 the marker to send.
 
+## Secrets stay out of the chat
+
+A password or API key is never typed into a chat with an assistant. Over MCP, `zamfono.secret`
+with a `label`, such as `Ringotel Admin API token`, opens a page on the stack where the person
+enters it, and answers with a reference, `zsr_…`, and the page's link; a client that offers
+URL-mode elicitation shows the person the link itself. Once the person has saved the value, pass
+the reference in place of the value in the secret field it is for: `ringotelApiToken`,
+`smtpPassword`, `ssoClientSecret`, a trunk's `password`, a backup target's `secret`, the `secret`
+of a webhook, an HTTP request or an after-call request, or the `value` of a header marked
+`secret`. A reference anywhere else is refused, since its value would show in a reply; one whose
+value is not saved yet is refused with 409, so ask the person first. It works for the user and
+client that asked for it, by one successful call, and for ten minutes; after that, or once the
+call succeeded, call `zamfono.secret` again.
+
 ## Rate limits protect logins, not the API
 
 Login, token, password-reset and client-registration endpoints carry per-account and

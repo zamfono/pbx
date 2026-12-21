@@ -106,5 +106,15 @@
     "invalid": "Only WAV and MP3 files can be uploaded.",
     "failed": "The file could not be uploaded. Please try again.",
     "error": "The file could not be uploaded. An upload is a WAV or MP3 file of at most 50 MB."
+  },
+  "secret": {
+    "title": "Enter a secret",
+    "intro": "{client} asks you to enter:",
+    "introNoClient": "Your assistant asks you to enter:",
+    "note": "Zamfono stores it encrypted where your assistant puts it, and never shows it again, not to the assistant either. Enter only what you were asked for.",
+    "value": "Value",
+    "submit": "Save",
+    "saved": "Saved. Go back to the chat and tell your assistant.",
+    "expired": "This link has expired. Ask your assistant for a new one."
   }
 }

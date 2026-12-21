@@ -106,5 +106,15 @@
     "invalid": "Solo se pueden subir archivos WAV y MP3.",
     "failed": "No se pudo subir el archivo. Inténtelo de nuevo.",
     "error": "No se pudo subir el archivo. Se admiten archivos WAV o MP3 de hasta 50 MB."
+  },
+  "secret": {
+    "title": "Introducir un secreto",
+    "intro": "{client} le pide que introduzca:",
+    "introNoClient": "Su asistente le pide que introduzca:",
+    "note": "Zamfono lo guarda cifrado donde lo use su asistente y no vuelve a mostrarlo nunca, tampoco al asistente. Introduzca solo lo que se le ha pedido.",
+    "value": "Valor",
+    "submit": "Guardar",
+    "saved": "Guardado. Vuelva al chat y avise a su asistente.",
+    "expired": "Este enlace ha caducado. Pida uno nuevo a su asistente."
   }
 }

@@ -106,5 +106,15 @@
     "invalid": "Seuls les fichiers WAV et MP3 peuvent être envoyés.",
     "failed": "Le fichier n'a pas pu être envoyé. Veuillez réessayer.",
     "error": "Le fichier n'a pas pu être envoyé. Seuls les fichiers WAV ou MP3 de 50 Mo au plus sont acceptés."
+  },
+  "secret": {
+    "title": "Saisir un secret",
+    "intro": "{client} vous demande de saisir :",
+    "introNoClient": "Votre assistant vous demande de saisir :",
+    "note": "Zamfono l'enregistre chiffré là où votre assistant l'utilise et ne l'affiche plus jamais, pas même à l'assistant. Ne saisissez que ce qui vous a été demandé.",
+    "value": "Valeur",
+    "submit": "Enregistrer",
+    "saved": "Enregistré. Revenez à la conversation et prévenez votre assistant.",
+    "expired": "Ce lien a expiré. Demandez-en un nouveau à votre assistant."
   }
 }
