@@ -4,8 +4,8 @@ A cloud PBX for small businesses, 5–20 users. Asterisk 24 carries the media an
 Node.js control plane drives every call decision over ARI and serves the configuration API. The
 whole thing is one Docker Compose stack with one SQLite database.
 
-You administer it through a REST API, through an MCP client such as Claude Code, or by pointing
-either at the admin skill in `skills/zamfono/`. There is no web UI.
+You administer it through a REST API, through an MCP client such as Claude or Claude Code, or by
+pointing either at the admin skill in `skills/zamfono/`. There is no web UI.
 
 ## What you need
 
