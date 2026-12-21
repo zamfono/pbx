@@ -11,6 +11,8 @@ why the specified behaviour changed; the commit history, how.
 
 ## [Unreleased]
 
+## [0.11.5] - 2026-12-21
+
 ### Added
 
 - Over MCP, a password or API key no longer has to be typed into the chat, which assistants such as
@@ -1534,7 +1536,8 @@ The first 0.2 release; its `v0.2.0` tag was never published.
 
 The first tagged version, before any deployment.
 
-[Unreleased]: https://github.com/zamfono/pbx/compare/v0.11.4...HEAD
+[Unreleased]: https://github.com/zamfono/pbx/compare/v0.11.5...HEAD
+[0.11.5]: https://github.com/zamfono/pbx/compare/v0.11.4...v0.11.5
 [0.11.4]: https://github.com/zamfono/pbx/compare/v0.11.3...v0.11.4
 [0.11.3]: https://github.com/zamfono/pbx/compare/v0.11.2...v0.11.3
 [0.11.2]: https://github.com/zamfono/pbx/compare/v0.11.1...v0.11.2
