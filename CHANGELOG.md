@@ -11,6 +11,8 @@ why the specified behaviour changed; the commit history, how.
 
 ## [Unreleased]
 
+## [0.11.6] - 2026-12-21
+
 ### Fixed
 
 - Over MCP, a delete or another confirmed change that the person confirmed in the assistant's own
@@ -1547,7 +1549,8 @@ The first 0.2 release; its `v0.2.0` tag was never published.
 
 The first tagged version, before any deployment.
 
-[Unreleased]: https://github.com/zamfono/pbx/compare/v0.11.5...HEAD
+[Unreleased]: https://github.com/zamfono/pbx/compare/v0.11.6...HEAD
+[0.11.6]: https://github.com/zamfono/pbx/compare/v0.11.5...v0.11.6
 [0.11.5]: https://github.com/zamfono/pbx/compare/v0.11.4...v0.11.5
 [0.11.4]: https://github.com/zamfono/pbx/compare/v0.11.3...v0.11.4
 [0.11.3]: https://github.com/zamfono/pbx/compare/v0.11.2...v0.11.3
