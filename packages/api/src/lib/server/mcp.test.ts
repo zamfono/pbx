@@ -20,6 +20,7 @@ import {
 import { handleMcpRequest } from './mcp.js';
 import { protectedResourceMetadata } from './mcp/auth.js';
 import { callHelp } from './mcp/guide.js';
+import { CONFIRMED_NOTE } from './mcp/toolCall.js';
 import { MAX_BODY_BYTES } from './requestBody.js';
 
 // The result shapes below are asserted field by field against the MCP schema,
@@ -389,7 +390,14 @@ describe('handleMcpRequest, 2026-07-28', () => {
     const accepted = await call({
       confirm: { action: 'accept', content: { confirm: true } }
     });
-    expect(accepted.result).toEqual(currentToolResult({ deleted: 't2' }));
+    // The model saw no question, so the result tells it the person confirmed.
+    const confirmed = currentToolResult({ deleted: 't2' }) as {
+      content: unknown[];
+    };
+    expect(accepted.result).toEqual({
+      ...confirmed,
+      content: [...confirmed.content, { type: 'text', text: CONFIRMED_NOTE }]
+    });
     const refused = await Promise.all(
       [
         { action: 'accept', content: { confirm: false } },

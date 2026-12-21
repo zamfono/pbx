@@ -11,6 +11,15 @@ why the specified behaviour changed; the commit history, how.
 
 ## [Unreleased]
 
+### Fixed
+
+- Over MCP, a delete or another confirmed change that the person confirmed in the assistant's own
+  dialog now says so in its result. The assistant never sees that dialog, so it took the success
+  for a confirmation that had been skipped, and Claude told people so.
+- After a person has entered a secret on the page Claude's app showed them, `zamfono.secret` tells
+  the assistant so, and whether the value was saved, so it no longer hands them the same link
+  again.
+
 ## [0.11.5] - 2026-12-21
 
 ### Added

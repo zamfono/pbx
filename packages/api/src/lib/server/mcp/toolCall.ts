@@ -36,6 +36,9 @@ import type { McpCall } from './server.js';
 // result with `isError: true` the model gets to read
 // (https://modelcontextprotocol.io/specification/2026-07-28/server/tools#error-handling).
 const logger = pino({ name: 'mcp' });
+/** What a result run on the person's answer to the confirmation dialog tells the model (§10.5). */
+export const CONFIRMED_NOTE =
+  "The person confirmed this in the client's confirmation dialog before it ran.";
 type ToolCallAnswer = CallToolResult | InputRequiredResult;
 
 /** The tool's own value: the operation's output, a download link for a file it returns, or for
@@ -105,8 +108,9 @@ export function secretToolCall(
  * operation's own input: the operation run through the runner with channel `mcp`, a secret
  * reference in its arguments replaced by its value and closed once the call succeeded. A
  * `confirm`-guarded operation called unconfirmed asks through elicitation where the client can
- * answer it, as `input_required`, the client calling again with its answer; otherwise, or once
- * the person declines, it mirrors the REST contract: the `confirmationRequired` problem, answered
+ * answer it, as `input_required`, the client calling again with its answer, and a run on an
+ * accepting answer says so in a text block of its own, since the model saw no question; otherwise,
+ * or once the person declines, it mirrors the REST contract: the `confirmationRequired` problem, answered
  * by a second call carrying `confirm: true`.
  */
 export function operationCall(
@@ -137,6 +141,11 @@ export function operationCall(
     try {
       const result = toolResult(await runTool(call, name, args, run));
       closeSecretEntries(used);
+      // The client answers the elicitation itself and calls again with the model's own arguments,
+      // so the model sees no question; told nothing, it reads the success as a guard skipped.
+      if (isAffirmative(answer)) {
+        result.content.push({ type: 'text', text: CONFIRMED_NOTE });
+      }
       return result;
     } catch (error) {
       // A client that already answered, and did not accept, is not asked again (§10.5).

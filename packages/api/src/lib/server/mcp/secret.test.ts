@@ -14,8 +14,10 @@ import { loadSettings } from '../ops/settings/_shared.js';
 import { decrypt, keyringFromEnv } from '../secretbox.js';
 import { enterSecret, secretPageEntry } from '../secretEntry.js';
 import type { McpDeps } from './auth.js';
+import { SHOWN_SAVED_NOTE, SHOWN_UNSAVED_NOTE } from './secret.js';
 
 type ToolResult = {
+  content?: { type: string; text: string }[];
   resultType?: string;
   structuredContent?: Record<string, unknown>;
   isError?: boolean;
@@ -80,6 +82,8 @@ describe('zamfono.secret (§10.5 "Secrets")', () => {
       url: string;
     };
     expect(ref).toMatch(/^zsr_/u);
+    expect(asked.structuredContent).toMatchObject({ entered: false });
+    expect(asked.content).toHaveLength(1);
     expect(url.startsWith(`${ORIGIN}/secret/`)).toBe(true);
 
     const early = await call(deps, 'settings.update', {
@@ -133,10 +137,42 @@ describe('zamfono.secret (§10.5 "Secrets")', () => {
       },
       capabilities
     );
-    expect(accepted.structuredContent).toMatchObject({ url });
+    // "I'm done" before saving: the model is told the person saw the page, and gets the link back.
+    expect(accepted.structuredContent).toMatchObject({ url, entered: false });
     expect(String(accepted.structuredContent?.ref)).toBe(
       `zsr_${new URL(url).pathname.split('/').at(-1)}`
     );
+    expect(accepted.content?.[1]).toEqual({
+      type: 'text',
+      text: SHOWN_UNSAVED_NOTE
+    });
+
+    // Saved, then "I'm done": no link to hand on, and the model is told the value is there.
+    const saved = await call(
+      deps,
+      'zamfono.secret',
+      { label: 'SMTP password' },
+      {},
+      capabilities
+    );
+    const savedUrl = String(saved.inputRequests?.secret.params.url);
+    await enterOnPage(deps, savedUrl, 'smtp-pw');
+    const done = await call(
+      deps,
+      'zamfono.secret',
+      { label: 'SMTP password' },
+      {
+        inputResponses: { secret: { action: 'accept' } },
+        requestState: saved.requestState
+      },
+      capabilities
+    );
+    expect(done.structuredContent).toEqual({
+      ref: `zsr_${new URL(savedUrl).pathname.split('/').at(-1)}`,
+      entered: true,
+      expiresAt: expect.any(String) as string
+    });
+    expect(done.content?.[1]).toEqual({ type: 'text', text: SHOWN_SAVED_NOTE });
 
     // A declined request closes its entry.
     const second = await call(

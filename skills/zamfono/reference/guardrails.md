@@ -34,7 +34,10 @@ for undo until `settings.softDeleteRetentionDays` passes. Every `DELETE`, plus `
 101)? …"); the retry with `confirm: true` performs it. Over MCP, a capable client (Claude Code)
 asks this through elicitation instead of a second tool call; a client that lacks it, or declines,
 falls back to the same two-call REST contract, at which point the client's own permission prompt
-for a destructive tool is the human gate.
+for a destructive tool is the human gate. An assistant does not see the question its client
+showed: a result that ran on the person's answer says so in a text block of its own, `The person
+confirmed this in the client's confirmation dialog before it ran.`, so a success without a second
+call is a confirmation given, not one skipped.
 
 A soft delete is itself refused, listing the blocking references, while another live row still
 points at it — a DID targeting the user, another group's fallback, the tenant main number. Retarget
@@ -77,8 +80,10 @@ the marker to send.
 
 A password or API key is never typed into a chat with an assistant. Over MCP, `zamfono.secret`
 with a `label`, such as `Ringotel Admin API token`, opens a page on the stack where the person
-enters it, and answers with a reference, `zsr_…`, and the page's link; a client that offers
-URL-mode elicitation shows the person the link itself. Once the person has saved the value, pass
+enters it, and answers with a reference, `zsr_…`, `entered`, whether the person has saved the
+value, and, until they have, the page's link. A client that offers URL-mode elicitation shows the
+person the link itself, and the result then says the person was shown the page, so it needs no
+handing on unless no value was saved. Once the person has saved the value, pass
 the reference in place of the value in the secret field it is for: `ringotelApiToken`,
 `smtpPassword`, `ssoClientSecret`, a trunk's `password`, a backup target's `secret`, the `secret`
 of a webhook, an HTTP request or an after-call request, or the `value` of a header marked

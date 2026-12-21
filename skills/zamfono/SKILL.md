@@ -41,7 +41,8 @@ not operations and so are not in that list; see below for them.
   validated, checked against the caller's role, recorded in the audit log, and undoable unless
   the tool description says otherwise.
 - A tool that changes something destructive asks for confirmation before it runs; answer the
-  question it raises, do not retry blindly with different arguments.
+  question it raises, do not retry blindly with different arguments. Where the client asked the
+  person itself, you see no question: the result then says the person confirmed it.
 - Call `zamfono.help(topic)` for anything not already read from `reference/` — it serves the same
   guide sections live from the connected stack.
 - Never ask for a password or API key in the chat: `zamfono.secret(label)` has the person enter it
