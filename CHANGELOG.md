@@ -11,6 +11,11 @@ why the specified behaviour changed; the commit history, how.
 
 ## [Unreleased]
 
+### Fixed
+
+- A call leaves the live call view, and the "call ended" event goes out, as soon as the call
+  ends. At call log level `sip` this came about two seconds late, after the log's SIP tail.
+
 ## [0.11.7] - 2026-12-27
 
 ### Fixed

@@ -160,8 +160,10 @@ export class CdrWriter {
       return;
     }
     this.finished.add(call);
-    // Stamped before waiting on diagnostics (media samples, the SIP tail), which would make it late.
+    // Stamped, and the live view told, before waiting on diagnostics (media samples, the SIP
+    // tail), which would make both late.
     const endedAt = this.deps.now();
+    callEnded(this.deps, call);
     await this.media.settled(call);
     if (call.log.level === 'sip') {
       await new Promise(resolve => {
@@ -169,7 +171,6 @@ export class CdrWriter {
       });
     }
     this.dialogs.forget(call);
-    callEnded(this.deps, call);
     const { log, truncated } = call.log.finish();
     const row = {
       parentCallId: call.parentCallId,

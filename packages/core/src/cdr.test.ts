@@ -407,6 +407,42 @@ describe('CdrWriter', () => {
     expect(row.endedAt).toBe(NOW);
   });
 
+  it('tells the live view the call ended before the SIP tail (§7 level sip)', async () => {
+    await seedSettings(db, { callLogLevel: 'sip' });
+    const call = buildCall('sip');
+    cdr = new CdrWriter({
+      log: noopLogger,
+      db,
+      ari,
+      cache: new ConfigCache(db),
+      bus,
+      state: new StateStore(),
+      now: () => NOW,
+      sipTailMs: 1_000
+    });
+    const received: Envelope[] = [];
+    onEvents(bus, envelope => {
+      received.push(envelope);
+    });
+
+    await cdr.open(call);
+    const finishing = cdr.finish(call);
+    // Well inside the 1 s tail: before the fix the event only left once the tail was over.
+    await vi.waitFor(
+      () => {
+        expect(received).toContainEqual(
+          expect.objectContaining({
+            type: 'call.state',
+            callId: call.id,
+            state: 'ended'
+          })
+        );
+      },
+      { timeout: 500 }
+    );
+    await finishing;
+  });
+
   it('drops a HEP message whose Call-ID belongs to no open call', () => {
     const call = buildCall('sip');
 
