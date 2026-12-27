@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# test/load: runs one concurrent-call load step (docs/spec.md §6.6 "Sizing envelope") and samples
+# test/load: runs one concurrent-call load step (docs/spec/06-deployment.md §6.6 "Sizing envelope") and samples
 # `docker stats` + host veth byte counters through the plateau. Two-leg bridged calls only: the
 # ring group answers the caller leg immediately (MOH) while the sole member's unconditional
 # forward dials the second leg out over the trunk to sipp-provider, so N concurrent calls is 2N

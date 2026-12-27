@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# test/load/density: the host side of the macvlan mode (docs/spec.md §6.2.1) on a host with no
+# test/load/density: the host side of the macvlan mode (docs/spec/06-deployment.md §6.2.1) on a host with no
 # routed public block: a `dummy` parent standing in for the vSwitch VLAN, the `public` macvlan
 # network compose.macvlan.yaml attaches every stack to, and a host-side macvlan "shim" holding
 # the network's gateway address, so the host itself reaches the stacks (a macvlan child cannot

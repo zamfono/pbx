@@ -36,7 +36,7 @@ variable "ARCH" { default = "" }
 # would produce, three minutes sooner. Its runtime stage, which ships, is built fresh like the rest.
 variable "FRESH" { default = false }
 
-# The full commit these images are built from (docs/spec.md §6.3 "Images", §7 "Version"), a build
+# The full commit these images are built from (docs/spec/06-deployment.md §6.3 "Images", §7 "Version"), a build
 # arg on the six stack images alone; test-devices ships to no registry and reports no version.
 # Default empty, so a local `bake --load` still builds, just with no revision label or env.
 variable "REVISION" { default = "" }

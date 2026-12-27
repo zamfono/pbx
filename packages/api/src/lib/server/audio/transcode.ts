@@ -79,8 +79,7 @@ export function downloadAudio(
   );
 }
 
-// §10.2 "Attachments": MP3 or Opus, never WAV; MP3 is the wider-compatibility choice across mail
-// clients.
+// §10.2 "Attachments": MP3, never WAV, since every mail client plays it.
 const VOICEMAIL_ATTACHMENT_FORMAT = 'mp3';
 
 /**

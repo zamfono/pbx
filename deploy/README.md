@@ -2,19 +2,19 @@
 
 Step by step, from a blank Debian 13 host to a running stack. Every other distribution works too;
 only the package commands in step 2 differ. The design behind these steps is
-[`docs/spec.md` §6](https://github.com/zamfono/pbx/blob/main/docs/spec.md#6-deployment-docker-compose).
+[`docs/spec/06-deployment.md` §6](https://github.com/zamfono/pbx/blob/main/docs/spec/06-deployment.md).
 
 Every release on GitHub carries these files as one download, `zamfono-deploy.tar.gz` (or `.zip`),
 with `compose.yaml` pinned to that release's images (step 5):
 
-| File                   | What it is                                                                                              |
-| ---------------------- | ------------------------------------------------------------------------------------------------------- |
-| `compose.yaml`         | the stack; on its own it has no public reachability                                                     |
-| `compose.ports.yaml`   | overlay: one stack on the host's own address, through published ports                                   |
-| `compose.macvlan.yaml` | overlay: the stack owns a public address of its own on a `public` network                               |
-| `Caddyfile`            | the HTTPS front, Let's Encrypt included                                                                 |
-| `.env.example`         | every value the stack reads; copy to `.env`                                                             |
-| `litestream.caddy`     | disaster-recovery add-on ([`docs/spec.md` §6.5](https://github.com/zamfono/pbx/blob/main/docs/spec.md)) |
+| File                   | What it is                                                                                                                          |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `compose.yaml`         | the stack; on its own it has no public reachability                                                                                 |
+| `compose.ports.yaml`   | overlay: one stack on the host's own address, through published ports                                                               |
+| `compose.macvlan.yaml` | overlay: the stack owns a public address of its own on a `public` network                                                           |
+| `Caddyfile`            | the HTTPS front, Let's Encrypt included                                                                                             |
+| `.env.example`         | every value the stack reads; copy to `.env`                                                                                         |
+| `litestream.caddy`     | disaster-recovery add-on ([`docs/spec/06-deployment.md` §6.5](https://github.com/zamfono/pbx/blob/main/docs/spec/06-deployment.md)) |
 
 `compose.pr.yaml` and `test.sh` stay in the repository: one runs a pull request's images for
 review, the other tests this directory.
@@ -587,7 +587,7 @@ root, gives an empty or missing `METRICS_TOKEN` or `INTERNAL_TOKEN` a generated 
 
 ## Continuous replication
 
-The optional Litestream sidecar of `docs/spec.md` §6.5 goes into `compose.local.yaml`. A
+The optional Litestream sidecar of `docs/spec/06-deployment.md` §6.5 goes into `compose.local.yaml`. A
 starting point, with every `<…>` yours to fill in. The service must be called `litestream`,
 since `litestream.caddy` routes `/metrics/litestream` to `litestream:9090`:
 
@@ -667,7 +667,7 @@ exists.
 
 ## Lost second factor
 
-Owners and admins pass a second factor at every password sign-in (`docs/spec.md` §5.2). Someone
+Owners and admins pass a second factor at every password sign-in (`docs/spec/05-security.md` §5.2). Someone
 who lost their authenticator app, passkeys and recovery codes is reset by an owner or admin with
 `users.resetMfa` (an owner only by another owner), and sets the factor up again at their next
 sign-in. An owner whom no other owner can reset is reset from the host, in the stack directory:

@@ -1,5 +1,5 @@
 #!/bin/sh
-# zamfono-proxy-entrypoint (images/proxy/Dockerfile, docs/spec.md §6.4 "TLS certificates"). Runs
+# zamfono-proxy-entrypoint (images/proxy/Dockerfile, docs/spec/06-deployment.md §6.4 "TLS certificates"). Runs
 # zamfono-cert-hook once for the certificate Caddy holds for $FQDN, then `exec`s Caddy, which
 # stays PID 1 and receives the container's signals itself.
 #

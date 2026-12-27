@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <!--
-  test/load: the trunk-side caller leg of the concurrent-call load steps (docs/spec.md §6.6
+  test/load: the trunk-side caller leg of the concurrent-call load steps (docs/spec/06-deployment.md §6.6
   "Sizing envelope"). Modelled on test/integration/scenarios/inbound-forward-external.xml: the
   ring group answers immediately to play hold music while the sole member's unconditional
   forward is dialled back out over the trunk to sipp-provider (load-provider.xml /

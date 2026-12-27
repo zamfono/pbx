@@ -1,4 +1,4 @@
-# Multi-stage build (docs/spec.md §6.3, §4). The build stage produces the SvelteKit adapter-node
+# Multi-stage build (docs/spec/06-deployment.md §6.3, §4). The build stage produces the SvelteKit adapter-node
 # output from the installed workspace; the runtime stage ships only that output, its
 # dependencies and the tools the api process shells out to (ffmpeg for audio transcoding,
 # restic/rclone for backups, §6.5). Build from the repository root through bake, which supplies

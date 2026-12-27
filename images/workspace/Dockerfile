@@ -1,4 +1,4 @@
-# The build stage the api and core images both start from (docs/spec.md §6.3 "Images"): the whole
+# The build stage the api and core images both start from (docs/spec/06-deployment.md §6.3 "Images"): the whole
 # npm workspace installed, with the toolchain its native modules may need. docker-bake.hcl builds
 # it once as the `workspace` target and hands it to both as a build context; each compiles its own
 # package on top and prunes the development dependencies before its runtime stage copies

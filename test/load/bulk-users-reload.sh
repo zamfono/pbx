@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# test/load: docs/spec.md §6.6 "Sizing envelope" point 2, "reload-based provisioning" -- creates a
+# test/load: docs/spec/06-deployment.md §6.6 "Sizing envelope" point 2, "reload-based provisioning" -- creates a
 # ~200-endpoint tenant over the REST API (one user + one device each, respecting §9.1's claim that
 # the reload cost is linear in total endpoint count) and times what a further config change costs
 # once that many endpoints exist. Each `POST /users/:id/devices` already calls `propagate(['pjsip'])`

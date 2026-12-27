@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# test/load/stress: the heavy-codec, recording-heavy stress measurement (docs/spec.md §6.6 sizing
+# test/load/stress: the heavy-codec, recording-heavy stress measurement (docs/spec/06-deployment.md §6.6 sizing
 # envelope, §9.1/§9.4 codecs, §10.2 call recording, §10.4 Ringotel devices). One stack, the
 # same bring-up as test/load/session.sh (lib-stack.sh), then:
 #   trunk side   sipp over UDP, AMR-WB only (trunk codecs ["amrwb"]): `sipp` calls in, one call

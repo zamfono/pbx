@@ -1,6 +1,6 @@
 #!/bin/bash
 # Re-labels a pull request's six images of one platform for pr-images.yaml's `publish` job, after
-# it has loaded the pull request's ci archive of that platform (docs/spec.md §6.3 "Images" names
+# it has loaded the pull request's ci archive of that platform (docs/spec/06-deployment.md §6.3 "Images" names
 # the six).
 #
 # Usage: pr-images-tag.sh <pr number> <head sha> <head repository URL> <amd64|arm64>

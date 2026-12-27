@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # test/load/density: the multi-stack density harness (docs/sizing.md section 3): N single-tenant
-# stacks in the macvlan mode (docs/spec.md §6.2.1, compose.macvlan.yaml) on one target host,
+# stacks in the macvlan mode (docs/spec/06-deployment.md §6.2.1, compose.macvlan.yaml) on one target host,
 # loaded by sipp (trunk side) and baresip (devices) from a generator host, each step judged
 # against that section's pass criteria; plus maintenance events across all stacks at once or
 # staggered.

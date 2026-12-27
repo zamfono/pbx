@@ -1,4 +1,4 @@
-# The one-shot schema migration (docs/spec.md §6.3 "Migrations"). `db/` is a workspace of the root
+# The one-shot schema migration (docs/spec/06-deployment.md §6.3 "Migrations"). `db/` is a workspace of the root
 # package, so the build stage installs from the root lockfile, which locks kysely and
 # better-sqlite3 once for the migrations and the app, but only the `db` workspace's production
 # dependencies. The runtime stage keeps the workspace's layout under /app, the root's hoisted

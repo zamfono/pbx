@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Fails when a tracked package.json carries a "version" field. Every package.json in this
 // repository is "private": true and never published, and the git tag is the only version source
-// (docs/spec.md §7 "Version"); a stray "version" would be a second, driftable source of truth
+// (docs/spec/07-observability.md §7 "Version"); a stray "version" would be a second, driftable source of truth
 // that nothing keeps in step with the tag.
 //
 //   node scripts/check-no-package-version.mjs
@@ -31,7 +31,7 @@ const offenders = tracked.filter(hasVersionField);
 if (offenders.length > 0) {
   for (const path of offenders) {
     console.error(
-      `${path} carries a "version" field; remove it (docs/spec.md §7 "Version")`
+      `${path} carries a "version" field; remove it (docs/spec/07-observability.md §7 "Version")`
     );
   }
   process.exit(EXIT_FAILURE);

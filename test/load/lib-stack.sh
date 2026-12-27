@@ -59,7 +59,7 @@ stack_up() {
   stack_assert_migrated
 }
 
-# Host facts for the sizing record (docs/spec.md §6.6): nproc, CPU model, free -m, runtimes.
+# Host facts for the sizing record (docs/spec/06-deployment.md §6.6): nproc, CPU model, free -m, runtimes.
 stack_host_facts() {
   {
     echo "date: $(date -u +%FT%TZ)"

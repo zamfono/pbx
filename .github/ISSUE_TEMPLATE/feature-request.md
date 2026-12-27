@@ -9,4 +9,4 @@ system — who calls whom, and what should happen.
 
 **What would you propose?**
 
-**Which part of the specification does it touch?** (`docs/spec.md` section, if you know)
+**Which part of the specification does it touch?** (`docs/spec/` section, if you know)

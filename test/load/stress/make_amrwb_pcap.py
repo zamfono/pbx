@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """test/load: builds the AMR-WB RTP pcap the trunk side of the stress profile replays with sipp's
-play_pcap_audio (docs/spec.md §9.1: the image ships AMR-WB via codec_amr).
+play_pcap_audio (docs/spec/09-asterisk.md §9.1: the image ships AMR-WB via codec_amr).
 
 Neither the host's ffmpeg nor the api image's has an AMR-WB encoder (libvo_amrwbenc), so this
 calls libvo-amrwbenc directly through ctypes; it runs inside the load-devices image, which

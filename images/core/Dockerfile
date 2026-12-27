@@ -1,4 +1,4 @@
-# Multi-stage build (docs/spec.md §6.3, §4). The build stage compiles @zamfono/core to plain
+# Multi-stage build (docs/spec/06-deployment.md §6.3, §4). The build stage compiles @zamfono/core to plain
 # JavaScript in the installed workspace; the runtime stage ships only that output, its
 # dependencies and ffmpeg (recording mixdown, §10.2). Build from the repository root through
 # bake, which supplies the workspace and runtime-base stages: `docker buildx bake --load core`.

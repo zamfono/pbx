@@ -2,7 +2,7 @@
 # test/load: builds the tenant the load steps run against. Close kin of
 # test/integration/configure.sh (same REST calls, same shapes), but split into its own script
 # because the trunk here needs two hosts with different `direction`s rather than configure.sh's
-# single `both` host: `sipp` identifies the inbound leg (docs/spec.md §9.4 "Inbound
+# single `both` host: `sipp` identifies the inbound leg (docs/spec/09-asterisk.md §9.4 "Inbound
 # identification"), `sipp-provider` is where the forwarded leg's INVITE actually goes
 # (core/src/calls/trunkDial.ts `dialTargets` dials the lowest-priority `outbound`/`both` host).
 # That split is what lets many concurrent forwarded calls be answered by sipp-provider's own

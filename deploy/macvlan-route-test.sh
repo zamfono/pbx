@@ -1,6 +1,6 @@
 #!/bin/sh
 # Verifies that a macvlan stack's `netns` routes everything beyond its subnets through `public`,
-# not through its own `internal` bridge (docs/spec.md §6.2.1 step 3), under a project name that
+# not through its own `internal` bridge (docs/spec/06-deployment.md §6.2.1 step 3), under a project name that
 # sorts before "public", the case Docker gets wrong without compose.macvlan.yaml's `gw_priority`.
 # A dummy interface stands in for the vSwitch VLAN and `public` is created as step 3 creates it,
 # so this needs root and a host without a `public` network of its own.

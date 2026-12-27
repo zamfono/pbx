@@ -1,5 +1,5 @@
 #!/bin/bash
-# Deletes the `sha-<short>` images a release makes redundant (docs/spec.md §6.3 "Images"), run by
+# Deletes the `sha-<short>` images a release makes redundant (docs/spec/06-deployment.md §6.3 "Images"), run by
 # release.yaml's `cleanup` job from a full clone checked out at the release commit.
 #
 # Usage: prune-sha-images.sh <release commit> <package>...

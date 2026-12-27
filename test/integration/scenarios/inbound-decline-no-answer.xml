@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <!--
-  §10.1 step 4: "If every device answers 486 or 600, apply the `busy` rule", and otherwise, every
+  §10.1 step 4: "every device answers 486 or 600" applies the `busy` rule, and otherwise, every
   leg having ended without an answer, the `noAnswer` rule. The DID `+15551005` rings user 101
   directly, whose only device declines with 603. With no rules and no mailbox, `noAnswer`'s
   default is a 480 release recorded `missed` and `busy`'s a 486 release recorded `busy`.

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds the proxy image (or takes the one PROXY_IMAGE names) and asserts what the image itself has
-# to carry (docs/spec.md §6.3 "Images", §6.4): uid 1000, no setuid or setgid file, no file capability
+# to carry (docs/spec/06-deployment.md §6.3 "Images", §6.4): uid 1000, no setuid or setgid file, no file capability
 # on Caddy (which the stack's dropped capabilities would make unexecutable), the `caddy-events-exec` plugin, the shipped
 # Caddyfile validated inside the image (the production one and the test harness's global.d
 # seam, test/integration/Caddyfile.local-ca), and the hook script itself. Run from the repository

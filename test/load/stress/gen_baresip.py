@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """test/load/stress: writes one baresip configuration directory (config + accounts) for a slice
-of the tenant's devices, standing in for Ringotel softphones (docs/spec.md §10.4 "Branch
+of the tenant's devices, standing in for Ringotel softphones (docs/spec/10-application.md §10.4 "Branch
 provision profile": `protocol: sips`, `nosrtp: false`, Opus).
 
 Every account registers over TLS to zamfono:5061 (compose.stress.yaml maps that name, the

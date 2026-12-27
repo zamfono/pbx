@@ -1,6 +1,6 @@
 #!/bin/sh
 # Verifies the compose stack, the release bundle, setup.sh, update.sh and the Caddyfile
-# (docs/spec.md §6.3). Run from anywhere; it resolves its own paths from its own location.
+# (docs/spec/06-deployment.md §6.3). Run from anywhere; it resolves its own paths from its own location.
 #
 # Caddy isn't assumed to be installed on the host (it isn't, on the CI runner): the Caddyfile is
 # validated inside the `proxy` image instead: the one PROXY_IMAGE, docker-bake.hcl's variable,

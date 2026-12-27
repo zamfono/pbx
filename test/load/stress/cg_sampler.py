@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """test/load/stress: a 1 s resource sampler for the stress steps, reading the kernel's own
 counters instead of `docker stats` (whose --no-stream call takes ~2 s and averages over its own
-short window, too coarse to catch the recording mix burst at call end, docs/spec.md §10.2).
+short window, too coarse to catch the recording mix burst at call end, docs/spec/10-application.md §10.2).
 
 Per container, every tick: cgroup v2 cpu.stat usage_usec (cumulative CPU time), memory.current
 minus inactive_file (what `docker stats` reports as usage), and, for containers with their own

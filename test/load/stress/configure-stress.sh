@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# test/load/stress: builds the heavy-codec, recording-heavy tenant (docs/spec.md §6.6, §9.4,
+# test/load/stress: builds the heavy-codec, recording-heavy tenant (docs/spec/06-deployment.md §6.6, §9.4,
 # §10.2, §11.4):
 #   - settings.codecs_json = ["opus"]: every device endpoint offers/accepts Opus only
 #   - one UDP trunk, codecs ["amrwb"], identified by the trunk-side sipp's address (inbound host);

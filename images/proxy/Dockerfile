@@ -1,4 +1,4 @@
-# Multi-stage build (docs/spec.md §6.3, §4, §6.4). The build stage is the official Caddy builder
+# Multi-stage build (docs/spec/06-deployment.md §6.3, §4, §6.4). The build stage is the official Caddy builder
 # image for the exact Caddy version the runtime stage ships, running `xcaddy` to add the one
 # plugin the stack needs, `caddy-events-exec` (the `cert_obtained` hook, §6.4). The runtime stage
 # is the official, unmodified Caddy image with only that binary swapped in, so everything else —

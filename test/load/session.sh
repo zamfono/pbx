@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# test/load: the top-level driver for one resource-sizing measurement session (docs/spec.md §6.6
+# test/load: the top-level driver for one resource-sizing measurement session (docs/spec/06-deployment.md §6.6
 # "Sizing envelope"). Brings up one stack the way test/integration/run.sh does (same compose
 # files plus this directory's own compose.load.yaml, same REST-driven tenant bring-up), then runs
 # the idle / 10 / 25 / 50 concurrent-call / transcoding load steps and the 200-endpoint reload
@@ -135,7 +135,7 @@ done
 
 # ---------------------------------------------------------------------------
 # 6. Transcoding step: 25 calls, provider leg negotiates ulaw against the caller's alaw, forcing
-#    Asterisk to transcode on the bridge (docs/spec.md §6.6's baseline is alaw/alaw, no
+#    Asterisk to transcode on the bridge (docs/spec/06-deployment.md §6.6's baseline is alaw/alaw, no
 #    transcoding, which the calls-25 step above already measures).
 # ---------------------------------------------------------------------------
 bash "$here/run-load-step.sh" "$compose" "$OUT_DIR" calls-25-transcode 25 5 \

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Publishes one image for both platforms the stack ships for (docs/spec.md §6.3 "Images"): the
+# Publishes one image for both platforms the stack ships for (docs/spec/06-deployment.md §6.3 "Images"): the
 # linux/amd64 and linux/arm64 builds loaded as <source>-amd64 and <source>-arm64 are pushed to
 # <repository> under the first <tag>, one after the other, and then an index naming both by digest
 # takes every <tag>, the first one included. Run by main.yaml's and pr-images.yaml's `publish`,

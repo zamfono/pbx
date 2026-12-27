@@ -1,5 +1,5 @@
 #!/bin/sh
-# zamfono-cert-hook (images/proxy/Dockerfile, docs/spec.md §6.4 "TLS certificates"). Caddy's
+# zamfono-cert-hook (images/proxy/Dockerfile, docs/spec/06-deployment.md §6.4 "TLS certificates"). Caddy's
 # `cert_obtained` event runs this on every certificate issuance or renewal, through the
 # caddy-events-exec module deploy/Caddyfile's global `events` block wires up:
 #

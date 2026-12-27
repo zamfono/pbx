@@ -6,8 +6,8 @@ Closes #
 
 **Specification:**
 
-- [ ] No behaviour described in `docs/spec.md` changes, or
-- [ ] `docs/spec.md` is updated in this pull request, with a paragraph in `docs/spec-changes.md`
+- [ ] No behaviour described in `docs/spec/` changes, or
+- [ ] `docs/spec/` is updated in this pull request, with a paragraph in `docs/spec-changes.md`
 
 **Operators:**
 

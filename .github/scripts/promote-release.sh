@@ -1,5 +1,5 @@
 #!/bin/bash
-# Promotes the images main built and tested for a commit to a release (docs/spec.md §6.3
+# Promotes the images main built and tested for a commit to a release (docs/spec/06-deployment.md §6.3
 # "Images"), run by release.yaml's `promote` job with crane on PATH and logged in to the registry.
 #
 # Usage: promote-release.sh <source tag> <new tag>...

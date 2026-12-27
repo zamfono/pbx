@@ -1,4 +1,4 @@
-# The runtime base the api and core images both start from (docs/spec.md §6.3 "Images"): Node,
+# The runtime base the api and core images both start from (docs/spec/06-deployment.md §6.3 "Images"): Node,
 # ffmpeg, which api transcodes audio with and core mixes recordings with (§10.2), and the /data and
 # /media mount points, owned by the `node` user. docker-bake.hcl builds it once as the `runtime-base`
 # target and hands it to both as a build context, so the two images share its ~460 MB layer in

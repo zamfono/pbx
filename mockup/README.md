@@ -47,7 +47,7 @@ configurable field is reachable; `completeness.test.ts` enforces that against
 descriptions, generated from the registry).
 
 Sources of truth, in order: the operation's source in `packages/api/src/lib/server/ops/<area>/`,
-`apiOperations.json`, `docs/spec.md` (§5.3 roles, §10.3 REST, §11.2 schema, §11.4 settings),
+`apiOperations.json`, `docs/spec/` (§5.3 roles, §10.3 REST, §11.2 schema, §11.4 settings),
 `skills/zamfono/reference/tools.md`.
 
 ## Architecture

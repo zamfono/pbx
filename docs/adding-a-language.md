@@ -132,7 +132,7 @@ subagent that knows only the files and the language. Ask it to check:
 
 ## 5. Docs
 
-- `docs/spec.md`: §9.1 (prompt sets) and the `language` row in §11.4.
+- `docs/spec/`: §9.1 (prompt sets) and the `language` row in §11.4.
 - `docs/spec-changes.md` and `CHANGELOG.md`.
 - `docs/guide/mail-templates.md` names the number of languages. Run `scripts/build-skill.sh`
   afterwards.

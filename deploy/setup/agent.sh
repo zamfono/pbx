@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The stack's host agent (docs/spec.md §6.3 "Updates" and "Host control"): what api asks of the
+# The stack's host agent (docs/spec/06-deployment.md §6.3 "Updates" and "Host control"): what api asks of the
 # host, carried out on the host as root, so no container holds the runtime's socket. systemd runs
 # it for one stack directory through three units named after it (setup/boot-unit.sh,
 # stack_unit_base): <name>-agent.path starts <name>-agent.service whenever api has left a request

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """test/load/stress: one step's recordings, checked against the participations that should have
-produced them (docs/spec.md §10.2: one recordings row per recorded participation).
+produced them (docs/spec/10-application.md §10.2: one recordings row per recorded participation).
 
 The step's new rows are those in <after.json> but not in <before.json> (GET /recordings dumps).
 Each group names a direction and a slice of the tenant's users (users.txt / recorded.txt, one

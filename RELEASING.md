@@ -2,7 +2,7 @@
 
 For maintainers. A release is a signed `vX.Y.Z` tag on a commit of `main` that CI has passed;
 `.github/workflows/release.yaml` does the rest: it adds the release's tags to the images `main`
-already built and tested for that commit, never rebuilding them (`docs/spec.md` §6.3 "Images"),
+already built and tested for that commit, never rebuilding them (`docs/spec/06-deployment.md` §6.3 "Images"),
 and publishes the GitHub release with the deploy bundle and its `CHANGELOG.md` section as the
 description. It attaches the bundle to a draft and only then publishes it, since a published
 release takes no more assets (below).

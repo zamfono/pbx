@@ -1,7 +1,7 @@
 # The harness's SIP tools, for test/integration and every test/load profile: sipp (Debian's
 # sip-tester), which plays the trunks, the providers' registrars and the scripted phones, and
 # baresip, the device-side emulator for the TLS+SRTP+Opus stress profile and inbound-forward-sip's
-# TLS SIP target. sipp does TLS signalling but no SRTP, and a Ringotel device (docs/spec.md
+# TLS SIP target. sipp does TLS signalling but no SRTP, and a Ringotel device (docs/spec/10-application.md
 # §10.4: `protocol: sips`, `nosrtp: false`) needs both, so that device side is baresip instead:
 # it registers many accounts over TLS in one process, auto-answers, negotiates SDES-SRTP and
 # encodes Opus live from a WAV file. python3 + libvo-amrwbenc0 also make this image the one place

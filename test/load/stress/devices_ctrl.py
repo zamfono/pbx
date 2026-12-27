@@ -10,7 +10,7 @@ process's ctrl_tcp listens on 127.0.0.1:<first_port + index> (one account per pr
           stack routes it out through the trunk, where the provider-side sipp UAS answers it)
   rereg   has the <count> accounts of the one process on <first_port> register anew, at once,
           with gen_baresip.py's interval (`uareg <regint> <index>`): what a Ringotel app does on
-          `api`'s `rereg` push (docs/spec.md §10.4 "After a restart")
+          `api`'s `rereg` push (docs/spec/10-application.md §10.4 "After a restart")
 
 Usage: devices_ctrl.py hangup <first_port> <count> <interval_s>
        devices_ctrl.py dial <first_port> <count> <interval_s> <number_prefix> <domain>

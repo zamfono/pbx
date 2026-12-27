@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Exercises update.sh (README.md, step 8; docs/spec.md §6.3 "Updates") without GitHub and without
+# Exercises update.sh (README.md, step 8; docs/spec/06-deployment.md §6.3 "Updates") without GitHub and without
 # a stack: a local web server holds releases built by .github/scripts/deploy-bundle.sh, and a stub
 # `docker` on PATH records what update.sh asks the runtime for. Called by deploy/test.sh with the
 # unpacked 1.2.3 bundle it has already run setup.sh in:
