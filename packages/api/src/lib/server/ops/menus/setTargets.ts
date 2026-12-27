@@ -49,7 +49,7 @@ export const setMenuTargets = defineOperation({
       .where('menuId', '=', input.id)
       .execute();
     await deleteForwardTargets(
-      ctx.db,
+      ctx,
       existing
         .filter(row => !seenDigits.has(row.digits))
         .map(row => row.targetId)

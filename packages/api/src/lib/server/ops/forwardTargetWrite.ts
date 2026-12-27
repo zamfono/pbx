@@ -1,6 +1,7 @@
-import { newId, type Db } from '@zamfono/shared';
+import { newId } from '@zamfono/shared';
 
 import { writeAfterCall } from './afterCall.js';
+import { setUndoable } from './audit.js';
 import { assertTargetAvailable } from './forwardTargetAvailable.js';
 import { webSocketSampleRate } from './forwardTargetFields.js';
 import type { TargetSpec } from './forwardTargetType.js';
@@ -66,14 +67,36 @@ function forwardTargetColumns(
 }
 
 /** Deletes the `forward_targets` rows an operation no longer owns, the targets of rules it
- * removed, each with its fallback chain (`fallback_of_id`'s `ON DELETE CASCADE`). */
+ * removed, each with its fallback chain (`fallback_of_id`'s `ON DELETE CASCADE`) and their
+ * after-call requests. A write that deletes a request with it cannot be undone, since its secrets
+ * are gone (§5.8). */
 export async function deleteForwardTargets(
-  db: Db,
+  ctx: Context,
   ids: string[]
 ): Promise<void> {
-  if (ids.length > 0) {
-    await db.deleteFrom('forwardTargets').where('id', 'in', ids).execute();
+  if (ids.length === 0) {
+    return;
   }
+  for (let level = ids; level.length > 0;) {
+    // eslint-disable-next-line no-await-in-loop -- one level of the fallback chains at a time
+    const request = await ctx.db
+      .selectFrom('afterCallRequests')
+      .select('id')
+      .where('forwardTargetId', 'in', level)
+      .executeTakeFirst();
+    if (request !== undefined) {
+      setUndoable(ctx, false);
+      break;
+    }
+    // eslint-disable-next-line no-await-in-loop -- the next level names this one
+    const fallbacks = await ctx.db
+      .selectFrom('forwardTargets')
+      .select('id')
+      .where('fallbackOfId', 'in', level)
+      .execute();
+    level = fallbacks.map(row => row.id);
+  }
+  await ctx.db.deleteFrom('forwardTargets').where('id', 'in', ids).execute();
 }
 
 /**
@@ -149,7 +172,7 @@ export async function writeForwardTarget(
   if (fallback !== null) {
     await writeForwardTarget(ctx, fallback, held?.id ?? null, id);
   } else if (held !== undefined) {
-    await deleteForwardTargets(db, [held.id]);
+    await deleteForwardTargets(ctx, [held.id]);
   }
   return id;
 }

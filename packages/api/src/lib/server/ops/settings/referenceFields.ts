@@ -104,6 +104,6 @@ export async function applyFallbackTarget(
       .set({ fallbackTargetId: null })
       .where('id', '=', 1)
       .execute();
-    await deleteForwardTargets(ctx.db, [before.fallbackTargetId]);
+    await deleteForwardTargets(ctx, [before.fallbackTargetId]);
   }
 }

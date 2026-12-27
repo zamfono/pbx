@@ -88,7 +88,7 @@ export const update = defineOperation({
       .where('id', '=', input.id)
       .execute();
     if (fallbackTargetId === null && before.fallbackTargetId !== null) {
-      await deleteForwardTargets(ctx.db, [before.fallbackTargetId]);
+      await deleteForwardTargets(ctx, [before.fallbackTargetId]);
     }
     const fallbackTarget =
       input.fallbackTarget === undefined

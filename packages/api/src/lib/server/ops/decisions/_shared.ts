@@ -121,7 +121,7 @@ export async function writeCases(
     .where('decisionId', '=', decisionId)
     .execute();
   await deleteForwardTargets(
-    ctx.db,
+    ctx,
     held.slice(cases.length).map(row => row.targetId)
   );
   for (const [position, decisionCase] of cases.entries()) {

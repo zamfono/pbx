@@ -18,6 +18,9 @@ why the specified behaviour changed; the commit history, how.
 - At call log level `sip`, a call's end time in the call history is the moment it ended, not
   about two seconds later, so these calls' durations and the statistics' average call length
   are no longer too long.
+- Removing a forward target that has an after-call request, such as a forwarding rule, a menu
+  option or a fallback, is no longer offered for undo. Its secrets are deleted with it, so the
+  undo could only fail.
 
 ## [0.11.6] - 2026-12-21
 

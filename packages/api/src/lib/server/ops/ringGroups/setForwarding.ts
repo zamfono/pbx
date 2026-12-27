@@ -45,7 +45,7 @@ export const setRingGroupForwarding = defineOperation({
       .where('groupId', '=', input.id)
       .execute();
     await deleteForwardTargets(
-      ctx.db,
+      ctx,
       existing
         .filter(rule => !seenConditions.has(rule.condition))
         .map(rule => rule.targetId)

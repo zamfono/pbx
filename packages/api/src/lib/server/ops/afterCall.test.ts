@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { newId, nowIso, type Db } from '@zamfono/shared';
 import { seedSettings } from '@zamfono/shared/testDb.js';
 
 import { asRun, makeTestDb } from '#testing/testDb.js';
@@ -9,11 +10,19 @@ import { runOperation } from './runner.js';
 import type { Actor } from './types.js';
 
 import './audit/index.js';
+import './menus/index.js';
 import './users/index.js';
 
 // §10.6 "After-call requests", §10.3 "Forward targets": a target's after-call request on write.
 
 const anna: Actor = { id: 'owner', name: 'Owner', role: 'user' };
+
+const latestEntry = (db: Db) =>
+  db
+    .selectFrom('auditLog')
+    .select('undoable')
+    .orderBy('id', 'desc')
+    .executeTakeFirstOrThrow();
 
 type Stored = { rules: { target: Record<string, unknown> }[] };
 
@@ -236,7 +245,7 @@ describe('an after-call request on a forward target', () => {
     ).toEqual([target]);
   });
 
-  it('goes with its target when the rule is removed', async () => {
+  it('goes with its target when the rule is removed, which cannot be undone', async () => {
     const { db, withAfterCall } = await arrange();
     await withAfterCall(REQUEST);
     await runOperation(
@@ -248,6 +257,76 @@ describe('an after-call request on a forward target', () => {
     expect(
       await db.selectFrom('afterCallRequests').selectAll().execute()
     ).toEqual([]);
+    expect((await latestEntry(db)).undoable).toBe(0);
+  });
+
+  it('goes with a fallback the write drops, or whose rule it removes, which cannot be undone', async () => {
+    const { db, setForwarding } = await arrange();
+    const external = { kind: 'external', external: '+4366412345' };
+    const withFallback = {
+      ...external,
+      fallback: {
+        kind: 'external',
+        external: '+4366499999',
+        afterCall: REQUEST
+      }
+    };
+    await setForwarding(withFallback);
+    await setForwarding(external);
+    expect(
+      await db.selectFrom('afterCallRequests').selectAll().execute()
+    ).toEqual([]);
+    expect((await latestEntry(db)).undoable).toBe(0);
+
+    await setForwarding(withFallback);
+    await runOperation(
+      db,
+      'users.setForwarding',
+      { id: 'owner', rules: [] },
+      asRun()
+    );
+    expect(
+      await db.selectFrom('afterCallRequests').selectAll().execute()
+    ).toEqual([]);
+    expect((await latestEntry(db)).undoable).toBe(0);
+  });
+
+  it("goes with a menu option's target when the option is removed, which cannot be undone", async () => {
+    const { db } = await arrange();
+    const audioId = newId();
+    await db
+      .insertInto('audioAssets')
+      .values({
+        id: audioId,
+        label: 'Greeting',
+        kind: 'announcement',
+        filename: `${audioId}.wav`,
+        createdAt: nowIso()
+      })
+      .execute();
+    const menu = (await runOperation(
+      db,
+      'menus.create',
+      { name: 'Main', audioId, fallbackTarget: { kind: 'hangup' } },
+      asRun()
+    )) as { id: string };
+    const setTargets = (targets: unknown[]) =>
+      runOperation(db, 'menus.setTargets', { id: menu.id, targets }, asRun());
+    const option = {
+      digits: '1',
+      target: { kind: 'external', external: '+4366412345', afterCall: REQUEST }
+    };
+    await setTargets([option]);
+    await setTargets([]);
+    expect(
+      await db.selectFrom('afterCallRequests').selectAll().execute()
+    ).toEqual([]);
+    expect((await latestEntry(db)).undoable).toBe(0);
+
+    // An option removed without one can still be undone.
+    await setTargets([{ digits: '2', target: { kind: 'hangup' } }]);
+    await setTargets([]);
+    expect((await latestEntry(db)).undoable).toBe(1);
   });
 
   it('refuses one with no secret to keep: a new target, a target that has none, and the id a read no longer returns', async () => {

@@ -62,7 +62,7 @@ export const setForwarding = defineOperation({
       .where('userId', '=', input.id)
       .execute();
     await deleteForwardTargets(
-      ctx.db,
+      ctx,
       existing
         .filter(rule => !seenConditions.has(rule.condition))
         .map(rule => rule.targetId)
