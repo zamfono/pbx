@@ -160,6 +160,8 @@ export class CdrWriter {
       return;
     }
     this.finished.add(call);
+    // Stamped before waiting on diagnostics (media samples, the SIP tail), which would make it late.
+    const endedAt = this.deps.now();
     await this.media.settled(call);
     if (call.log.level === 'sip') {
       await new Promise(resolve => {
@@ -182,7 +184,7 @@ export class CdrWriter {
       status: call.status ?? DEFAULT_STATUS,
       startedAt: call.startedAt,
       answeredAt: call.answeredAt,
-      endedAt: this.deps.now(),
+      endedAt,
       log: withTruncationMarker(log, truncated)
     };
     await this.deps.db

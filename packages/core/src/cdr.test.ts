@@ -379,6 +379,34 @@ describe('CdrWriter', () => {
     expect(row.log).toContain('SIP/2.0 404 Not Found');
   });
 
+  it('stamps ended_at when the call ends, not after the SIP tail (§7 level sip)', async () => {
+    await seedSettings(db, { callLogLevel: 'sip' });
+    const call = buildCall('sip');
+    let clock = NOW;
+    cdr = new CdrWriter({
+      log: noopLogger,
+      db,
+      ari,
+      cache: new ConfigCache(db),
+      bus,
+      state: new StateStore(),
+      now: () => clock,
+      sipTailMs: 50
+    });
+
+    await cdr.open(call);
+    const finishing = cdr.finish(call);
+    clock = '2026-01-01T00:05:02.000Z';
+    await finishing;
+
+    const row = await db
+      .selectFrom('calls')
+      .select('endedAt')
+      .where('id', '=', call.id)
+      .executeTakeFirstOrThrow();
+    expect(row.endedAt).toBe(NOW);
+  });
+
   it('drops a HEP message whose Call-ID belongs to no open call', () => {
     const call = buildCall('sip');
 

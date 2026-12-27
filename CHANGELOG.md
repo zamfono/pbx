@@ -15,6 +15,9 @@ why the specified behaviour changed; the commit history, how.
 
 - The API description and the MCP tools now say that deleting or erasing a user can fail with
   502 when Ringotel refuses to delete the user's app accounts, as deleting a device already did.
+- At call log level `sip`, a call's end time in the call history is the moment it ended, not
+  about two seconds later, so these calls' durations and the statistics' average call length
+  are no longer too long.
 
 ## [0.11.6] - 2026-12-21
 
