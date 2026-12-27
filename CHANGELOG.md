@@ -11,6 +11,11 @@ why the specified behaviour changed; the commit history, how.
 
 ## [Unreleased]
 
+### Fixed
+
+- The API description and the MCP tools now say that deleting or erasing a user can fail with
+  502 when Ringotel refuses to delete the user's app accounts, as deleting a device already did.
+
 ## [0.11.6] - 2026-12-21
 
 ### Fixed

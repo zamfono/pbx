@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { HTTP_NOT_FOUND } from '@zamfono/shared';
+import { HTTP_BAD_GATEWAY, HTTP_NOT_FOUND } from '@zamfono/shared';
 
 import { idOutput, softDeleteQuestion } from '../rows.js';
 import { defineOperation } from '../types.js';
@@ -19,7 +19,7 @@ export const deleteUser = defineOperation({
     'Soft-deletes a user, cascading their devices, extension and sessions.',
   input: z.object({ id: z.string() }).strict(),
   output: idOutput,
-  problems: [HTTP_NOT_FOUND],
+  problems: [HTTP_NOT_FOUND, HTTP_BAD_GATEWAY],
   minRole: 'admin',
   ownerOnly: namesAnOwner,
   confirm: async (ctx, input) => {

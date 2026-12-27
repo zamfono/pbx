@@ -161,7 +161,11 @@ describe('the OpenAPI responses describe what each operation answers (§10.3)', 
   it.each([
     ['/users', 'get', ['401', '403', '422']],
     ['/users/{id}', 'get', ['401', '403', '404', '422']],
-    ['/users/{id}', 'delete', ['400', '401', '403', '404', '409', '422']],
+    [
+      '/users/{id}',
+      'delete',
+      ['400', '401', '403', '404', '409', '422', '502']
+    ],
     ['/users/{id}/presence', 'put', ['400', '401', '403', '404', '422']]
   ])(
     '%s %s documents exactly the problem statuses it answers with',

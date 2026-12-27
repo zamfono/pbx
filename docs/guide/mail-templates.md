@@ -73,7 +73,7 @@ name, or the ring group's for a group mailbox) and `fqdn` (the stack's domain). 
 | ---------------- | ----------------------------------------------------------------------------------------------- | -------- |
 | `voicemail`      | `callerNumber`, `callerName`, `mailboxName`, `receivedAt`, `durationS`                          | none     |
 | `missedCall`     | `callerNumber`, `callerName`, `receivedAt`, `didLabel`                                          | none     |
-| `setup`          | `link`, `linkExpiresAt`, `invitedBy` (empty for the first owner at boot)                        | `link`   |
+| `setup`          | `link`, `linkExpiresAt`, `invitedBy` (the admin who created the account)                        | `link`   |
 | `reset`          | `link`, `linkExpiresAt`                                                                         | `link`   |
 | `updateFailed`   | `fromVersion` (empty when unknown), `toVersion`, `reason`, `failedAt`                           | none     |
 | `breakingUpdate` | `currentVersion`, `version`, `releaseUrl`, `publishedAt` (empty when GitHub names none)         | none     |

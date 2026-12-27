@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { changesColumn, type Db } from '@zamfono/shared';
+import { changesColumn, HTTP_BAD_GATEWAY, type Db } from '@zamfono/shared';
 
 import { maskContent } from '../audit.js';
 import { idOutput } from '../rows.js';
@@ -61,6 +61,7 @@ export const erase = defineOperation({
     "Erases a user's personal data from their audit trail (GDPR, irreversible).",
   input: z.object({ id: z.string() }).strict(),
   output: idOutput,
+  problems: [HTTP_BAD_GATEWAY],
   minRole: 'owner',
   confirm: async (ctx, input) => {
     const user = await ctx.db
