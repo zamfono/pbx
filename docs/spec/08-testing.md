@@ -15,7 +15,7 @@ A Compose test profile with Asterisk + app + [`sipp`](https://github.com/SIPp/si
 - blind transfer and attended transfer;
 - pickup.
 
-**In CI** the scenarios run on Docker Compose and on Podman (§6.3 "Runtimes"), on `linux/amd64` and on `linux/arm64` (§6.3 "Images"). Each runtime and platform runs as two parallel runs of a fresh install that split the scenarios, on a runner of that architecture, so nothing is emulated.
+**In CI** the scenarios run on Docker Compose and on Podman (§6.3 "Runtimes"), on `linux/amd64` and on `linux/arm64` (§6.3 "Images"). Each runtime and platform runs as three parallel runs of a fresh install that split the scenarios, on a runner of that architecture, so nothing is emulated.
 
 **Upgrades.** The harness can also start the stack as an earlier release of the same breaking line and upgrade it to the build under test as §6.3 "Upgrades" describes. Everything that release's first boot seeded must read the same afterwards. CI does not run it while no such release exists.
 

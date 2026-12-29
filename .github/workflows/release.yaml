@@ -20,7 +20,7 @@ concurrency:
 jobs:
   promote:
     name: Tag the release images
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     # The wait below allows 45 minutes for main's run of the same commit; this leaves it room.
     timeout-minutes: 55
     permissions:
@@ -98,7 +98,8 @@ jobs:
   bundle:
     name: GitHub release with the bundle
     needs: promote
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
     permissions:
       contents: write
       # Sigstore signing of the provenance below, and storing it with the repository.
@@ -165,7 +166,8 @@ jobs:
   cleanup:
     name: Prune the release's sha- images
     needs: promote
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
     # Pruning is housekeeping: the release is out once `promote` is green, and a failure here must
     # not mark it failed.
     continue-on-error: true

@@ -8,6 +8,11 @@
 #
 # On a pull request the token is read-only, whoever opened it. Publishing a pull request's images
 # for review is pr-images.yaml's job; it takes the archives this run uploads, and nothing else.
+#
+# Runner labels name the Ubuntu release, never `ubuntu-latest`, so a move of that label cannot
+# change what CI runs on unnoticed. Each job's timeout is about three times its usual run, so a
+# step that hangs, such as an artifact download that stalls, fails the job instead of holding a
+# runner for GitHub's 6 hours.
 name: ci
 
 on:
@@ -23,7 +28,8 @@ permissions:
 
 jobs:
   unit:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -60,11 +66,12 @@ jobs:
   images:
     name: images (${{ matrix.arch }})
     runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
     strategy:
       matrix:
         include:
           - arch: amd64
-            runner: ubuntu-latest
+            runner: ubuntu-26.04
           - arch: arm64
             runner: ubuntu-26.04-arm
     steps:
@@ -146,12 +153,13 @@ jobs:
     name: image-tests (${{ matrix.arch }})
     needs: images
     runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
         include:
           - arch: amd64
-            runner: ubuntu-latest
+            runner: ubuntu-26.04
           - arch: arm64
             runner: ubuntu-26.04-arm
     steps:
@@ -180,21 +188,25 @@ jobs:
         # Root: the check makes a dummy interface and the `public` network (§6.2.1 step 3).
         run: sudo env PROXY_IMAGE="$PROXY_IMAGE" sh deploy/macvlan-route-test.sh
 
+
   compose-docker:
     name: compose-docker (${{ matrix.arch }}, ${{ matrix.shard }})
     needs: images
     runs-on: ${{ matrix.runner }}
-    # Two fresh installs per platform, the path a new operator takes, in parallel, sharing the sipp
-    # scenarios (run.sh's SHARD); the last one also runs the named steps and plays fewer scenarios
-    # for them.
+    timeout-minutes: 30
+    # Three fresh installs per platform, the path a new operator takes, in parallel, sharing the
+    # sipp scenarios (run.sh's SHARD); the last one also runs the named steps and plays fewer
+    # scenarios for them. With unit and image-tests, that is 15 jobs at once, within the 20
+    # GitHub runs at a time on the Free plan; a fourth shard would take 19, and a pull
+    # request's run beside main's would wait.
     strategy:
       fail-fast: false
       matrix:
         arch: [amd64, arm64]
-        shard: [1/2, 2/2]
+        shard: [1/3, 2/3, 3/3]
         include:
           - arch: amd64
-            runner: ubuntu-latest
+            runner: ubuntu-26.04
           - arch: arm64
             runner: ubuntu-26.04-arm
     steps:
@@ -223,16 +235,16 @@ jobs:
     name: compose-podman (${{ matrix.arch }}, ${{ matrix.shard }})
     needs: images
     # Podman runs healthchecks and restart policies through systemd (§6.3 "Runtimes"), so the
-    # runner has to be a systemd host rather than a container. §4 asks for Podman ≥ 5: Ubuntu
-    # 24.04, which `ubuntu-latest` still names, ships 4.9, while the 26.04 images carry 5.7 from
-    # their own archive. The labels are pinned so the move of `ubuntu-latest` cannot change them.
+    # runner has to be a systemd host rather than a container. §4 asks for Podman ≥ 5, which the
+    # Ubuntu 26.04 images carry from their own archive (5.7); 24.04's was 4.9.
     runs-on: ${{ matrix.runner }}
-    # The same four runs as compose-docker's.
+    timeout-minutes: 30
+    # The same six runs as compose-docker's.
     strategy:
       fail-fast: false
       matrix:
         arch: [amd64, arm64]
-        shard: [1/2, 2/2]
+        shard: [1/3, 2/3, 3/3]
         include:
           - arch: amd64
             runner: ubuntu-26.04

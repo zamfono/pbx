@@ -35,7 +35,7 @@
 #   SHARD=<k>/<n> bash test/integration/run.sh
 #     Plays the k-th of n shares of the scenarios on a stack of its own; the named steps after the
 #     scenarios run on the last shard only, which plays fewer scenarios to make up for them
-#     (only.sh). CI plays the scenarios as two shards.
+#     (only.sh). CI plays the scenarios as three shards.
 #
 #   UPGRADE_FROM=latest|<X.Y.Z> bash test/integration/run.sh
 #     Starts the stack as that release, from its published bundle and images, and upgrades it to
@@ -46,7 +46,7 @@
 #   ONLY=inbound-hold bash test/integration/run.sh
 #   KEEP=1 bash test/integration/run.sh
 #   REUSE=/tmp/zamfono-it.Ab12Cd ONLY=inbound-hold bash test/integration/run.sh
-#   REUSE=/tmp/zamfono-it.Ab12Cd ONLY='inbound-ring-group-voicemail,outbound-fallthrough' \
+#   REUSE=/tmp/zamfono-it.Ab12Cd ONLY='inbound-voicemail-hangup,outbound-fallthrough' \
 #     bash test/integration/run.sh
 set -euo pipefail
 
@@ -200,7 +200,7 @@ fi
 # shellcheck source=run-scenarios.sh
 . "$here/run-scenarios.sh"
 
-# The steps below take about 3.5 min together (only.sh), on a token of their own: a full run's
+# The steps below take about 2 min together (only.sh), on a token of their own: a full run's
 # scenarios outlast most of the one they started with.
 stack_token
 

@@ -25,7 +25,8 @@ jobs:
       || (github.event.issue.pull_request
         && (contains(github.event.comment.body, 'I hereby sign it')
           || contains(github.event.comment.body, 'recheck')))
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
     # One run per pull request at a time, so a signature and a push cannot set the status out of
     # order. Signatures from different pull requests may still race; the script retries those.
     concurrency:

@@ -45,7 +45,8 @@ jobs:
       || (github.event_name == 'pull_request_target'
         && github.event.action == 'labeled'
         && github.event.label.name == 'publish-image')
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
     permissions:
       contents: read
       actions: read
@@ -86,7 +87,8 @@ jobs:
   publish:
     needs: resolve
     if: needs.resolve.outputs.publish == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
     # One publish or cleanup per pull request at a time, so an older build can never land after a
     # newer one; `cleanup` shares the group.
     concurrency:
@@ -151,7 +153,8 @@ jobs:
     if: >-
       github.event_name == 'pull_request_target' && github.event.action == 'synchronize'
       && contains(github.event.pull_request.labels.*.name, 'publish-image')
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
     permissions:
       pull-requests: write
     steps:
@@ -164,7 +167,8 @@ jobs:
 
   cleanup:
     if: github.event_name == 'pull_request_target' && github.event.action == 'closed'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
     concurrency:
       group: pr-images-${{ github.event.pull_request.number }}
       cancel-in-progress: false

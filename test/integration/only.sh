@@ -30,9 +30,10 @@ SHARD=${SHARD:-1/1}
 }
 SHARD_INDEX=${BASH_REMATCH[1]}
 SHARD_COUNT=${BASH_REMATCH[2]}
-# CI's logs: the named steps take about 3.5 min (`host-update` most of it), a scenario about 11 s,
-# the first ones in the order somewhat longer.
-SHARD_STEPS_WEIGHT=16
+# CI's logs: the named steps take about 2 min on Docker and 1 on Podman (`host-update` most of
+# it), a scenario about 10 s, the first ones in the order somewhat longer; Docker's last shard is
+# the one to keep level with the others.
+SHARD_STEPS_WEIGHT=12
 
 # Whether the scenario at 0-based position `$1` is this shard's.
 shard_selected() {
