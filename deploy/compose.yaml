@@ -7,6 +7,10 @@
 # (§6.1), which requires it; this file alone runs the stack with no public reachability.
 # api's and core's healthcheck: GET /readyz on the internal port answers 200 (§6.3 "Health"). The
 # script holds no space, since Podman's Docker-compatible API splits a CMD argument at its spaces.
+# Every healthcheck runs every 5 s, not the runtime's default 30 s, since `up --wait` (update.sh)
+# and core's start wait for the first one to pass; `start_interval` would do it for the start
+# alone, but Podman 5's Docker-compatible API ignores it. Failures in the first 90 s don't count,
+# so a slow start has the 90 s the 30 s default gave it before a service is marked unhealthy.
 # Every service drops every capability, and netns, migrate and core run with no-new-privileges;
 # asterisk, stun, proxy and api, whose images hold no setuid or setgid file, run without it, and
 # asterisk adds back what its root entrypoint and ban helper need (§6.3 "Capabilities"). read_only
@@ -63,6 +67,8 @@ services:
     # not read_only: the entrypoint renders the configuration into /etc/asterisk on every start
     healthcheck:                                # the ban helper's heartbeat in sip_ban_helper.status is fresh (§9.1)
       test: ["CMD", "/usr/local/bin/ban-helper-alive"]
+      interval: 5s
+      start_period: 90s
     ulimits:
       nofile: 65536                             # ~11 per call: the runtime's default 1024 caps a stack at ~90 calls (§6.6)
     volumes:
@@ -144,6 +150,8 @@ services:
       - db:/data                  # /data/zamfono.sqlite3
     healthcheck:                  # internal HTTP server (§3): ARI connected + DB open
       test: *readyz
+      interval: 5s
+      start_period: 90s
     restart: unless-stopped
 
   api:
@@ -207,6 +215,8 @@ services:
       - "0"                                     # root's group, which alone may read .update besides root
     healthcheck:                                # gates core's start; 200 = database open, no pending migration (§6.3 "Health")
       test: *readyz
+      interval: 5s
+      start_period: 90s
     restart: unless-stopped
 
   proxy:

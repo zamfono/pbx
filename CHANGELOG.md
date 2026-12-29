@@ -11,6 +11,12 @@ why the specified behaviour changed; the commit history, how.
 
 ## [Unreleased]
 
+### Changed
+
+- The stack's services check their health every 5 seconds instead of every 30, so a stack comes
+  up, and an update finishes, about a minute sooner. A service that fails its check is still
+  given 90 seconds after its start before it counts as unhealthy.
+
 ## [0.11.8] - 2026-12-29
 
 ### Changed
