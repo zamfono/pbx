@@ -2,14 +2,13 @@
 # Publishes one image for both platforms the stack ships for (docs/spec/06-deployment.md §6.3 "Images"): the
 # linux/amd64 and linux/arm64 builds loaded as <source>-amd64 and <source>-arm64 are pushed to
 # <repository> under the first <tag>, one after the other, and then an index naming both by digest
-# takes every <tag>, the first one included. Run by main.yaml's and pr-images.yaml's `publish`,
-# with the daemon logged in to the registry.
+# takes every <tag>, the first one included. Run by pr-images.yaml's `publish`, with the daemon
+# logged in to the registry; main's images go by digest instead (push-digests.sh, tag-digests.sh).
 #
 # Usage: push-platforms.sh <source> <repository> <tag>...
 #
-# Between the two pushes and the index, the first tag names one platform's image alone; the
-# release's promote waits for the index (promote-release.sh), and nothing else reads that tag of
-# a build still publishing. The per-platform images stay untagged, held by the index.
+# Between the two pushes and the index, the first tag names one platform's image alone; nothing
+# reads that tag of a build still publishing. The per-platform images stay untagged, held by the index.
 set -euo pipefail
 
 [ $# -ge 3 ] || { echo "usage: $0 <source> <repository> <tag>..." >&2; exit 1; }

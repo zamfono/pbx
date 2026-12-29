@@ -8,8 +8,8 @@
 # to, `<image> <digest>` per line, which the release's bundle carries (deploy-bundle.sh).
 #
 # Waits until every image's <source tag> names main's finished build, the index of its linux/amd64
-# and linux/arm64 images (push-platforms.sh, which pushes each platform's image under that tag
-# first), then adds each new tag to exactly that index, and checks that every new tag resolves to
+# and linux/arm64 images (tag-digests.sh, which main.yaml's `publish` runs once the tests passed),
+# then adds each new tag to exactly that index, and checks that every new tag resolves to
 # its digest. `crane tag` puts the index's own bytes under the new tag, so the release stays
 # byte-identical to the build it came from.
 set -euo pipefail
