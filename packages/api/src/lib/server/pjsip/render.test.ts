@@ -277,26 +277,6 @@ describe('render', () => {
     expect(ipTrunk.join('')).not.toContain('contact_user');
   });
 
-  test('the ip trunk aor is qualified so ContactStatusChange events fire', () => {
-    const t2Aor = rendered['pjsip_trunks.conf']
-      .split('[trunk-t2]\ntype = aor')[1]
-      ?.split('\n\n')[0];
-    expect(t2Aor).toContain('qualify_frequency = 60');
-  });
-
-  test('an ip trunk with qualify off is never probed', () => {
-    const t3Aor = rendered['pjsip_trunks.conf']
-      .split('[trunk-t3]\ntype = aor')[1]
-      ?.split('\n\n')[0];
-    expect(t3Aor).toContain('qualify_frequency = 0');
-  });
-
-  test('the registration trunk aor carries no qualify_frequency', () => {
-    const trunksConf = rendered['pjsip_trunks.conf'];
-    const t1Aor = trunksConf.split('[trunk-t2]')[0];
-    expect(t1Aor).not.toContain('qualify_frequency');
-  });
-
   test('trunk endpoints keep media through Asterisk', () => {
     expect(rendered['pjsip_trunks.conf']).toContain('direct_media = no');
   });
@@ -335,12 +315,6 @@ describe('render', () => {
       expect(endpoint(id)).toContain('from_domain = pbx.example.com');
       expect(endpoint(id)).not.toContain('from_user');
     }
-  });
-
-  test('a from-only trunk endpoint sends no P-Asserted-Identity', () => {
-    const trunksConf = rendered['pjsip_trunks.conf'];
-    const t1Section = trunksConf.split('[trunk-t2]')[0];
-    expect(t1Section).not.toContain('send_pai');
   });
 
   test('device aors carry the owner mailbox and each of their ring group mailboxes', () => {

@@ -33,6 +33,10 @@ import {
   seedRingGroup,
   seedTrunk
 } from '../testing/seedRows.js';
+import {
+  finishSnoopRecordings,
+  recordRequests
+} from '../testing/snoopRecordings.js';
 import { newCall, type Call, type Leg } from './call.js';
 import { handleFeature } from './features.js';
 import type { Pipeline } from './pipeline.js';
@@ -622,11 +626,6 @@ describe('add party', () => {
       log: noopLogger,
       now: nowIso
     });
-    const recordRequests = (): typeof fakeAri.calls =>
-      fakeAri.calls.filter(
-        entry => entry.method === 'POST' && entry.path.endsWith('/record')
-      );
-
     await handleFeature(
       pipeline,
       presence,
@@ -636,27 +635,13 @@ describe('add party', () => {
     );
 
     await eventually(() => {
-      expect(recordRequests()).toHaveLength(2);
+      expect(recordRequests(rig)).toHaveLength(2);
     });
     const added = [...addPartyCall.legs.values()].find(
       leg => leg.state === 'up'
     );
     fakeAri.hangUpRemotely(added?.channelId ?? '');
-    const snoopHungUp = (entry: (typeof fakeAri.calls)[number]): boolean =>
-      rig.hungUp(entry.path.slice('channels/'.length, -'/record'.length));
-    const records = await eventually(() => {
-      const all = recordRequests();
-      expect(all.every(snoopHungUp)).toBe(true);
-      return all;
-    });
-    for (const entry of records) {
-      fakeAri.emit({
-        type: 'RecordingFinished',
-        timestamp: nowIso(),
-        application: 'zamfono',
-        recording: { name: (entry.body as { name?: string }).name }
-      });
-    }
+    await finishSnoopRecordings(rig);
     const recordings = await eventually(async () => {
       const rows = await db
         .selectFrom('recordings')

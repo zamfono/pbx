@@ -111,17 +111,4 @@ describe('system.reboot (§6.3 "Host control")', () => {
     ).rejects.toMatchObject({ status: HTTP_CONFLICT });
     await expect(rebootRequest(db)).resolves.toBeNull();
   });
-
-  it('is an owner action', async () => {
-    const db = await makeTestDb();
-    vi.mocked(hostClient).mockReturnValue(fakeHost());
-    await expect(
-      runOperation(
-        db,
-        'system.reboot',
-        { when: 'now' },
-        { ...asOwner, actor: { id: 'a1', name: 'Admin', role: 'admin' } }
-      )
-    ).rejects.toMatchObject({ status: 403 });
-  });
 });

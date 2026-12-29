@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { assetMedia, defaultPrompt, digitsMedia, PROMPTS } from './prompts.js';
+import { assetMedia, defaultPrompt, digitsMedia } from './prompts.js';
 
 describe('defaultPrompt', () => {
   it('renders a fixed default prompt as a sound: reference to its name', () => {
-    expect(defaultPrompt('vmIntro')).toBe(`sound:${PROMPTS.vmIntro}`);
-    expect(defaultPrompt('pbxInvalid')).toBe(`sound:${PROMPTS.pbxInvalid}`);
+    expect(defaultPrompt('vmIntro')).toBe('sound:vm-intro');
+    expect(defaultPrompt('pbxInvalid')).toBe('sound:pbx-invalid');
   });
 });
 

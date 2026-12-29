@@ -14,6 +14,10 @@ import {
   seedRingGroup,
   seedTrunk
 } from '../testing/seedRows.js';
+import {
+  finishSnoopRecordings,
+  recordRequests
+} from '../testing/snoopRecordings.js';
 import type { Call } from './call.js';
 import { Recorder } from './recording.js';
 
@@ -87,12 +91,6 @@ describe('a forward target that records (§10.2 "Recording semantics")', () => {
     });
   }
 
-  function recordRequests(): typeof fakeAri.calls {
-    return fakeAri.calls.filter(
-      entry => entry.method === 'POST' && entry.path.endsWith('/record')
-    );
-  }
-
   /** Hangs up `calls`' answered trunk legs and finishes their snoop recordings as Asterisk does
    * once each snoop is hung up; the `recordings` rows, once each recorded leg has its own. */
   async function hangUpAndStore(
@@ -100,27 +98,13 @@ describe('a forward target that records (§10.2 "Recording semantics")', () => {
     recorded: number
   ): Promise<{ callId: string; userId: string | null }[]> {
     await eventually(() => {
-      expect(recordRequests()).toHaveLength(recorded * 2);
+      expect(recordRequests(rig)).toHaveLength(recorded * 2);
     });
     for (const call of calls) {
       const leg = [...call.legs.values()].find(each => each.state === 'up');
       fakeAri.hangUpRemotely(leg?.channelId ?? '');
     }
-    const snoopHungUp = (entry: (typeof fakeAri.calls)[number]): boolean =>
-      rig.hungUp(entry.path.slice('channels/'.length, -'/record'.length));
-    const records = await eventually(() => {
-      const all = recordRequests();
-      expect(all.every(snoopHungUp)).toBe(true);
-      return all;
-    });
-    for (const entry of records) {
-      fakeAri.emit({
-        type: 'RecordingFinished',
-        timestamp: nowIso(),
-        application: 'zamfono',
-        recording: { name: (entry.body as { name?: string }).name }
-      });
-    }
+    await finishSnoopRecordings(rig);
     return eventually(async () => {
       const rows = await db
         .selectFrom('recordings')
@@ -200,7 +184,7 @@ describe('a forward target that records (§10.2 "Recording semantics")', () => {
     await callIn('+15559999');
     await rig.pipeline.idle();
 
-    expect(recordRequests()).toEqual([]);
+    expect(recordRequests(rig)).toEqual([]);
   });
 
   it("records a flagged user's unconditional forward to it once, as the user's", async () => {

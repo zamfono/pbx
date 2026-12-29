@@ -23,6 +23,11 @@ import {
   seedForwardTarget,
   seedUserWithDevice
 } from '../testing/seedRows.js';
+import {
+  finishSnoopRecordings,
+  recordRequests,
+  snoopHungUp
+} from '../testing/snoopRecordings.js';
 import { newAddedLeg } from './addedParty.js';
 import { callerChannel, newCall, type Call } from './call.js';
 import { channelOf } from './callLookup.js';
@@ -949,34 +954,18 @@ describe('transfers', () => {
     });
     // Two participations of two snoops each, the original call's first; each participation's
     // end listens for its `RecordingFinished` before it hangs its snoop pair up.
-    const recordRequests = (): typeof fakeAri.calls =>
-      fakeAri.calls.filter(
-        entry => entry.method === 'POST' && entry.path.endsWith('/record')
-      );
-    const snoopHungUp = (entry: (typeof fakeAri.calls)[number]): boolean =>
-      rig.hungUp(entry.path.slice('channels/'.length, -'/record'.length));
     // The transferee's participation in the consultation has started once the original call,
     // which closes only after it, has ended its own.
     await eventually(() => {
-      const records = recordRequests();
+      const records = recordRequests(rig);
       expect(records).toHaveLength(4);
-      expect(records.slice(0, 2).every(snoopHungUp)).toBe(true);
+      expect(records.slice(0, 2).every(entry => snoopHungUp(rig, entry))).toBe(
+        true
+      );
     });
     destroyed(original.callerId);
-    const records = await eventually(() => {
-      const all = recordRequests();
-      expect(all.every(snoopHungUp)).toBe(true);
-      return all;
-    });
     // Asterisk ends each snoop recording as its snoop channel is hung up.
-    for (const entry of records) {
-      fakeAri.emit({
-        type: 'RecordingFinished',
-        timestamp: nowIso(),
-        application: 'zamfono',
-        recording: { name: (entry.body as { name?: string }).name }
-      });
-    }
+    await finishSnoopRecordings(rig);
 
     // Two participations of 103: the original call up to the transfer, the consultation after.
     await eventually(async () => {

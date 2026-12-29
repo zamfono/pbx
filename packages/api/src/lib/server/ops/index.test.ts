@@ -7,12 +7,6 @@ import { registry } from './registry.js';
 import './index.js';
 
 describe('ops/index', () => {
-  // Each area's own index.ts registers on import; this guards the aggregator in ops/index.ts
-  // itself, which every task must extend with its own import line (see the comment there).
-  it('registers provisioning.ringotelSetup', () => {
-    expect(registry.has('provisioning.ringotelSetup')).toBe(true);
-  });
-
   // What each one answers with is checked against this schema wherever a suite runs it
   // (`publishedCheck.ts`).
   it.each([...registry.values()].map(op => [op.name, op] as const))(

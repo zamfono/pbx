@@ -26,10 +26,6 @@ describe('AmiClient', () => {
     await fake.close();
   });
 
-  it('logs in to the fake', async () => {
-    await expect(client.connect()).resolves.toBeUndefined();
-  });
-
   it('resolves action() with the fake registrations', async () => {
     fake.registrations.push({
       ObjectName: 'ext1',

@@ -1,3 +1,5 @@
+import { readdir } from 'node:fs/promises';
+import path from 'node:path';
 import { sql } from 'kysely';
 import { expect, test } from 'vitest';
 
@@ -6,14 +8,15 @@ import { migrateForTest, MIGRATIONS_DIR, seedSettings } from './testDb.js';
 
 test('migrates and enforces the schema', async () => {
   const db = openDb(':memory:');
-  expect(await pendingMigrations(db, MIGRATIONS_DIR)).toHaveLength(26);
+  // Every migration file is pending on a new database, and none after migrating. What the
+  // migrations create, CI checks against the generated db.d.ts (`db:generate --verify`).
+  const files = (await readdir(MIGRATIONS_DIR))
+    .filter(file => file.endsWith('.ts') && !file.endsWith('.d.ts'))
+    .map(file => path.basename(file, '.ts'))
+    .sort();
+  expect(await pendingMigrations(db, MIGRATIONS_DIR)).toEqual(files);
   await migrateForTest(db);
   expect(await pendingMigrations(db, MIGRATIONS_DIR)).toEqual([]);
-
-  const tables = (await db.introspection.getTables())
-    .map(table => table.name)
-    .sort();
-  expect(tables).toHaveLength(57);
 
   // settings.smtp_check_interval_s: 900 by default, NULL for no periodic relay check (§11.4)
   const settings = (await db.introspection.getTables()).find(

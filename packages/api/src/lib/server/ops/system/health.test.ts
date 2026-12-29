@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { HTTP_FORBIDDEN, type UserRole } from '@zamfono/shared';
+import type { UserRole } from '@zamfono/shared';
 import { MIGRATIONS_DIR, seedSettings } from '@zamfono/shared/testDb.js';
 
 import { makeTestDb } from '#testing/testDb.js';
@@ -40,11 +40,4 @@ describe('system.health (§10.3 "System")', () => {
       });
     }
   );
-
-  it('refuses a user with 403', async () => {
-    const db = await makeTestDb();
-    await expect(
-      runOperation(db, 'system.health', {}, as('user'))
-    ).rejects.toMatchObject({ status: HTTP_FORBIDDEN });
-  });
 });

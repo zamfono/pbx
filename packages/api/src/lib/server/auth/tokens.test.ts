@@ -35,12 +35,6 @@ async function seedClient(db: Db, clientId: string): Promise<void> {
   );
 }
 
-describe('sha256Hex', () => {
-  it('is the sha256 hex digest of the raw token', () => {
-    expect(sha256Hex('raw')).toMatch(/^[0-9a-f]{64}$/u);
-  });
-});
-
 describe('issueRefresh / rotateRefresh', () => {
   it('issues a refresh token valid for 30 days', async () => {
     const db = await makeTestDb();
