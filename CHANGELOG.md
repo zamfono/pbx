@@ -11,6 +11,8 @@ why the specified behaviour changed; the commit history, how.
 
 ## [Unreleased]
 
+## [0.11.9] - 2026-12-29
+
 ### Changed
 
 - The stack's services check their health every 5 seconds instead of every 30, so a stack comes
@@ -1583,7 +1585,8 @@ The first 0.2 release; its `v0.2.0` tag was never published.
 
 The first tagged version, before any deployment.
 
-[Unreleased]: https://github.com/zamfono/pbx/compare/v0.11.8...HEAD
+[Unreleased]: https://github.com/zamfono/pbx/compare/v0.11.9...HEAD
+[0.11.9]: https://github.com/zamfono/pbx/compare/v0.11.8...v0.11.9
 [0.11.8]: https://github.com/zamfono/pbx/compare/v0.11.7...v0.11.8
 [0.11.7]: https://github.com/zamfono/pbx/compare/v0.11.6...v0.11.7
 [0.11.6]: https://github.com/zamfono/pbx/compare/v0.11.5...v0.11.6
