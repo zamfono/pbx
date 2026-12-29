@@ -21,7 +21,7 @@ const inputSchema = pageInput
 export const list = defineOperation({
   name: 'sipBans.list',
   description:
-    'Lists the bans of sources of failed SIP attempts, the active ones unless state says otherwise',
+    'Lists the bans of sources of failed SIP attempts (brute-force protection, as fail2ban does), the active ones unless state says otherwise',
   input: inputSchema,
   output: pageOutput(sipBanWire),
   minRole: 'admin',

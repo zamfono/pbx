@@ -28,7 +28,7 @@ const inputSchema = z
 export const create = defineOperation({
   name: 'blockedNumbers.create',
   description:
-    'Adds a number or number prefix to the tenant blocklist; a matching inbound caller is rejected with 603',
+    'Adds a number or number prefix to the tenant blocklist, blocking a spam or unwanted caller; a matching inbound caller is rejected with 603',
   input: inputSchema,
   output: blockedNumberWire,
   problems: [HTTP_CONFLICT],

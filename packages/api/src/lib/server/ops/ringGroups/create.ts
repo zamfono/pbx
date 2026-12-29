@@ -27,7 +27,7 @@ export const ringGroupInputSchema = z.object(ringGroupFields).strict();
 export const createRingGroup = defineOperation({
   name: 'ringGroups.create',
   description:
-    'Creates a ring group with the extension given, the next free one when omitted, or none (null).',
+    'Creates a ring group (hunt group, team line), ringing its members at once, in turn or at random, with the extension given, the next free one when omitted, or none (null).',
   input: ringGroupInputSchema,
   output: ringGroupOut,
   problems: [HTTP_NOT_FOUND, HTTP_CONFLICT],

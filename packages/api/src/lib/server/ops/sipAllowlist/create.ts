@@ -29,7 +29,7 @@ const inputSchema = z
 export const create = defineOperation({
   name: 'sipAllowlist.create',
   description:
-    'Exempts a source address or range from SIP bans, ending every active ban it covers',
+    'Exempts a source address or range from SIP bans (whitelists it), ending every active ban it covers',
   input: inputSchema,
   output: sipAllowlistEntryWire,
   problems: [HTTP_CONFLICT],

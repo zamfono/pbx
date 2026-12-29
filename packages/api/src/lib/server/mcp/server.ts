@@ -1,5 +1,6 @@
 import {
   McpServer,
+  type McpRequestContext,
   type ServerContext,
   type StandardSchemaV1
 } from '@modelcontextprotocol/server';
@@ -23,8 +24,8 @@ import { listTools } from './tools.js';
 // layout.
 const INSTRUCTIONS = INSTRUCTIONS_RAW.trim();
 const LIST_TTL_MS = 300_000;
-// `private`: the lists are the same for every caller today, but the endpoint serves one tenant's
-// authenticated users only, so a cache must never share them across authorization contexts.
+// `private`: the tool list depends on the caller's role, and the endpoint serves one tenant's
+// authenticated users only, so a cache must never share a list across authorization contexts.
 const CACHE_HINT = { ttlMs: LIST_TTL_MS, cacheScope: 'private' } as const;
 
 /** What a handler acts with: the endpoint's dependencies and the request's user and client. */
@@ -67,10 +68,13 @@ function boundedValidation(schema: z.ZodObject): z.ZodObject {
   return bounded;
 }
 
-/** The server instance answering one request, its tools and prompts registered afresh. */
-export function mcpServer(): McpServer {
+/** The server instance answering one request, its tools, those the caller may run, and prompts
+ *  registered afresh. */
+export function mcpServer(request: McpRequestContext): McpServer {
+  const { auth } = request.authInfo?.extra as McpCall;
   const server = new McpServer(serverInfo(), {
-    // Neither list changes while the stack runs: a new operation or recipe ships with a release.
+    // Neither list changes while the stack runs: a new operation or recipe ships with a release. A
+    // caller whose role changes sees its new tool list once the cached one expires (`ttlMs`).
     capabilities: {
       tools: { listChanged: false },
       prompts: { listChanged: false }
@@ -82,7 +86,7 @@ export function mcpServer(): McpServer {
       'prompts/list': CACHE_HINT
     }
   });
-  for (const { name, inputSchema, ...config } of listTools()) {
+  for (const { name, inputSchema, ...config } of listTools(auth.actor)) {
     const definition = {
       ...config,
       inputSchema: boundedValidation(inputSchema)

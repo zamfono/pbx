@@ -35,7 +35,7 @@ export type HoursWire = z.infer<typeof hoursWire>;
  */
 export const get = defineOperation({
   name: 'hours.get',
-  description: "Reads a scope's opening-hours schedule",
+  description: "Reads a scope's opening-hours (business hours) schedule",
   input: inputSchema,
   output: z.object({ schedule: hoursWire.nullable() }),
   problems: [HTTP_NOT_FOUND],

@@ -22,7 +22,7 @@ import { liveUser, namesAnOwner } from './_shared.js';
 export const resetMfa = defineOperation({
   name: 'users.resetMfa',
   description:
-    "Removes a user's two-factor methods and recovery codes, signs them out everywhere and revokes the personal access tokens they hold.",
+    "Removes a user's two-factor methods (2FA, MFA) and recovery codes, signs them out everywhere and revokes the personal access tokens they hold.",
   input: z.object({ id: z.string() }).strict(),
   output: idOutput,
   problems: [HTTP_NOT_FOUND],

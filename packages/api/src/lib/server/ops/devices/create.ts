@@ -136,7 +136,7 @@ type Output = z.infer<typeof outputSchema>;
 export const create = defineOperation({
   name: 'devices.create',
   description:
-    "Creates a SIP device for a user; a manual or yealink device's connection settings, and a yealink device's provisioning link, are returned once.",
+    "Creates a SIP device for a user (desk phone, softphone or mobile app account); a manual or yealink device's connection settings, and a yealink device's provisioning link, are returned once.",
   input: inputSchema,
   output: outputSchema,
   problems: [HTTP_NOT_FOUND, HTTP_CONFLICT],

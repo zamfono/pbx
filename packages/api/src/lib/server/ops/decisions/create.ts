@@ -31,7 +31,7 @@ export const decisionInputSchema = z
 export const createDecision = defineOperation({
   name: 'decisions.create',
   description:
-    'Creates a decision: ordered cases, each a set of conditions and a target, and a default target for a call no case matches.',
+    'Creates a decision, a conditional call-routing rule (if/then by schedule, date, caller, presence or a template value): ordered cases, each a set of conditions and a target, and a default target for a call no case matches.',
   input: decisionInputSchema,
   output: decisionOut,
   problems: [HTTP_NOT_FOUND, HTTP_CONFLICT],

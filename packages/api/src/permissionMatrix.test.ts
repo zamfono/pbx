@@ -2,6 +2,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 
 import {
   HTTP_FORBIDDEN,
+  HTTP_NOT_FOUND,
   HTTP_OK,
   HTTP_UNAUTHORIZED,
   type UserRole
@@ -116,14 +117,20 @@ function roleAllows(declared: Declared, role: UserRole): boolean {
   return RANK[role] <= RANK[minRole as UserRole];
 }
 
-/** The status `principal` gets calling operation `name` naming what the kit's calls name. */
-function expectedStatus(name: string, principal: Principal): number {
+/** The status `principal` gets calling operation `name` naming what the kit's calls name, with
+ *  `belowRole` for a role below the operation's: REST's 403, or MCP's 404 for a tool the caller's
+ *  list does not hold (§10.5 "Tools"). */
+function expectedStatus(
+  name: string,
+  principal: Principal,
+  belowRole: number
+): number {
   const role = principal.actsAs;
   if (role === null) {
     return HTTP_UNAUTHORIZED;
   }
   if (!roleAllows(specDeclared(name), role)) {
-    return HTTP_FORBIDDEN;
+    return belowRole;
   }
   return OWNER_ONLY_OPS.has(name) && role !== 'owner'
     ? HTTP_FORBIDDEN
@@ -176,7 +183,8 @@ async function restStatus(route: RouteEntry, token: string): Promise<number> {
 /** Each principal's status calling `name` through `call`, and the one the spec expects. */
 async function cells(
   name: string,
-  call: (token: string) => Promise<number>
+  call: (token: string) => Promise<number>,
+  belowRole: number
 ): Promise<{
   actual: Record<string, number>;
   expected: Record<string, number>;
@@ -191,7 +199,7 @@ async function cells(
     expected: Object.fromEntries(
       principals.map(principal => [
         principal.name,
-        expectedStatus(name, principal)
+        expectedStatus(name, principal, belowRole)
       ])
     )
   };
@@ -201,8 +209,10 @@ describe('REST: every route against every principal (§5.2, §5.3)', () => {
   it.each(
     routes.map(route => [`${route.method} ${route.pattern}`, route] as const)
   )('%s', async (_label, route) => {
-    const { actual, expected } = await cells(route.op, token =>
-      restStatus(route, token)
+    const { actual, expected } = await cells(
+      route.op,
+      token => restStatus(route, token),
+      HTTP_FORBIDDEN
     );
     expect(actual).toEqual(expected);
   });
@@ -210,8 +220,10 @@ describe('REST: every route against every principal (§5.2, §5.3)', () => {
 
 describe('MCP: every tool against every principal (§10.5)', () => {
   it.each(ops.map(op => op.name))('%s', async name => {
-    const { actual, expected } = await cells(name, token =>
-      mcpStatus(name, token)
+    const { actual, expected } = await cells(
+      name,
+      token => mcpStatus(name, token),
+      HTTP_NOT_FOUND
     );
     expect(actual).toEqual(expected);
   });

@@ -29,7 +29,7 @@ export const userGroupInputSchema = z
 export const createUserGroup = defineOperation({
   name: 'userGroups.create',
   description:
-    'Creates a user group, a nestable set of users for ring-group membership and outbound-route caller lists.',
+    'Creates a user group, a nestable set of users, such as a team or department, for ring-group membership and outbound-route caller lists.',
   input: userGroupInputSchema,
   output: userGroupOut,
   problems: [HTTP_NOT_FOUND, HTTP_CONFLICT],

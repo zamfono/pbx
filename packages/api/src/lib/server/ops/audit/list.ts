@@ -76,7 +76,7 @@ const inputSchema = z
 export const list = defineOperation({
   name: 'audit.list',
   description:
-    'Lists audit_log entries, filterable by entity, actor, channel, client, operation, time range and state.',
+    'Lists audit_log entries, who changed what and when, filterable by entity, actor, channel, client, operation, time range and state.',
   input: inputSchema,
   output: pageOutput(auditEntryOut),
   minRole: 'admin',

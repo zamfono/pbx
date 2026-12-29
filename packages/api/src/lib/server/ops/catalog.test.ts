@@ -22,7 +22,7 @@ describe('catalogLines', () => {
     expect(registry.size).toBeGreaterThan(0);
     expect(registry.has('users.create')).toBe(true);
     expect(catalogLines()).toContain(
-      '| `users.create` | `POST /api/v1/users` | Creates a user, with an e-mail, an extension or both, and returns a setup link for one with an e-mail. | admin | no |'
+      '| `users.create` | `POST /api/v1/users` | Creates a user, such as a new employee, with an e-mail, an extension or both, and returns a setup link for one with an e-mail. | admin | no |'
     );
   });
 

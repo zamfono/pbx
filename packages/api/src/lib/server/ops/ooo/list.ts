@@ -28,7 +28,7 @@ const inputSchema = z
  */
 export const list = defineOperation({
   name: 'ooo.list',
-  description: "Lists a scope's out-of-office rules",
+  description: "Lists a scope's out-of-office (vacation, holiday) rules",
   input: inputSchema,
   output: pageOutput(oooRuleOut),
   problems: [HTTP_NOT_FOUND],

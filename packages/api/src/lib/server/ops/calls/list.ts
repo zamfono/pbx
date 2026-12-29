@@ -153,7 +153,8 @@ function matchesLive(
  */
 export const list = defineOperation({
   name: 'calls.list',
-  description: 'Lists call history, or the calls currently in progress.',
+  description:
+    'Lists call history (call log, CDRs), or the calls currently in progress (live calls).',
   input: inputSchema,
   output: pageOutput(
     z.union([callOut, liveCallOut]).meta({ id: 'CallListItem' })

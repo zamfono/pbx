@@ -28,7 +28,7 @@ const inputSchema = z
 export const createHttpRequest = defineOperation({
   name: 'httpRequests.create',
   description:
-    'Creates an HTTP request for call flows: sent while a call waits, its JSON answer readable in templates under its name, with a target for the call after it and one for a failed request.',
+    'Creates an HTTP request for call flows, such as a CRM lookup of the caller: sent while a call waits, its JSON answer readable in templates under its name, with a target for the call after it and one for a failed request.',
   input: inputSchema,
   output: httpRequestOut,
   problems: [HTTP_NOT_FOUND, HTTP_CONFLICT],

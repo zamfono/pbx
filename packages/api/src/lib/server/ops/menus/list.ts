@@ -6,7 +6,7 @@ import { menuOut, toMenuOut } from './_shared.js';
 /** `GET /menus` (§10.3 "Auto-attendant menus"): live menus, alphabetical, paginated. */
 export const listMenus = defineOperation({
   name: 'menus.list',
-  description: "Lists the tenant's live menus.",
+  description: "Lists the tenant's live auto-attendant (IVR) menus.",
   input: pageInput.strict(),
   output: pageOutput(menuOut),
   minRole: 'admin',

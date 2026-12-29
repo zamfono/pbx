@@ -26,7 +26,7 @@ export const menuInputSchema = z
 export const createMenu = defineOperation({
   name: 'menus.create',
   description:
-    'Creates an auto-attendant menu: a greeting, a DTMF-to-target map (menus.setTargets) and a fallback.',
+    'Creates an auto-attendant menu (IVR, "press 1 for …"): a greeting, a DTMF-to-target map (menus.setTargets) and a fallback.',
   input: menuInputSchema,
   output: menuOut,
   problems: [HTTP_NOT_FOUND, HTTP_CONFLICT],

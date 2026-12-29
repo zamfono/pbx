@@ -16,7 +16,7 @@ import { defineOperation } from '../types.js';
 export const list = defineOperation({
   name: 'parking.list',
   description:
-    'Lists the calls parked right now: slot, call, caller (null when withheld), parked since and by whom.',
+    'Lists the calls parked right now (call park): slot, call, caller (null when withheld), parked since and by whom.',
   input: pageInput.strict(),
   output: pageOutput(
     z

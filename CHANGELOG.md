@@ -11,6 +11,14 @@ why the specified behaviour changed; the commit history, how.
 
 ## [Unreleased]
 
+### Changed
+
+- The MCP tool list holds only the tools the signed-in user's role may use: a `user` sees about
+  50 tools instead of all 156, and an admin no owner-only ones. A tool above the user's role is
+  now unknown to them instead of answering 403.
+- MCP tool descriptions also name the everyday words for Zamfono's terms, such as IVR, hunt group,
+  vacation or API key, so assistants that look tools up by search find them.
+
 ### Fixed
 
 - A call leaves the live call view, and the "call ended" event goes out, as soon as the call

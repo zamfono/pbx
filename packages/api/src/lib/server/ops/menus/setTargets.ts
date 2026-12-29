@@ -14,7 +14,8 @@ import { liveMenu, menuTargetsSchema } from './_shared.js';
  * keeps keeps its forward target row, written in place (§11.2); a key it loses loses its row. */
 export const setMenuTargets = defineOperation({
   name: 'menus.setTargets',
-  description: "Replaces a menu's DTMF-to-target map as a whole.",
+  description:
+    "Replaces a menu's DTMF-to-target map, which key goes where, as a whole.",
   input: menuTargetsSchema,
   output: menuTargetsSchema,
   problems: [HTTP_NOT_FOUND],

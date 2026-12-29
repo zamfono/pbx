@@ -17,7 +17,7 @@ import {
 export const list = defineOperation({
   name: 'personalAccessTokens.list',
   description:
-    "Lists a user's personal access tokens, revoked and expired ones until the daily purge, paginated.",
+    "Lists a user's personal access tokens (API keys), revoked and expired ones until the daily purge, paginated.",
   input: z
     .object({
       userId: z.string(),

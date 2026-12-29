@@ -171,7 +171,7 @@ function recordCreateChanges(ctx: Context, input: Input): void {
 export const create = defineOperation({
   name: 'trunks.create',
   description:
-    'Creates a SIP trunk to a PSTN or SIP provider with its ordered host list; the first trunk also gets the catch-all outbound route.',
+    'Creates a SIP trunk to a PSTN or SIP provider (carrier) with its ordered host list; the first trunk also gets the catch-all outbound route.',
   input: inputSchema,
   output: trunkWriteOutput,
   problems: [HTTP_CONFLICT],

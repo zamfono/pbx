@@ -28,7 +28,7 @@ import { liveUser } from './_shared.js';
 export const setForwarding = defineOperation({
   name: 'users.setForwarding',
   description:
-    "Replaces a user's call-forwarding rules as a whole; a user sets their own, without new sip, webSocket or recording targets, keeping an admin's by sending its { managed: true } marker back, an admin anyone's.",
+    "Replaces a user's call-forwarding rules (always, busy, no answer, DND, offline) as a whole; a user sets their own, without new sip, webSocket or recording targets, keeping an admin's by sending its { managed: true } marker back, an admin anyone's.",
   input: forwardingSchema,
   output: forwardingSchema,
   problems: [HTTP_NOT_FOUND],

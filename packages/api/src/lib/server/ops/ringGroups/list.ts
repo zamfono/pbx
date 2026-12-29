@@ -6,7 +6,7 @@ import { ringGroupOut, toRingGroupOut } from './_shared.js';
 /** `GET /ringGroups` (§10.3 "Ring groups"): live ring groups, alphabetical, paginated. */
 export const listRingGroups = defineOperation({
   name: 'ringGroups.list',
-  description: "Lists the tenant's live ring groups.",
+  description: "Lists the tenant's live ring groups (hunt groups).",
   input: pageInput.strict(),
   output: pageOutput(ringGroupOut),
   minRole: 'admin',

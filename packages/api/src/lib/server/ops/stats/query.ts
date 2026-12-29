@@ -76,7 +76,7 @@ function groupByBucket(
 export const query = defineOperation({
   name: 'stats.query',
   description:
-    'Buckets a call metric (answerRate, ringToAnswer, avgCallLength, callVolume) over a time range.',
+    'Buckets a call metric (answerRate, ringToAnswer, avgCallLength, callVolume) over a time range, for reports and statistics.',
   input: inputSchema,
   output: z.object({
     buckets: z.array(

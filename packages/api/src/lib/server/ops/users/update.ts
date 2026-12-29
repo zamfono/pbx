@@ -105,7 +105,7 @@ async function assertInputValid(
 export const update = defineOperation({
   name: 'users.update',
   description:
-    "Updates a user's profile; admins write every field, a user only their self-service subset.",
+    "Updates a user's profile, such as name, extension or find-me (follow-me) numbers; admins write every field, a user only their self-service subset.",
   input: updateInputSchema,
   output: outputSchema,
   problems: [HTTP_NOT_FOUND, HTTP_CONFLICT],

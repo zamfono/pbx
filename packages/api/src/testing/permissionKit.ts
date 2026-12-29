@@ -3,6 +3,7 @@ import { z } from 'zod';
 
 import {
   epochSeconds,
+  HTTP_NOT_FOUND,
   HTTP_OK,
   nowIso,
   type Db,
@@ -204,8 +205,8 @@ export function restEvent(route: RouteEntry, token: string): RequestEvent {
   });
 }
 
-/** The status `token` gets calling tool `name`: the HTTP 401, a tool error's problem status, or
- *  200 for a result. */
+/** The status `token` gets calling tool `name`: the HTTP 401, 404 for a tool its list does not
+ *  hold, a tool error's problem status, or 200 for a result. */
 export async function mcpStatus(name: string, token: string): Promise<number> {
   const params = { name, arguments: TARGET_INPUT };
   const response = await handleMcpRequest(
@@ -227,8 +228,12 @@ export async function mcpStatus(name: string, token: string): Promise<number> {
     return response.status;
   }
   const body = (await response.json()) as {
+    error?: { message: string };
     result: { isError: boolean; structuredContent: { status?: number } };
   };
+  if (body.error?.message === `Tool ${name} not found`) {
+    return HTTP_NOT_FOUND;
+  }
   return body.result.isError
     ? (body.result.structuredContent.status ?? 0)
     : HTTP_OK;

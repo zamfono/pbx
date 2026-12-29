@@ -18,7 +18,7 @@ export const contactInputSchema = z.object(contactFields).strict();
 export const createContact = defineOperation({
   name: 'contacts.create',
   description:
-    'Adds a contact to the tenant-wide phone book; its numbers name inbound callers.',
+    'Adds a contact to the tenant-wide phone book (address book); its numbers name inbound callers (caller name display).',
   input: contactInputSchema,
   output: contactOut,
   minRole: 'admin',

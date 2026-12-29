@@ -57,15 +57,18 @@ const CALL_SESSION_OPERATIONS: ReadonlySet<string> = new Set([
   'calls.park'
 ]);
 
+/** Whether `actor` may run `op` at all: its role reaches the operation's, and a session token runs
+ *  only the actions on its own call. Which records it may act on is `checkScope`'s. */
+export function permitted(op: ErasedOperation, actor: Actor): boolean {
+  return (
+    (actor.callSession === undefined || CALL_SESSION_OPERATIONS.has(op.name)) &&
+    ROLE_RANK[actor.role] <= ROLE_RANK[op.minRole]
+  );
+}
+
 /** Throws 403 for an operation above `actor`'s role, and for any a session token may not run. */
 export function checkRole(op: ErasedOperation, actor: Actor): void {
-  if (
-    actor.callSession !== undefined &&
-    !CALL_SESSION_OPERATIONS.has(op.name)
-  ) {
-    throw new OpError(HTTP_FORBIDDEN, 'forbidden');
-  }
-  if (ROLE_RANK[actor.role] > ROLE_RANK[op.minRole]) {
+  if (!permitted(op, actor)) {
     throw new OpError(HTTP_FORBIDDEN, 'forbidden');
   }
 }

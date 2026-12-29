@@ -6,7 +6,8 @@ import { decisionOut, toDecisionOut } from './_shared.js';
 /** `GET /decisions` (§10.3 "Decisions"): live decisions, alphabetical, paginated. */
 export const listDecisions = defineOperation({
   name: 'decisions.list',
-  description: "Lists the tenant's live decisions.",
+  description:
+    "Lists the tenant's live decisions, its conditional call-routing rules.",
   input: pageInput.strict(),
   output: pageOutput(decisionOut),
   minRole: 'admin',

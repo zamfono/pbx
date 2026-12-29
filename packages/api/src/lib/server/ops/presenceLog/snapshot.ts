@@ -27,7 +27,8 @@ const inputSchema = z
  */
 export const snapshot = defineOperation({
   name: 'presenceLog.snapshot',
-  description: "Snapshots each user's presence state as of a past timestamp.",
+  description:
+    "Snapshots each user's presence state (available, busy, offline, DND) as of a past timestamp.",
   input: inputSchema,
   output: pageOutput(
     z

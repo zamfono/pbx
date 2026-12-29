@@ -4,10 +4,11 @@ import '../ops/index.js';
 import type { ToolAnnotations } from '@modelcontextprotocol/server';
 import { z } from 'zod';
 
-import { offered } from '../ops/gates.js';
+import { offered, permitted } from '../ops/gates.js';
 import { outputMediaTypes, publishedOutput } from '../ops/publishedOutput.js';
 import { CONFIRM_DESCRIPTION, unnamedRoot } from '../ops/publishedSchema.js';
 import { registry, type ErasedOperation } from '../ops/registry.js';
+import type { Actor } from '../ops/types.js';
 import { UPLOAD_FIELD, uploadRoute } from '../restRoutes.js';
 import { HELP_TOOL } from './guide.js';
 import { operationLink } from './links.js';
@@ -54,11 +55,11 @@ function outputSchema(op: ErasedOperation): z.ZodType {
     : unnamedRoot(publishedOutput(op));
 }
 
-/** Every registered operation plus the always-present help and secret tools, sorted by name
- *  (§10.5). */
-export function listTools(): ToolDefinition[] {
+/** Every registered operation `actor` may run plus the always-present help and secret tools,
+ *  sorted by name (§10.5): one above its role would only answer 403, so it is no tool of its. */
+export function listTools(actor: Actor): ToolDefinition[] {
   const tools = [...registry.values()]
-    .filter(op => offered(op))
+    .filter(op => offered(op) && permitted(op, actor))
     .map((op: ErasedOperation): ToolDefinition => ({
       name: op.name,
       description: op.description,

@@ -2759,7 +2759,9 @@ Its `serverInfo` is `{ name: "zamfono", title: "Zamfono", version, websiteUrl, i
 
 ### Context budget
 
-What a client loads at session start is the server `instructions` and the tool list, so both stay small. Tool descriptions are one line each.
+What a client loads at session start is the server `instructions` and the tool list, so both stay small. Tool descriptions are one line each. A description also names the everyday words an admin would search for where the tool's own name is Zamfono's term, such as IVR for a menu, hunt group for a ring group, vacation for an out-of-office rule or API key for a personal access token.
+
+*Why:* a client with many tools loads most of them on demand, by searching their names and descriptions, so a tool found only under Zamfono's own term would stay out of reach.
 
 `instructions`, returned by `server/discover`, is under 512 characters and self-contained. It says:
 
@@ -2809,6 +2811,10 @@ Tools derive from the operation registry (§10.3):
 
 Tool handlers invoke the operation itself, so RBAC and auditing behave exactly as for REST.
 
+**Per role.** `tools/list` holds only the operations the caller's role reaches (`minRole`, §5.3), beside `zamfono.help` and `zamfono.secret`: a `user` gets the user-level tools, an `admin` everything but the owner-only ones. A tool above the caller's role is unknown to it, as `system.reboot` is on a stack without `HOST_CONTROL`: a call of it is refused as a tool not found, a JSON-RPC invalid-params error, where REST answers 403. Whether the call may act on what it names is still the operation's own-scope check (§5.3).
+
+*Why:* a client loads the whole tool list into the model's context, and the tools a caller can only be refused cost context and push the list past the size clients handle well.
+
 **Coverage.** Read tools cover active calls, call history, trunk and registration status, voicemails and config inspection. Mutating tools cover the full configuration surface.
 
 **Invalid arguments.** A call's arguments are validated against the operation's own input schema before it runs. An invalid one is refused as a tool execution error in the MCP SDK's words rather than as REST's 422 problem. Its issues are bounded as a problem's `errors` are (§10.3 "Conventions"), with the count of those left out last, as `<n> more issues left out`.
@@ -2841,7 +2847,7 @@ The download acts as that user, with the role they hold at that moment (§5.3). 
 
 `audio.create` and `users.setVoicemailGreeting` take no file over MCP. The tool takes the operation's other fields and returns `{ url, expiresAt }`, an upload link.
 
-**Refusals.** The tool call is refused as the operation would be for a role below its own or for invalid fields. A `user` asking for a link to another user's upload is refused with 403 up front, as the operation's own-scope check (§5.3) refuses its run.
+**Refusals.** The tool call is refused as the operation would be for invalid fields; a role below the operation's has no such tool ("Tools" above). A `user` asking for a link to another user's upload is refused with 403 up front, as the operation's own-scope check (§5.3) refuses its run.
 
 **The link.** `url` is `https://<FQDN>/upload/<path>`, where `/api/v1/<path>` is the operation's REST endpoint. It carries the call's other fields as the query and an `access_token` parameter. The token is a JWT like a download link's ("Audio" above), with its `typ` `upload+jwt` and its `aud` that REST path, expiring five minutes after the call.
 

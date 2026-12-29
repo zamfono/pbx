@@ -118,7 +118,7 @@ async function assertCreatable(ctx: Context, input: Input): Promise<void> {
 export const create = defineOperation({
   name: 'users.create',
   description:
-    'Creates a user, with an e-mail, an extension or both, and returns a setup link for one with an e-mail.',
+    'Creates a user, such as a new employee, with an e-mail, an extension or both, and returns a setup link for one with an e-mail.',
   input: inputSchema,
   output: outputSchema,
   problems: [HTTP_CONFLICT],

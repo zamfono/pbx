@@ -15,7 +15,7 @@ import { liveUser } from './_shared.js';
  */
 export const setPresence = defineOperation({
   name: 'users.setPresence',
-  description: "Sets a user's do-not-disturb state.",
+  description: "Sets a user's do-not-disturb (DND) state.",
   input: z
     .object({
       id: z.string(),

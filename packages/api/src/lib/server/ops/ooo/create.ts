@@ -32,7 +32,7 @@ const inputSchema = z
 export const create = defineOperation({
   name: 'ooo.create',
   description:
-    "Adds an out-of-office rule to a scope: while in effect, its calls go to the rule's target, ahead of opening hours",
+    "Adds an out-of-office rule (vacation, holiday, absence) to a scope: while in effect, its calls go to the rule's target, ahead of opening hours",
   input: inputSchema,
   output: oooRuleOut,
   problems: [HTTP_NOT_FOUND],

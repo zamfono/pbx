@@ -41,7 +41,7 @@ const inputSchema = z
 export const update = defineOperation({
   name: 'system.update',
   description:
-    'Updates the stack to the latest release, or to version, if newer and non-breaking, or breaking with breaking: true once its upgrade notes were read; needs a backup run finished ok within the last hour. system.info reports the progress.',
+    'Updates (upgrades) the stack to the latest release, or to version, if newer and non-breaking, or breaking with breaking: true once its upgrade notes were read; needs a backup run finished ok within the last hour. system.info reports the progress.',
   input: inputSchema,
   output: updateStateOut,
   // The updater's own refusals keep their status; anything else, or no updates through the API, is a 503.

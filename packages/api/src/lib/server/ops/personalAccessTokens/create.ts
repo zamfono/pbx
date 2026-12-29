@@ -57,7 +57,7 @@ const outputSchema = personalAccessTokenWire.extend({
 export const create = defineOperation({
   name: 'personalAccessTokens.create',
   description:
-    'Creates a personal access token, acting as the user, for a server application; its value is returned once.',
+    'Creates a personal access token (API key), acting as the user, for a server application; its value is returned once.',
   input: inputSchema,
   output: outputSchema,
   problems: [HTTP_NOT_FOUND, HTTP_CONFLICT],

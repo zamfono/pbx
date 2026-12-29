@@ -9,7 +9,7 @@ import { deviceOut, toDevicesOut } from './_shared.js';
 /** `GET /users/{id}/devices` (§10.3): a `user` actor lists only their own devices (§5.3). */
 export const list = defineOperation({
   name: 'devices.list',
-  description: "Lists a user's live devices, paginated.",
+  description: "Lists a user's live devices (phones and apps), paginated.",
   input: z
     .object({
       userId: z.string(),

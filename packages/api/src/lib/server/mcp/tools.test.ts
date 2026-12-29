@@ -1,7 +1,59 @@
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 
-import { publishedTools } from '#testing/mcp/testKit.js';
+import { epochSeconds, type UserRole } from '@zamfono/shared';
+import { seedUser } from '@zamfono/shared/testDb.js';
+
+import { signAccessToken } from '#lib/server/auth/jwt.js';
+import { registry } from '#lib/server/ops/registry.js';
+import {
+  CLIENT_ID,
+  currentHeaders,
+  currentMeta,
+  JWT_SECRET,
+  mcpRequest,
+  ORIGIN,
+  publishedTools,
+  rpc,
+  seededDeps
+} from '#testing/mcp/testKit.js';
+import { seedSession } from '#testing/testDb.js';
+
+/** A request of `method` with `params` by a signed-in user of `role`, and its answer. */
+async function rpcAs(
+  role: UserRole,
+  method: string,
+  params: Record<string, unknown> = {}
+): Promise<Awaited<ReturnType<typeof rpc>>> {
+  const deps = await seededDeps();
+  await seedUser(deps.db, { id: role, role, passwordHash: 'x' });
+  await seedSession(deps.db, role, CLIENT_ID, `session-${role}`);
+  const token = await signAccessToken(
+    JWT_SECRET,
+    { sub: role, role, cid: CLIENT_ID, sid: `session-${role}` },
+    epochSeconds(Date.now()),
+    ORIGIN
+  );
+  return rpc(
+    deps,
+    mcpRequest(
+      {
+        jsonrpc: '2.0',
+        id: 1,
+        method,
+        params: { ...params, _meta: currentMeta() }
+      },
+      currentHeaders(method, params),
+      token
+    )
+  );
+}
+
+/** The tool names `tools/list` publishes to a signed-in user of `role`. */
+async function toolNamesFor(role: UserRole): Promise<string[]> {
+  const body = await rpcAs(role, 'tools/list');
+  return (body.result?.tools as { name: string }[]).map(tool => tool.name);
+}
 
 describe('tools/list', () => {
   it("lets a destructive tool's input carry `confirm: true`, the fallback's second call (§10.5)", async () => {
@@ -94,5 +146,30 @@ describe('tools/list', () => {
     const names = (await publishedTools()).map(tool => tool.name);
     expect(names).toContain('zamfono.help');
     expect([...names].sort()).toEqual(names);
+  });
+
+  it('publishes only the tools the caller may run, by its role, beside help and secret (§10.5)', async () => {
+    const user = await toolNamesFor('user');
+    expect(user).toEqual(
+      expect.arrayContaining(['calls.list', 'zamfono.help', 'zamfono.secret'])
+    );
+    for (const name of user) {
+      expect(registry.get(name)?.minRole ?? 'user').toBe('user');
+    }
+    const admin = await toolNamesFor('admin');
+    expect(admin).toContain('users.create');
+    expect(admin).not.toContain('users.erase');
+    const owner = (await publishedTools()).map(tool => tool.name);
+    expect(owner).toContain('users.erase');
+    expect(user.length).toBeLessThan(admin.length);
+    expect(admin.length).toBeLessThan(owner.length);
+  });
+
+  it("refuses a tool above the caller's role as unknown, one its list does not hold (§10.5)", async () => {
+    const body = await rpcAs('user', 'tools/call', {
+      name: 'users.create',
+      arguments: { name: 'X' }
+    });
+    expect(body.error?.message).toContain('users.create not found');
   });
 });

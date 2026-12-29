@@ -17,7 +17,7 @@ import { liveUser } from './_shared.js';
 export const getForwarding = defineOperation({
   name: 'users.getForwarding',
   description:
-    "Reads a user's call-forwarding rules in the shape users.setForwarding takes; a user reads their own, an admin anyone's.",
+    "Reads a user's call-forwarding rules (always, busy, no answer, DND, offline) in the shape users.setForwarding takes; a user reads their own, an admin anyone's.",
   input: z.object({ id: z.string() }).strict(),
   output: forwardingSchema,
   problems: [HTTP_NOT_FOUND],

@@ -94,7 +94,7 @@ async function replaceIntervals(
 export const set = defineOperation({
   name: 'hours.set',
   description:
-    "Replaces a scope's weekly opening-hours schedule and the target its calls go to while closed",
+    "Replaces a scope's weekly opening-hours (business hours) schedule and the target its calls go to while closed (night service)",
   input: inputSchema,
   output: hoursWire,
   problems: [HTTP_NOT_FOUND],
