@@ -1,0 +1,61 @@
+# Housekeeping of ghcr.io: deletes the untagged versions of the stack's six images that no tag
+# reaches (prune-untagged.sh), such as the digests ci.yaml's `push` pushed for a main run that
+# never published, and the platform images a pruned sha- tag left behind. Untagged is not unused
+# there: a tag's own platform images and whatever refers to them are untagged too, and stay.
+#
+# A version younger than 30 days stays whatever reaches it: a main run's failed jobs can be re-run
+# for 30 days after it started, and `publish` then tags the digests `push` pushed in the first
+# attempt, which a re-run of the failed jobs does not repeat.
+#
+# Scheduled runs only list what they would delete until DELETE_ON_SCHEDULE is set to true; a run by
+# hand deletes with `-f delete=true`.
+name: ghcr-prune
+
+on:
+  schedule:
+    - cron: '23 3 * * 1'
+  workflow_dispatch:
+    inputs:
+      delete:
+        description: Delete the versions, not only list them
+        type: boolean
+        default: false
+
+permissions: {}
+
+env:
+  DELETE_ON_SCHEDULE: false
+
+jobs:
+  prune:
+    name: Prune untagged, unreached images
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      # A 403 on the DELETE means GITHUB_TOKEN lacks delete rights on the package: each package's
+      # "Manage Actions access" must give the zamfono/pbx repository the Admin role.
+      packages: write
+    steps:
+      # docker-bake.hcl names the six images, and the script reads them from it.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            docker-bake.hcl
+            .github/scripts
+      - name: Install crane
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/install-crane.sh
+      - name: Delete, or list, the untagged versions no tag reaches
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ORG: zamfono
+          KEEP_DAYS: 30
+          # 0 deletes, 1 only lists.
+          DRY_RUN: ${{ ((github.event_name == 'schedule' && env.DELETE_ON_SCHEDULE == 'true') || inputs.delete) && '0' || '1' }}
+        run: |
+          # The image names are one argument each on purpose.
+          # shellcheck disable=SC2046
+          bash .github/scripts/prune-untagged.sh $(bash .github/scripts/stack-images.sh)

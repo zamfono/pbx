@@ -2,7 +2,7 @@
 # Installs crane from go-containerregistry's own release, checked against the digest pinned here
 # (the release's checksums.txt), puts it on the job's PATH and logs it in to ghcr.io with
 # GITHUB_TOKEN as GITHUB_ACTOR. Run on an x86_64 runner by the jobs that write to ghcr.io by
-# digest: ci.yaml's `push` and release.yaml's `promote`.
+# digest: ci.yaml's `push`, release.yaml's `promote` and ghcr-prune.yaml's `prune`.
 set -euo pipefail
 
 CRANE_VERSION=v0.22.1
