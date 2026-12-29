@@ -11,6 +11,8 @@ why the specified behaviour changed; the commit history, how.
 
 ## [Unreleased]
 
+## [0.11.8] - 2026-12-29
+
 ### Changed
 
 - The MCP tool list holds only the tools the signed-in user's role may use: a `user` sees about
@@ -1575,7 +1577,8 @@ The first 0.2 release; its `v0.2.0` tag was never published.
 
 The first tagged version, before any deployment.
 
-[Unreleased]: https://github.com/zamfono/pbx/compare/v0.11.7...HEAD
+[Unreleased]: https://github.com/zamfono/pbx/compare/v0.11.8...HEAD
+[0.11.8]: https://github.com/zamfono/pbx/compare/v0.11.7...v0.11.8
 [0.11.7]: https://github.com/zamfono/pbx/compare/v0.11.6...v0.11.7
 [0.11.6]: https://github.com/zamfono/pbx/compare/v0.11.5...v0.11.6
 [0.11.5]: https://github.com/zamfono/pbx/compare/v0.11.4...v0.11.5
