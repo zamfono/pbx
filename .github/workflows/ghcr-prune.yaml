@@ -7,8 +7,8 @@
 # for 30 days after it started, and `publish` then tags the digests `push` pushed in the first
 # attempt, which a re-run of the failed jobs does not repeat.
 #
-# Scheduled runs only list what they would delete until DELETE_ON_SCHEDULE is set to true; a run by
-# hand deletes with `-f delete=true`.
+# Scheduled runs delete; a run by hand only lists what it would delete, unless given
+# `-f delete=true`.
 name: ghcr-prune
 
 on:
@@ -22,9 +22,6 @@ on:
         default: false
 
 permissions: {}
-
-env:
-  DELETE_ON_SCHEDULE: false
 
 jobs:
   prune:
@@ -54,7 +51,7 @@ jobs:
           ORG: zamfono
           KEEP_DAYS: 30
           # 0 deletes, 1 only lists.
-          DRY_RUN: ${{ ((github.event_name == 'schedule' && env.DELETE_ON_SCHEDULE == 'true') || inputs.delete) && '0' || '1' }}
+          DRY_RUN: ${{ (github.event_name == 'schedule' || inputs.delete) && '0' || '1' }}
         run: |
           # The image names are one argument each on purpose.
           # shellcheck disable=SC2046
