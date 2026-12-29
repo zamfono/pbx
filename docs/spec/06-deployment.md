@@ -262,6 +262,12 @@ Each tag is one image for `linux/amd64` and `linux/arm64`, both built and tested
 
 A release is therefore byte-identical to the edge build it came from. The `vX.Y.Z` tag also removes the `sha-` images of the commits that release contains. `latest` only ever names a release.
 
+**Untagged images.** A `main` build reaches the registry before its tests end: CI pushes both platforms by digest, untagged, while the tests run, and only once every test has passed are `edge` and `sha-<short commit>` put on those digests. A build whose tests fail therefore leaves untagged images that no tag names.
+
+A weekly job deletes the untagged versions that no tag reaches. Untagged is not unused here: a tag's per-platform images, and whatever refers to a tagged image such as an attestation, are untagged versions themselves, and they stay. So does every unreached version younger than 30 days.
+
+*Why:* a run's failed jobs can be re-run for 30 days after it started. A re-run repeats only the failed jobs, not the push that succeeded, so the tagging step then names the digests of the first attempt, which must still exist.
+
 Every image carries the full commit it was built from as the label `org.opencontainers.image.revision`. The `api` and `core` images also carry it as the environment variable `ZAMFONO_REVISION`. A release keeps it, since it adds tags and rebuilds nothing.
 
 #### Release bundle
