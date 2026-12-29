@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # §10.1 step 7 "Decisions": the decision took its case for the caller and sent the call to the
 # group's mailbox without the phone being offered it; the routing trace names the decision and the
-# case taken (its first, 0) before the mailbox's own lines. Unlike `inbound-ooo`, whose rule fires
-# inside the group, the call never reaches the group itself, so it carries no group context
-# (`ringGroupId` null): `_unavailable-check.sh`, which expects one, does not fit.
+# case taken (its first, 0) before the mailbox's own lines. Unlike `inbound-ooo-announcement`,
+# whose rule fires inside the group, the call never reaches the group itself, so it carries no
+# group context (`ringGroupId` null): `_unavailable-check.sh`, which expects one, does not fit.
 set -euo pipefail
 
 api_base=$1
@@ -42,8 +42,10 @@ if not call["endedAt"]:
     problems.append("the call was never closed")
 elif (at(call["endedAt"]) - at(call["startedAt"])).total_seconds() > 25:
     problems.append("the call took longer than 25 s, as if the group had rung")
-if not any(v["mailboxRingGroupId"] == group for v in voicemails["items"]):
-    problems.append("the group mailbox holds no message")
+# A message this call left: the shared group mailbox keeps those of every earlier scenario.
+if not any(v["mailboxRingGroupId"] == group and v["createdAt"] >= call["startedAt"]
+           and v["caller"] == call["fromUri"] for v in voicemails["items"]):
+    problems.append("the call left no message in the group mailbox")
 events = [e.get("event") for e in trace(call)]
 taken = [e for e in trace(call) if e.get("event") == "decision"]
 if [(e.get("decisionId"), e.get("decisionCase")) for e in taken] != [(decision_id, 0)]:

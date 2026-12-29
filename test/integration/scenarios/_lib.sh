@@ -233,6 +233,29 @@ newer_call() {
   id=$(newest_call_id) && [ "$id" != "$1" ]
 }
 
+# Waits up to `$3` seconds for a call to `$2` newer than call `$1` (`newest_call_id`) to reach the
+# history, and prints its id: one call of a scenario that places several.
+await_call_to() {
+  local id
+  poll "$3" 1 call_to "$1" "$2" \
+    || { echo "no call to $2 newer than $1 reached the history within $3 s" >&2; return 1; }
+  printf '%s\n' "$id"
+}
+
+# Whether a call to `$2` newer than call `$1` is in the history, its id left in `id`.
+call_to() {
+  id=$(api GET /calls | python3 -c '
+import json, sys
+before, to = sys.argv[1:3]
+for call in json.load(sys.stdin)["items"]:
+    if call["id"] == before:
+        break
+    if call["toUri"] == to:
+        print(call["id"])
+        break
+' "$1" "$2") && [ -n "$id" ]
+}
+
 # Waits up to 30 s for a call in progress in state `$1` (`ringing`, or `up` once answered and
 # bridged) and prints its id: call `$2` itself, else one a ring group routed; with `$3`, only one
 # that user's phone rings or is in. The call a scenario's background API action acts on, as a

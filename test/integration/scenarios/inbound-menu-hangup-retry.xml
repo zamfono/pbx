@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <!--
   §10.1 step 6: an inbound call to a DID whose target is a menu with three attempts. The menu
-  answers and plays its 10 s greeting; 3 s in, with attempts left, the caller hangs up. Nothing
+  answers and plays its 5 s greeting; 3 s in, with attempts left, the caller hangs up. Nothing
   may follow: no replay on the channel that is gone, and no fallback ringing anyone.
 -->
 <scenario name="inbound menu hangup retry">

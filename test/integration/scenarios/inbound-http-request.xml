@@ -2,7 +2,7 @@
 <!--
   §10.1 step 7 "HTTP requests": DID +15551095 sends an HTTP request whose answer a decision behind
   it routes on, to the group's mailbox for the tier the receiver answers. The trunk side is
-  answered by the mailbox and waits for the stack's own hangup, as in `inbound-ooo`.
+  answered by the mailbox and waits for the stack's own hangup, as in `inbound-ooo-announcement`.
 -->
 <scenario name="inbound http request">
   <send retrans="500">

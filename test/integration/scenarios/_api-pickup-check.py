@@ -5,11 +5,12 @@ pickup is recorded with its actor, and the ring it started on the picker's own p
 into this call's trace, each line a `pickupRing` whose `step` names what happened, so a pickup
 that failed is explained where it was asked for.
 
-Usage: _api-pickup-check.py <picker-id> <outcome>
+Usage: _api-pickup-check.py <picker-id> <outcome> <GET /voicemails>
 
 `outcome` is `answered` (the picker's phone answered and took the call: the row names the picker
-as its answerer), `unanswered` (it rang out: the call went on to the group's mailbox, and the
-trace says the pickup went unanswered) or `declined` (it refused at once: the call rang on and
+as its answerer), `unanswered` (it rang out: the call went on to the group's mailbox, where the
+caller's silence let the mailbox's own 5 s silence stop end the message it left, §10.2
+"Voicemail", and the trace says the pickup went unanswered) or `declined` (it refused at once: the call rang on and
 went to the group's mailbox the same way, and the trace also says the picker's phone declined).
 """
 
@@ -18,7 +19,7 @@ import sys
 
 from _call_trace import trace
 
-picker, outcome = sys.argv[1:3]
+picker, outcome, voicemails = sys.argv[1], sys.argv[2], json.loads(sys.argv[3])["items"]
 call = json.load(sys.stdin)
 lines = trace(call)
 
@@ -55,6 +56,10 @@ else:
         problems.append("the call ended %s, not in the group mailbox" % call["status"])
     if call["answeredByUserId"] == picker:
         problems.append("the call names the picker as its answerer")
+    # A message this call left: the shared group's mailbox keeps every earlier scenario's.
+    if not any(v["mailboxRingGroupId"] == call["ringGroupId"] and v["createdAt"] >= call["startedAt"]
+               and v["caller"] == call["fromUri"] for v in voicemails):
+        problems.append("the call left no message in the group mailbox")
     if not having("pickup", userId=picker, result="unanswered"):
         problems.append("the trace does not say the pickup went unanswered")
 

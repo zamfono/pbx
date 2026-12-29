@@ -87,8 +87,9 @@
     ]]>
   </send>
 
-  <!-- The caller's call arrives and ends while this one is up. -->
-  <pause milliseconds="25000" />
+  <!-- The caller's call arrives while this one is up, within a second or two of its answer, and is
+       sent to the mailbox at once; 15 s leaves it ample time to find the member busy. -->
+  <pause milliseconds="15000" />
 
   <send retrans="500">
     <![CDATA[

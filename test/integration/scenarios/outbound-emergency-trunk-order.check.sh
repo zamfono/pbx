@@ -6,7 +6,10 @@
 # caller's own number, shown, and `ci-trunk`, emergency too and the catch-all route's trunk, got
 # the control call's INVITE alone. The history agrees: the control call's one attempt answered
 # on `ci-trunk`; the emergency call's routing trace has one line per attempt, 503 on the first
-# trunk, then the answer on the third, and nothing else.
+# trunk, then the answer on the third, and nothing else. At level `sip` (§7), the control call's
+# log holds the device's leg, its INVITE in, the 401 and the 200 out and its BYE in, and the trunk
+# leg, the INVITE out, the trunk's 200 in and the BYE out. A call at that level closes a few
+# seconds after it ends, so each call is waited for by its number.
 set -euo pipefail
 
 api_base=$1
@@ -28,9 +31,12 @@ python3 "$(dirname "$0")/_emergency-check.py" \
   "$traces/1.log" "$traces/2.log" "$traces/3.log" "$traces/4.log" "$CONTROL"
 
 read -r refuse_id _ answer_id ci_id < "$(state_file emergency-order)"
-calls=$(api GET /calls)
-emergency=$(api GET "/calls/$(printf '%s' "$calls" | jsonfield items.0.id)")
-control=$(api GET "/calls/$(printf '%s' "$calls" | jsonfield items.1.id)")
+bash "$(dirname "$0")/_sip-log-check.sh" "$1" "$2" outbound-emergency-trunk-order "$CONTROL" \
+  'in ^INVITE ' 'out ^SIP/2\.0 401 ' 'out ^SIP/2\.0 200 ' 'in ^BYE ' \
+  'out ^INVITE ' 'in ^SIP/2\.0 200 ' 'out ^BYE '
+before=$(cat "$(state_file outbound-emergency-trunk-order-before)")
+emergency=$(api GET "/calls/$(await_call_to "$before" 112 20)")
+control=$(api GET "/calls/$(await_call_to "$before" "$CONTROL" 20)")
 PYTHONPATH="$(dirname "$0")" python3 -c '
 import json, sys
 from _call_trace import trace

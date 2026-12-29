@@ -3,7 +3,8 @@
 # from 101 to the number, answered over the trunk, with the actor and its CLIR in the trace; and
 # the one INVITE the trunk side received is the `both` layout of a withheld call, as `#31#` gives
 # it: `From: "Anonymous" <sip:anonymous@anonymous.invalid>`, the presented number `+15551000` in
-# P-Asserted-Identity, `Privacy: id`.
+# P-Asserted-Identity, `Privacy: id`. At level `qos` (the setup) both legs have a `call_qos` row,
+# and since both sides spoke, each measured its jitter and loss (`_qos-check.sh`).
 set -euo pipefail
 
 api_base=$1
@@ -47,3 +48,4 @@ if problems:
     sys.exit("the withheld click-to-dial: " + "; ".join(problems))
 print("   withheld: From %s PAI %s" % (values("from"), values("p-asserted-identity")))
 '
+bash "$here/_qos-check.sh" "$1" "$2" measured

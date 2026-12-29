@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <!--
-  §7 level `sip`, an answered call: the tenant's level is `sip` (`_sip-log-setup.sh`), and the
-  call is `inbound-ring-group-answer`'s, over the trunk to the ring group, answered by the phone
-  and ended by the trunk side, so its log must hold both legs' SIP messages in both directions.
+  §8: an inbound call over the trunk reaches a ring group and is answered. The scenario plays the
+  trunk: it offers the call to Asterisk's `from-trunk` context and expects the ring group's member
+  to be reached, then answers and hangs up. §7 level `sip`: the tenant's level is `sip`
+  (`_sip-log-setup.sh`), so the call's log must hold both legs' SIP messages in both directions.
   The trunk speaks for longer than Asterisk's 5 s RTCP interval, so Asterisk sends RTCP reports on
   both legs and mirrors them over HEP, and the log must hold none of them.
 -->

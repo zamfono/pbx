@@ -32,8 +32,10 @@ if [(r["method"], r["url"]) for r in requests] != [("GET", "/lookup?caller=%2B15
     problems.append("the receiver got %s" % json.dumps([(r["method"], r["url"]) for r in requests]))
 if call["toUri"] != "+15551095" or call["status"] != "voicemail":
     problems.append("the call to %s ended %s, not in the mailbox" % (call["toUri"], call["status"]))
-if not any(v["mailboxRingGroupId"] == group for v in voicemails["items"]):
-    problems.append("the group mailbox holds no message")
+# A message this call left: the shared group mailbox keeps those of every earlier scenario.
+if not any(v["mailboxRingGroupId"] == group and v["createdAt"] >= call["startedAt"]
+           and v["caller"] == call["fromUri"] for v in voicemails["items"]):
+    problems.append("the call left no message in the group mailbox")
 lines = trace(call)
 sent = [e for e in lines if e.get("event") == "httpRequest"]
 taken = [e for e in lines if e.get("event") == "decision"]

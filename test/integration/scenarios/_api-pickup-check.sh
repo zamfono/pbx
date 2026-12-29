@@ -15,5 +15,6 @@ here=$(dirname "$0")
 
 accepted=$(bash "$here/_api-control-check.sh" 1)
 read -r call_id <<<"$accepted"
-await_ended_call "$call_id" 15 \
-  | python3 "$here/_api-pickup-check.py" "$(colleague_id colleague)" "$outcome"
+call=$(await_ended_call "$call_id" 15)
+printf '%s' "$call" | python3 "$here/_api-pickup-check.py" "$(colleague_id colleague)" "$outcome" \
+  "$(api GET /voicemails)"

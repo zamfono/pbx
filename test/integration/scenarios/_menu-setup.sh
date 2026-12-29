@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The menu the two menu-hangup scenarios call into (§10.1 step 6): a 10 s greeting, a 2 s
+# The menu the two menu-hangup scenarios call into (§10.1 step 6): a 5 s greeting, a 2 s
 # timeout, `$5` attempts, and a fallback that rings 101, so a menu that went on after its caller
 # left would offer the phone a call. DID `$4` points at it. Records the menu and DID ids under
 # the state file `$3` names.
@@ -15,7 +15,7 @@ max_attempts=$5
 # shellcheck source=_lib.sh
 . "$(dirname "$0")/_lib.sh"
 
-GREETING_S=10
+GREETING_S=5
 
 # One greeting for both scenarios, uploaded the first time.
 audio_id=$(api GET /audio | python3 -c "

@@ -45,8 +45,10 @@ if not call["endedAt"]:
     problems.append("the call was never closed")
 elif (at(call["endedAt"]) - at(call["startedAt"])).total_seconds() > max_seconds:
     problems.append(f"the call took longer than {max_seconds:.0f} s, as if the group had rung")
-if not any(v["mailboxRingGroupId"] == group for v in voicemails["items"]):
-    problems.append("the group mailbox holds no message")
+# A message this call left: the shared group mailbox keeps those of every earlier scenario.
+if not any(v["mailboxRingGroupId"] == group and v["createdAt"] >= call["startedAt"]
+           and v["caller"] == call["fromUri"] for v in voicemails["items"]):
+    problems.append("the call left no message in the group mailbox")
 if problems:
     sys.exit("; ".join(problems) + ": " + json.dumps(call))
 ' "$group_id" "$max_seconds" "$voicemails"

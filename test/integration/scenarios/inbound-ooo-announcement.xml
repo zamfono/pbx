@@ -2,7 +2,7 @@
 <!--
   §10.1 step 7 "Announcement and hangup": the ring group's out-of-office rule sends the call to
   the group's mailbox with an announcement first. The trunk side is answered by the announcement,
-  hears the mailbox after it and waits for the stack's own hangup, as in `inbound-ooo`.
+  hears the mailbox after it and waits for the stack's own hangup, as in the unanswered path.
 -->
 <scenario name="inbound ooo announcement">
   <send retrans="500">

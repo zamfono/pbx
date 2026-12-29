@@ -1,3 +1,0 @@
-# shellcheck shell=bash disable=SC2034
-# Where the sides of `inbound-ring-group-voicemail` differ from run-scenarios.sh's defaults.
-UAS=ring-no-answer

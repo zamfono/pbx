@@ -6,8 +6,9 @@
 # `outbound-fallthrough` uses for its own first route), a final response that falls through
 # (§9.4 "Route fallthrough"); with no further matching route, the call ends exhausted, "the last
 # attempt's outcome". A scratch verbose log channel (the technique `inbound-hold` uses) lets the
-# check read which file Asterisk played, in which channel language. The language in place before
-# is kept for the teardown to put back.
+# check read which file Asterisk played, in which channel language. The tenant's level is `sip`
+# too (§7, `_sip-log-setup.sh`), so the refused trunk leg's dialog must reach the call's log. The
+# language in place before is kept for the teardown to put back.
 set -euo pipefail
 
 api_base=$1
@@ -20,3 +21,4 @@ previous=$(api GET /settings | jsonfield language)
 api PATCH /settings '{"language":"es"}' >/dev/null
 printf '%s\n' "$previous" > "$(state_file routes-exhausted-language)"
 asterisk_cli 'logger add channel ci-announce verbose(3)' >/dev/null
+bash "$(dirname "$0")/_sip-log-setup.sh" "$1" "$2" outbound-routes-exhausted

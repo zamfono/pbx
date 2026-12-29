@@ -9,7 +9,8 @@
 #   4  ci-trunk      emergency, the harness's own trunk and the catch-all route's
 #
 # All four answer their qualify, so none is `unreachable`. The trunk order and `ci-trunk` as they
-# were before are kept for the teardown to put back and compare against.
+# were before are kept for the teardown to put back and compare against. The tenant's level is
+# `sip` (§7, `_sip-log-setup.sh`), so the control call's log must hold both of its legs.
 set -euo pipefail
 
 api_base=$1
@@ -20,6 +21,7 @@ compose=$3
 
 STATUS_ATTEMPTS=30
 
+bash "$(dirname "$0")/_sip-log-setup.sh" "$1" "$2" outbound-emergency-trunk-order
 dc exec -T sipp-provider sh -c 'rm -f /tmp/emergency-*.log'
 for side in 1:5061:refuse-503 2:5062:answer-outbound 3:5063:answer-outbound; do
   IFS=: read -r n port uas <<<"$side"
