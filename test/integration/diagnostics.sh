@@ -44,6 +44,9 @@ dump_diagnostics() {
     return
   fi
   diag_compose ps -a > "$dir/ps.txt" 2>&1
+  # The host's listeners, with their processes where sudo allows it: what holds a port the stack
+  # could not bind.
+  { sudo -n ss -ltnup 2>/dev/null || ss -ltnu; } > "$dir/listeners.txt" 2>&1
   local service
   for service in migrate core asterisk api proxy sipp sipp-phone sipp-provider sipp-outside voice-bot \
     devices; do

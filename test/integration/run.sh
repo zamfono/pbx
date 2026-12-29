@@ -62,6 +62,9 @@ SCENARIOS_DIR="$here/scenarios"
 export $("$repo/scripts/image-env.sh")
 # cert-sync.sh's own Caddyfile (§6.4): an absolute path, for the same reason SCENARIOS_DIR is one.
 CERT_SYNC_CADDYFILE="$here/Caddyfile.local-ca"
+# The run's own overlay of compose.ports.yaml (steps.sh's `write_ports_overlay`), in the stack
+# directory.
+PORTS_OVERLAY=compose.ports-ci.yaml
 # The group of the stack directory's .update, which api reads in (compose.test.yaml): whoever
 # runs the suite owns the directory.
 STACK_GID=$(id -g)
@@ -79,14 +82,14 @@ METRICS_TOKEN=ci-metrics-token
 
 # The stack runs from directory `$1` (test/stack.sh), as the Compose project of its name, which
 # `compose` drives as one string (test/api.sh's `dc`). Its files are an operator's, compose.yaml
-# and the compose.override.yaml link setup.sh makes for the mode, plus compose.test.yaml; Compose
-# reads the first two by itself only when no `-f` is given, so the test overlay's `-f` names them
-# too. The run's state lives there too: REUSE's (reuse.sh's `save_state`) and the scenarios' (`STATE_DIR`,
+# and the compose.override.yaml link setup.sh makes for the mode, plus the run's own 443 overlay
+# (steps.sh's `write_ports_overlay`) and compose.test.yaml; Compose reads the first two by itself
+# only when no `-f` is given, so the test overlays' `-f` names them too. The run's state lives there too: REUSE's (reuse.sh's `save_state`) and the scenarios' (`STATE_DIR`,
 # scenarios/_lib.sh's `state_file`).
 use_run_dir() {
   run_dir=$1
   compose_args=(-p "$(stack_project "$run_dir")" -f "$run_dir/compose.yaml"
-    -f "$run_dir/compose.override.yaml" -f "$here/compose.test.yaml")
+    -f "$run_dir/compose.override.yaml" -f "$run_dir/$PORTS_OVERLAY" -f "$here/compose.test.yaml")
   compose="$COMPOSE ${compose_args[*]}"
   STATE_FILE=$run_dir/integration-state
   STATE_DIR=$run_dir/state

@@ -32,6 +32,7 @@ bring_up_stack() {
   # shellcheck source=../../deploy/setup/envfile.sh
   (. "$repo/deploy/setup/envfile.sh" && set_env_line "$run_dir/.env" METRICS_TOKEN "$METRICS_TOKEN") \
     || fail 'could not set METRICS_TOKEN in .env'
+  write_ports_overlay
 
   if [ -n "${UPGRADE_FROM:-}" ]; then
     upgrade_from_release
@@ -44,6 +45,24 @@ bring_up_stack() {
   echo '== §6.3 Runtimes: migrate ran to completion before api started =='
   stack_assert_migrated
   await_certificate_synced
+}
+
+# On some GitHub runners the runner agent listens on 127.0.0.2:443 (/opt/hca/outbound-proxy,
+# actions/runner-images#15496), and a listener on one address keeps Docker and rootful Podman alike
+# from binding the wildcard 443 compose.ports.yaml publishes, so the stack never came up. The run
+# therefore publishes 443 on 127.0.0.1 alone, the one address the harness reaches it on (`resolve`
+# in `caddy_client`), and every other port as the ports file has it: the overlay is that file's own
+# list, read through Compose, with `host_ip` set on 443, so it cannot drift from what operators run.
+write_ports_overlay() {
+  local ports=''
+  # shellcheck disable=SC2086 # `COMPOSE` is split into its words by design
+  ports=$($COMPOSE -f "$run_dir/compose.yaml" -f "$run_dir/compose.override.yaml" config \
+    --format json | jq -c '.services.netns.ports
+      | map(if .published == "443" then . + {host_ip: "127.0.0.1"} else . end)') || true
+  if [[ $ports != '['*'"host_ip":"127.0.0.1"'* ]]; then
+    fail "could not read netns's ports, 443 among them, from compose.ports.yaml: ${ports:-nothing}"
+  fi
+  printf 'services:\n  netns:\n    ports: !override %s\n' "$ports" >"$run_dir/$PORTS_OVERLAY"
 }
 
 # §6.3 Runtimes' own two ordering assertions (runtime-asserts.sh); selectable as `runtime-asserts`.
