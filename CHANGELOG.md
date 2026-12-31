@@ -11,18 +11,27 @@ why the specified behaviour changed; the commit history, how.
 
 ## [Unreleased]
 
+## [0.11.10] - 2026-12-31
+
 ### Changed
 
 - `api` and `core` take the current releases of their dependencies, among them nodemailer 11.1.0,
-  @modelcontextprotocol/server 2.6.0, @sveltejs/kit 3.7.0, svelte 5.63.0, kysely 0.29.10 and
-  ws 8.23.4, past ws's advisories GHSA-8862-65x6-997w (denial of service through decompression
-  that goes on after the payload limit) and GHSA-25qv-j4h4-x525 (denial of service through frame
-  parsing that blocks the event loop).
+  @modelcontextprotocol/server 2.6.0, @sveltejs/kit 3.7.0, svelte 5.63.0 and kysely 0.29.10.
+- An MCP request the SDK itself refuses as invalid, such as a prompt's arguments that are not
+  strings, now lists at most ten issues per argument list and at most 8,192 characters of them.
+
+### Fixed
+
 - An owner who sets the sender address (`mailFrom`) to anything but a plain address, such as
   `no-reply@example.com`, gets 422 instead of a saved sender that every mail then fails on. A
   display name belongs in the company name, which mails already show as the sender's name.
-- An MCP request the SDK itself refuses as invalid, such as a prompt's arguments that are not
-  strings, now lists at most ten issues per argument list and at most 8,192 characters of them.
+
+### Security
+
+- `api` and `core` take ws 8.23.4, past its advisories GHSA-8862-65x6-997w (denial of service
+  through decompression that goes on after the payload limit) and GHSA-25qv-j4h4-x525 (denial of
+  service through frame parsing that blocks the event loop). Anyone who could open `api`'s
+  `/events` WebSocket could reach the second before signing in.
 
 ## [0.11.9] - 2026-12-29
 
@@ -1598,7 +1607,8 @@ The first 0.2 release; its `v0.2.0` tag was never published.
 
 The first tagged version, before any deployment.
 
-[Unreleased]: https://github.com/zamfono/pbx/compare/v0.11.9...HEAD
+[Unreleased]: https://github.com/zamfono/pbx/compare/v0.11.10...HEAD
+[0.11.10]: https://github.com/zamfono/pbx/compare/v0.11.9...v0.11.10
 [0.11.9]: https://github.com/zamfono/pbx/compare/v0.11.8...v0.11.9
 [0.11.8]: https://github.com/zamfono/pbx/compare/v0.11.7...v0.11.8
 [0.11.7]: https://github.com/zamfono/pbx/compare/v0.11.6...v0.11.7
