@@ -1036,7 +1036,7 @@ The mails `api` sends itself:
 
 #### Sender
 
-The sender is `settings.mail_from`, with `settings.company_name` as display name. It is seeded at first boot from `MAIL_FROM` in `.env` (§6.3) and editable by owners afterwards like the relay itself. It is NULL while no relay is configured.
+The sender is `settings.mail_from`, with `settings.company_name` as display name. It is seeded at first boot from `MAIL_FROM` in `.env` (§6.3) and editable by owners afterwards like the relay itself. It is NULL while no relay is configured. Like `MAIL_FROM`, it is a plain address, such as `no-reply@example.com`: `PATCH /settings` refuses any other value with 422, a display name included.
 
 The operator seeds an address the relay is authorized to send for, such as `no-reply@<operator-domain>`, since a small company's own domain rarely authorizes the relay under SPF, DKIM and DMARC. An owner who changes it to the company's domain must have that authorization in place.
 

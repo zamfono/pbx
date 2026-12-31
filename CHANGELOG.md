@@ -18,6 +18,9 @@ why the specified behaviour changed; the commit history, how.
   ws 8.23.4, past ws's advisories GHSA-8862-65x6-997w (denial of service through decompression
   that goes on after the payload limit) and GHSA-25qv-j4h4-x525 (denial of service through frame
   parsing that blocks the event loop).
+- An owner who sets the sender address (`mailFrom`) to anything but a plain address, such as
+  `no-reply@example.com`, gets 422 instead of a saved sender that every mail then fails on. A
+  display name belongs in the company name, which mails already show as the sender's name.
 - An MCP request the SDK itself refuses as invalid, such as a prompt's arguments that are not
   strings, now lists at most ten issues per argument list and at most 8,192 characters of them.
 

@@ -33,10 +33,10 @@ export const mailInputFields = {
       'The mail relay password; write-only, read as smtpPasswordSet; null clears it. Owner-only.'
     ),
   mailFrom: z
-    .string()
+    .email()
     .nullish()
     .describe(
-      'Sender address of every mail; the relay must be allowed to send for its domain; null: no mail. Owner-only.'
+      'Sender address of every mail, a plain address such as no-reply@example.com; the relay must be allowed to send for its domain; null: no mail. Owner-only.'
     ),
   smtpCheckIntervalS: z
     .number()

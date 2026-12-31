@@ -151,6 +151,29 @@ describe('settings', () => {
     expect((await loadSettings(db)).ssoIssuer).toBe('https://idp2.example.com');
   });
 
+  // §10.2 "Sender": the address MAIL_FROM must be at boot; nodemailer refuses to send from any other.
+  it.each(['Zamfono <pbx@example.com>', 'pbx@ex ample.com', 'pbx', ''])(
+    'refuses %j as mailFrom with 422',
+    async mailFrom => {
+      const db = await makeTestDb();
+      await seedSettings(db);
+      await expect(
+        runOperation(db, 'settings.update', { mailFrom }, asRun())
+      ).rejects.toMatchObject({ status: 422 });
+    }
+  );
+
+  it('takes a plain address or null as mailFrom', async () => {
+    const db = await makeTestDb();
+    await seedSettings(db);
+    const update = (mailFrom: string | null): Promise<unknown> =>
+      runOperation(db, 'settings.update', { mailFrom }, asRun());
+    await expect(update('no-reply@example.com')).resolves.toMatchObject({
+      mailFrom: 'no-reply@example.com'
+    });
+    await expect(update(null)).resolves.toMatchObject({ mailFrom: null });
+  });
+
   // §3.1 "Config propagation": `core` reads `language` (§9.1, §9.4 "Cross-trunk failover") from
   // a cache it only drops once told to, whether or not Asterisk needs a reload alongside it;
   // untold, `core` keeps the tenant's previous language until an unrelated PJSIP-reloading write
