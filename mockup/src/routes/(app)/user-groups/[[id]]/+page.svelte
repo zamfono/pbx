@@ -224,9 +224,9 @@
         <span class="strong">{row.name}</span>
       </span>
     {:else if key === 'members'}
-      {@const reach = [...people(row)]}
-      {@const nested = row.members.filter(
-        member => member.kind === 'userGroup'
+      {const reach = $derived([...people(row)])}
+      {const nested = $derived(
+        row.members.filter(member => member.kind === 'userGroup')
       )}
       <span class="members">
         <span class="faces" aria-hidden="true">
@@ -244,13 +244,13 @@
         </span>
       </span>
     {:else if key === 'used'}
-      {@const uses = usesOf(row.id)}
+      {const uses = $derived(usesOf(row.id))}
       {#if uses.length === 0}
         <span class="faint small">{t('people.groups.unused')}</span>
       {:else}
         <span class="uses">
           {#each uses as use (`${use.kind}:${use.id}`)}
-            {@const Glyph = USE_ICON[use.kind]}
+            {const Glyph = $derived(USE_ICON[use.kind])}
             <a
               class="use"
               href={href(use.path)}
@@ -322,13 +322,13 @@
       {/snippet}
     </FormField>
     {#if editingGroup !== undefined}
-      {@const uses = usesOf(editingGroup.id)}
+      {const uses = $derived(usesOf(editingGroup.id))}
       {#if uses.length > 0}
         <div class="used-box">
           <span class="xs strong muted caps">{t('people.groups.usedBy')}</span>
           <ul>
             {#each uses as use (`${use.kind}:${use.id}`)}
-              {@const Glyph = USE_ICON[use.kind]}
+              {const Glyph = $derived(USE_ICON[use.kind])}
               <li>
                 <Glyph size={14} /> <a href={href(use.path)}>{use.label}</a>
                 <Badge tone="neutral">
@@ -350,7 +350,7 @@
   </div>
   {#snippet footer()}
     {#if editingGroup !== undefined}
-      {@const group = editingGroup}
+      {const group = $derived(editingGroup)}
       <Button
         variant="danger"
         icon={Trash2}

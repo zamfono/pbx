@@ -78,7 +78,7 @@
     icon={FileAudio}
   >
     <div class="stack">
-      <div class="current" class:none={greeting === undefined}>
+      <div class={['current', { none: greeting === undefined }]}>
         <span class="glyph" aria-hidden="true"><Voicemail size={22} /></span>
         <div class="grow">
           {#if greeting}

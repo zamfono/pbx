@@ -97,8 +97,7 @@
 <div class="clock" bind:this={root}>
   <button
     type="button"
-    class="chip"
-    class:simulated
+    class={['chip', { simulated }]}
     aria-haspopup="menu"
     aria-expanded={open}
     title={simulated ? t('demo.time.simulatedTitle') : t('demo.time.title')}
@@ -119,8 +118,7 @@
         <button
           type="button"
           role="menuitem"
-          class="item"
-          class:on={clock.moment === moment}
+          class={['item', { on: clock.moment === moment }]}
           onclick={() => choose(moment)}
         >
           <span class="check">

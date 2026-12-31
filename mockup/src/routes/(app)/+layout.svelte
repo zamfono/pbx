@@ -54,8 +54,7 @@
 
 {#if session.signedIn}
   <div
-    class="app"
-    class:mucki-open={session.muckiOpen}
+    class={['app', { 'mucki-open': session.muckiOpen }]}
     style:--mucki-width="{session.muckiWidth}px"
   >
     <DemoBar />

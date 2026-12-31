@@ -110,7 +110,7 @@
   }
 </script>
 
-<article class="route" class:catch-all={catchAll}>
+<article class={['route', { 'catch-all': catchAll }]}>
   <header>
     <span
       class="pos nums"

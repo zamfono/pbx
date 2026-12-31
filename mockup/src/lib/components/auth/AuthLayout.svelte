@@ -70,7 +70,7 @@
       <div class="locale" role="group" aria-label={t('auth.layout.language')}>
         <button
           type="button"
-          class:on={session.locale === 'de'}
+          class={{ on: session.locale === 'de' }}
           aria-pressed={session.locale === 'de'}
           onclick={() => setLocale('de')}
         >
@@ -78,7 +78,7 @@
         </button>
         <button
           type="button"
-          class:on={session.locale === 'en'}
+          class={{ on: session.locale === 'en' }}
           aria-pressed={session.locale === 'en'}
           onclick={() => setLocale('en')}
         >

@@ -90,7 +90,7 @@
         </button>
       </span>
     </label>
-    <p class="rule" class:met={longEnough} id="password-rule">
+    <p class={['rule', { met: longEnough }]} id="password-rule">
       <span class="tick" aria-hidden="true">
         <Check size={12} strokeWidth={3} />
       </span>

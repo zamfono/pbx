@@ -67,7 +67,7 @@
 <div class="hosts">
   <ol>
     {#each hosts as host, index (index)}
-      <li class:invalid>
+      <li class={{ invalid }}>
         <span class="pos nums" aria-hidden="true">{index + 1}</span>
         <div class="fields">
           <div class="host">

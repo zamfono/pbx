@@ -31,7 +31,7 @@
   }: Props = $props();
 </script>
 
-<div class="input" class:invalid class:disabled>
+<div class={['input', { invalid, disabled }]}>
   <input
     {id}
     type="number"

@@ -334,10 +334,10 @@
       {:else}
         <ul class="assets">
           {#each section.items as asset (asset.id)}
-            {@const clip = urlOf(asset)}
-            {@const refs = audioReferences(store.db, asset.id)}
-            {@const isPlaying = playingId === asset.id && !paused}
-            <li class:flash={router.highlight === asset.id}>
+            {const clip = $derived(urlOf(asset))}
+            {const refs = $derived(audioReferences(store.db, asset.id))}
+            {const isPlaying = $derived(playingId === asset.id && !paused)}
+            <li class={{ flash: router.highlight === asset.id }}>
               <button
                 type="button"
                 class="play"
@@ -373,8 +373,7 @@
                   onclick={event => seek(asset, event)}
                 >
                   <svg
-                    class="wave"
-                    class:live={clip !== undefined}
+                    class={['wave', { live: clip !== undefined }]}
                     viewBox="0 0 {BARS * 4} 24"
                     preserveAspectRatio="none"
                     aria-hidden="true"
@@ -386,8 +385,10 @@
                         width="2.4"
                         height={height * 22}
                         rx="1.2"
-                        class:done={playingId === asset.id &&
-                          index / BARS < progress}
+                        class={{
+                          done:
+                            playingId === asset.id && index / BARS < progress
+                        }}
                       />
                     {/each}
                   </svg>
@@ -469,9 +470,7 @@
     >
       {#snippet children()}
         <label
-          class="drop"
-          class:dragging
-          class:has-file={picked !== null}
+          class={['drop', { dragging, 'has-file': picked !== null }]}
           for="audio-file"
           ondragover={event => {
             event.preventDefault();
@@ -520,13 +519,12 @@
           id="audio-kind"
         >
           {#each AUDIO_KINDS as option (option)}
-            {@const Glyph = ICONS[option]}
+            {const Glyph = $derived(ICONS[option])}
             <button
               type="button"
               role="radio"
               aria-checked={kind === option}
-              class="kind-option"
-              class:on={kind === option}
+              class={['kind-option', { on: kind === option }]}
               onclick={() => (kind = option)}
             >
               <Glyph size={16} />

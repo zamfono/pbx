@@ -27,8 +27,7 @@
     <code>{value}</code>
     <button
       type="button"
-      class="copy"
-      class:copied
+      class={['copy', { copied }]}
       onclick={copy}
       aria-label={t('common.copy')}
     >

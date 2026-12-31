@@ -193,8 +193,8 @@
   >
     {#snippet cell(row, key)}
       {#if key === 'number'}
-        {@const users = callerIdUsers[row.id] ?? []}
-        {@const routeCount = callerIdRoutes(row.id)}
+        {const users = $derived(callerIdUsers[row.id] ?? [])}
+        {const routeCount = $derived(callerIdRoutes(row.id))}
         <span class="number-cell">
           <span class="mono strong">{formatPhone(row.number)}</span>
           {#if row.id === mainDidId}<Badge tone="primary" icon={Star}>
@@ -217,7 +217,7 @@
       {:else if key === 'target'}
         <ForwardTargetLabel target={row.target} />
       {:else if key === 'block'}
-        {@const block = blockOf(row.number)}
+        {const block = $derived(blockOf(row.number))}
         {#if block}
           <a
             class="small"
@@ -281,9 +281,9 @@
   {:else}
     <div class="blocks">
       {#each blocks as block (block.id)}
-        {@const inside = didsIn(block)}
-        {@const size = blockSize(block)}
-        <div class="block-card" class:flash={router.highlight === block.id}>
+        {const inside = $derived(didsIn(block))}
+        {const size = $derived(blockSize(block))}
+        <div class={['block-card', { flash: router.highlight === block.id }]}>
           <Card
             title={blockPattern(block)}
             description={block.label ?? undefined}

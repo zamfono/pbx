@@ -9,7 +9,7 @@
     $props();
 </script>
 
-<div class="display" class:mono>{@render children()}</div>
+<div class={['display', { mono }]}>{@render children()}</div>
 
 <style>
   .display {

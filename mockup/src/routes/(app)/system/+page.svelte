@@ -152,7 +152,7 @@
           </div>
           {#if canUpdate}
             <div class="update-box">
-              <div class="rule" class:ok={backupFresh}>
+              <div class={['rule', { ok: backupFresh }]}>
                 {#if backupFresh}
                   <CircleCheck size={16} />
                   <span>

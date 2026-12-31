@@ -31,7 +31,7 @@
         {#if item.refs.length > 0}
           <ul class="refs">
             {#each item.refs as ref (ref.kind + ref.id)}
-              {@const link = refHref(ref)}
+              {const link = $derived(refHref(ref))}
               <li>
                 {#if link}<a href={link} onclick={() => dismissToast(item.id)}>
                     {ref.label}
@@ -42,7 +42,7 @@
         {/if}
       </div>
       {#if item.action}
-        {@const action = item.action}
+        {const action = $derived(item.action)}
         <button
           type="button"
           class="action"

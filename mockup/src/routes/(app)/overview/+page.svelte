@@ -438,8 +438,7 @@
               <li>
                 <a class="row-link" href={href('/live')}>
                   <span
-                    class="live-dot"
-                    class:ringing={call.state === 'ringing'}
+                    class={['live-dot', { ringing: call.state === 'ringing' }]}
                   ></span>
                   <span class="grow truncate small">
                     <span class="strong">{partyName(call.from)}</span> → {partyName(

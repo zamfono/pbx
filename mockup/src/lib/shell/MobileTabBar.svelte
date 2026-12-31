@@ -15,17 +15,16 @@
 
 <nav class="tabbar" aria-label={t('nav.tabs')}>
   {#each tabs as page (page.id)}
-    {@const Glyph = page.icon}
-    {@const base = page.patterns[0]?.split('/:')[0] ?? '/'}
-    <a href={href(base)} class:on={page.id === activeId}>
+    {const Glyph = $derived(page.icon)}
+    {const base = $derived(page.patterns[0]?.split('/:')[0] ?? '/')}
+    <a href={href(base)} class={{ on: page.id === activeId }}>
       <Glyph size={21} />
       <span>{t(`${page.label}.short`)}</span>
     </a>
   {/each}
   <button
     type="button"
-    class="mucki"
-    class:on={session.muckiOpen}
+    class={['mucki', { on: session.muckiOpen }]}
     onclick={() => (session.muckiOpen = !session.muckiOpen)}
   >
     <Bot size={21} />

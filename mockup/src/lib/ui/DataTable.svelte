@@ -48,7 +48,7 @@
   {@render empty()}
 {:else}
   <div class="wrap">
-    <table class:dense class:clickable={onRowClick !== undefined}>
+    <table class={{ dense, clickable: onRowClick !== undefined }}>
       {#if caption}<caption class="sr-only">{caption}</caption>{/if}
       <thead>
         <tr>
@@ -65,7 +65,7 @@
       <tbody>
         {#each rows as row (rowKey(row))}
           <tr
-            class:flash={router.highlight === rowKey(row)}
+            class={{ flash: router.highlight === rowKey(row) }}
             onclick={() => onRowClick?.(row)}
             onkeydown={event => {
               if (event.key === 'Enter') {
@@ -85,11 +85,11 @@
     </table>
   </div>
 
-  <ul class="cards" class:clickable={onRowClick !== undefined}>
+  <ul class={['cards', { clickable: onRowClick !== undefined }]}>
     {#each rows as row (rowKey(row))}
       <!-- svelte-ignore a11y_no_noninteractive_tabindex -- focusable only when rows are links (role=button) -->
       <li
-        class:flash={router.highlight === rowKey(row)}
+        class={{ flash: router.highlight === rowKey(row) }}
         onclick={() => onRowClick?.(row)}
         onkeydown={event => {
           if (event.key === 'Enter') {

@@ -279,14 +279,17 @@
   {:else}
     <ul class="list">
       {#each devices as device (device.id)}
-        {@const Glyph = device.kind === 'ringotel' ? Smartphone : Phone}
-        {@const editable = allowed('devices.update', { id: device.id }, actor)}
-        {@const items = menuFor(device)}
-        <li class="device" class:flash={router.highlight === device.id}>
+        {const Glyph = $derived(
+          device.kind === 'ringotel' ? Smartphone : Phone
+        )}
+        {const editable = $derived(
+          allowed('devices.update', { id: device.id }, actor)
+        )}
+        {const items = $derived(menuFor(device))}
+        <li class={['device', { flash: router.highlight === device.id }]}>
           <div class="head">
             <span
-              class="glyph"
-              class:ringotel={device.kind === 'ringotel'}
+              class={['glyph', { ringotel: device.kind === 'ringotel' }]}
               aria-hidden="true"
             >
               <Glyph size={20} />

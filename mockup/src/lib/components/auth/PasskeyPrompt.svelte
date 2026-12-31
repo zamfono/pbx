@@ -74,7 +74,7 @@
           : t('auth.passkey.promptSignIn')}
       </h2>
       <p class="account truncate">{account}</p>
-      <div class="sensor" class:done={phase === 'done'} aria-live="polite">
+      <div class={['sensor', { done: phase === 'done' }]} aria-live="polite">
         {#if phase === 'done'}
           <Check size={40} strokeWidth={2.5} />
           <span class="sr-only">{t('auth.passkey.promptDone')}</span>

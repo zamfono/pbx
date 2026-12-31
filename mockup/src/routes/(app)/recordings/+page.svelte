@@ -158,7 +158,7 @@
     {#snippet cell(row, key)}
       {#if key === 'when'}
         <span class="stack" style="--gap: 0">
-          <span class="strong nums" class:playing={selected?.id === row.id}>
+          <span class={['strong nums', { playing: selected?.id === row.id }]}>
             {formatTime(row.createdAt)}
           </span>
           <span class="xs muted">{formatDate(row.createdAt)}</span>

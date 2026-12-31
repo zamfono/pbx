@@ -77,7 +77,7 @@
   }
 </script>
 
-<div class="dial" class:compact>
+<div class={['dial', { compact }]}>
   <div class="line">
     <div class="grow">
       <TargetInput

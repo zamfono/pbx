@@ -153,7 +153,7 @@
       ? `${id}-opt-${active}`
       : undefined}
     aria-invalid={invalid}
-    class:invalid
+    class={{ invalid }}
     {placeholder}
     bind:value
     onfocus={() => {
@@ -174,7 +174,7 @@
           id="{id}-opt-{index}"
           role="option"
           aria-selected={index === active}
-          class:active={index === active}
+          class={{ active: index === active }}
           onpointerdown={event => {
             event.preventDefault();
             pick(item);

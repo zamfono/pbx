@@ -100,8 +100,8 @@
   {:else}
     <ol>
       {#each keys as key, index (key)}
-        {@const info = describe(key)}
-        {@const Glyph = info.icon}
+        {const info = $derived(describe(key))}
+        {const Glyph = $derived(info.icon)}
         <li>
           <span class="pos nums">{index + 1}</span>
           <span class="lamp" aria-hidden="true"><Glyph size={14} /></span>

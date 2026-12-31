@@ -31,8 +31,7 @@
   {#each tabs as tab (tab.id)}
     {#if hrefFor}
       <a
-        class="tab"
-        class:on={tab.id === active}
+        class={['tab', { on: tab.id === active }]}
         href={hrefFor(tab.id)}
         aria-current={tab.id === active ? 'page' : undefined}
       >
@@ -44,8 +43,7 @@
     {:else}
       <button
         type="button"
-        class="tab"
-        class:on={tab.id === active}
+        class={['tab', { on: tab.id === active }]}
         onclick={() => onSelect?.(tab.id)}
       >
         {#if tab.icon}<Icon icon={tab.icon} size={16} />{/if}

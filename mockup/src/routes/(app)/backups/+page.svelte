@@ -329,9 +329,9 @@
   {:else}
     <div class="grid-2">
       {#each targets as target (target.id)}
-        {@const last = latestRun(target.id)}
-        {@const forget = forgetOf(target)}
-        <section class="target" class:disabled={!target.enabled}>
+        {const last = $derived(latestRun(target.id))}
+        {const forget = $derived(forgetOf(target))}
+        <section class={['target', { disabled: !target.enabled }]}>
           <header>
             <span class="icon"><HardDrive size={18} /></span>
             <div class="grow">

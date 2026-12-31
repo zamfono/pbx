@@ -38,7 +38,7 @@
   setExpertScope(() => expert || inExpertScope());
 </script>
 
-<section class="card {tone}" class:padded {id}>
+<section class={['card', tone, { padded }]} {id}>
   {#if title || actions}
     <header class="head">
       {#if icon}<span class="icon"><Icon {icon} size={18} /></span>{/if}

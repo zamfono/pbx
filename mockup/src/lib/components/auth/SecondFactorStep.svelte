@@ -88,7 +88,7 @@
           type="button"
           role="tab"
           aria-selected={method === option.id}
-          class:on={method === option.id}
+          class={{ on: method === option.id }}
           onclick={() => choose(option.id)}
         >
           <option.icon size={16} />

@@ -90,7 +90,7 @@
   onpointercancel={dragging.cancel}
 />
 
-<div class="grid-view" class:disabled bind:this={container}>
+<div class={['grid-view', { disabled }]} bind:this={container}>
   <div class="week">
     <div></div>
     {#each WEEKDAYS as weekday (weekday)}
@@ -108,7 +108,7 @@
     </div>
 
     {#each WEEKDAYS as weekday (weekday)}
-      {@const day = weekdayName(weekday)}
+      {const day = $derived(weekdayName(weekday))}
       <!-- Drawing by pointer is an enhancement; the popover and the narrow-screen list carry the keyboard path to exact times. -->
       <!-- svelte-ignore a11y_no_static_element_interactions -->
       <div
@@ -126,8 +126,8 @@
         {/each}
 
         {#each week[weekday] as range, index (index)}
-          {@const shown = dragging.shownRange(weekday, index, range)}
-          {@const geometry = rangeGeometry(shown, bounds)}
+          {const shown = $derived(dragging.shownRange(weekday, index, range))}
+          {const geometry = $derived(rangeGeometry(shown, bounds))}
           {#if disabled}
             <div
               class="block"
@@ -142,14 +142,19 @@
               <span class="block-label">{shown.start}–{shown.end}</span>
             </div>
           {:else}
-            {@const showGrips =
-              durationOf(shown.start, shown.end) >= GRIP_MIN_MINUTES}
+            {const showGrips = $derived(
+              durationOf(shown.start, shown.end) >= GRIP_MIN_MINUTES
+            )}
             <button
               id={blockId(weekday, index)}
               type="button"
-              class="block interactive"
-              class:selected={selection.isSelected(weekday, index)}
-              class:with-grips={showGrips}
+              class={[
+                'block interactive',
+                {
+                  selected: selection.isSelected(weekday, index),
+                  'with-grips': showGrips
+                }
+              ]}
               style={blockStyle(geometry)}
               aria-label={t('schedule.grid.block', {
                 day,
@@ -201,7 +206,7 @@
         {/each}
 
         {#if dragging.drag?.kind === 'draw' && dragging.drag.weekday === weekday && dragging.drag.preview !== undefined}
-          {@const preview = dragging.drag.preview}
+          {const preview = $derived(dragging.drag.preview)}
           <div
             class="block draft"
             style={blockStyle(rangeGeometry(preview, bounds))}

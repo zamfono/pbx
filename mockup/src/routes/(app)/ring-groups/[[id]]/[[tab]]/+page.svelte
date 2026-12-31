@@ -278,9 +278,11 @@
 </script>
 
 {#snippet memberStack(target: RingGroup)}
-  {@const users = target.members.filter(member => member.kind === 'user')}
-  {@const userGroups = target.members.filter(
-    member => member.kind === 'userGroup'
+  {const users = $derived(
+    target.members.filter(member => member.kind === 'user')
+  )}
+  {const userGroups = $derived(
+    target.members.filter(member => member.kind === 'userGroup')
   )}
   <span class="members">
     {#if users.length > 0}
@@ -305,7 +307,7 @@
 {/snippet}
 
 {#snippet nowBadge(target: RingGroup)}
-  {@const status = statusOf(target)}
+  {const status = $derived(statusOf(target))}
   {#if status.ooo !== null}
     <Badge tone="mucki" dot>{t('groups.rg.statusOoo')}</Badge>
   {:else if status.open === false}
@@ -327,13 +329,12 @@
     id={idPrefix}
   >
     {#each STRATEGIES as option (option.value)}
-      {@const Glyph = option.icon}
+      {const Glyph = $derived(option.icon)}
       <button
         type="button"
         role="radio"
         aria-checked={value === option.value}
-        class="strategy"
-        class:on={value === option.value}
+        class={['strategy', { on: value === option.value }]}
         onclick={() => onpick(option.value)}
       >
         <span class="strategy-icon"><Glyph size={18} /></span>
@@ -491,8 +492,8 @@
         >
           <div class="stack">
             {#each CONDITIONS as condition (condition)}
-              {@const rule = ruleFor(condition)}
-              <section class="rule" class:on={rule !== undefined}>
+              {const rule = $derived(ruleFor(condition))}
+              <section class={['rule', { on: rule !== undefined }]}>
                 <div class="rule-head">
                   <div class="grow">
                     <h4>{t(`groups.rg.condition.${condition}`)}</h4>

@@ -30,8 +30,7 @@
   {rows}
   {placeholder}
   {disabled}
-  class:mono
-  class:invalid
+  class={{ mono, invalid }}
   value={value ?? ''}
   oninput={event => {
     value = event.currentTarget.value;

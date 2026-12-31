@@ -115,7 +115,7 @@
   }
 </script>
 
-<div class="search" class:open={focused && hits.length > 0}>
+<div class={['search', { open: focused && hits.length > 0 }]}>
   <Search size={17} />
   <input
     bind:this={input}
@@ -147,15 +147,15 @@
         <p class="group">{group.label}</p>
         <ul>
           {#each group.hits as hit (keyOf(hit))}
-            {@const index = hits.indexOf(hit)}
+            {const index = $derived(hits.indexOf(hit))}
             <li role="option" aria-selected={index === active}>
               <button
                 type="button"
-                class:active={index === active}
+                class={{ active: index === active }}
                 onmousedown={() => open(hit)}
               >
                 {#if hit.kind === 'page'}
-                  {@const Glyph = hit.page.icon}
+                  {const Glyph = $derived(hit.page.icon)}
                   <span class="icon"><Glyph size={15} /></span>
                   <span class="grow truncate">
                     <strong>{t(hit.page.label)}</strong>

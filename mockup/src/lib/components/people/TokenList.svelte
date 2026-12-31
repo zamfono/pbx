@@ -148,9 +148,9 @@
     caption={t('people.tab.tokens')}
   >
     {#snippet cell(row, key)}
-      {@const status = statusOf(row)}
+      {const status = $derived(statusOf(row))}
       {#if key === 'name'}
-        <span class="strong" class:struck={status !== 'active'}>
+        <span class={['strong', { struck: status !== 'active' }]}>
           {row.name}
         </span>
       {:else if key === 'status'}
@@ -158,7 +158,7 @@
           {t(`people.tokens.status.${status}`)}
         </Badge>
       {:else if key === 'expires'}
-        <span class="small" class:muted={row.expiresAt === null}>
+        <span class={['small', { muted: row.expiresAt === null }]}>
           {row.expiresAt === null
             ? t('common.never')
             : formatDate(row.expiresAt)}

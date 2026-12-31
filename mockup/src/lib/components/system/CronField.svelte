@@ -44,7 +44,7 @@
   {:else}
     <code>{value}</code>
   {/if}
-  <div class="preview" class:bad={!valid}>
+  <div class={['preview', { bad: !valid }]}>
     <CalendarClock size={16} />
     {#if valid}
       <div>

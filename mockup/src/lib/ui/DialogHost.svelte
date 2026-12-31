@@ -11,7 +11,7 @@
 </script>
 
 {#if ui.dialog}
-  {@const dialog = ui.dialog}
+  {const dialog = $derived(ui.dialog)}
   <Dialog
     open
     title={dialog.title}

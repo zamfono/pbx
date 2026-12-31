@@ -88,11 +88,12 @@
     >
       <div class="board" aria-label={t('calls.parking.board')}>
         {#each sortedSlots as slot (slot)}
-          {@const entry = occupied.get(slot)}
+          {const entry = $derived(occupied.get(slot))}
           <div
-            class="slot"
-            class:busy={entry !== undefined}
-            class:new={!saved.includes(slot)}
+            class={[
+              'slot',
+              { busy: entry !== undefined, new: !saved.includes(slot) }
+            ]}
           >
             <span class="ext nums">{slot}</span>
             <span class="state xs">

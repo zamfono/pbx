@@ -17,7 +17,7 @@
   {#each items as item (item.label)}
     <div class="pair">
       <dt>{item.label}</dt>
-      <dd class:mono={item.mono}>
+      <dd class={{ mono: item.mono }}>
         {#if item.content}{@render item.content()}{:else}{item.value ??
             '—'}{/if}
       </dd>

@@ -66,7 +66,7 @@
               <button
                 type="button"
                 disabled={picked !== null}
-                class:picked={picked === account.id}
+                class={{ picked: picked === account.id }}
                 onclick={() => pick(account)}
               >
                 <Avatar name={account.name} size={34} />

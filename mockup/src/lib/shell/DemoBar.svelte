@@ -32,7 +32,7 @@
   let guideOpen = $state(false);
 </script>
 
-<div class="demo" class:collapsed={session.demoBarCollapsed}>
+<div class={['demo', { collapsed: session.demoBarCollapsed }]}>
   {#if session.demoBarCollapsed}
     <button
       type="button"
@@ -53,12 +53,12 @@
     </span>
     <div class="personas" role="radiogroup" aria-label={t('demo.persona')}>
       {#each PERSONAS as persona (persona.key)}
-        {@const user = userById(persona.userId)}
+        {const user = $derived(userById(persona.userId))}
         <button
           type="button"
           role="radio"
           aria-checked={session.persona === persona.key}
-          class:on={session.persona === persona.key}
+          class={{ on: session.persona === persona.key }}
           onclick={() => {
             switchPersona(persona.key);
             go('/overview');
@@ -73,8 +73,7 @@
     <div class="spacer"></div>
     <button
       type="button"
-      class="ctl"
-      class:on={guideOpen}
+      class={['ctl', { on: guideOpen }]}
       title={t('demo.guide.title')}
       aria-label={t('demo.guide.title')}
       aria-expanded={guideOpen}

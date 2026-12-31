@@ -59,7 +59,7 @@
             <button
               type="button"
               role="menuitem"
-              class:danger={item.danger}
+              class={{ danger: item.danger }}
               onclick={event => {
                 event.stopPropagation();
                 open = false;

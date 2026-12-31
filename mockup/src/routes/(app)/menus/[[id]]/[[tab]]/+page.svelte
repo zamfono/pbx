@@ -633,12 +633,16 @@
                 aria-label={t('groups.menu.keypadLabel')}
               >
                 {#each KEYPAD as digits (digits)}
-                  {@const target = byDigits.get(digits)}
+                  {const target = $derived(byDigits.get(digits))}
                   <button
                     type="button"
-                    class="key"
-                    class:mapped={target !== undefined}
-                    class:selected={selected === digits}
+                    class={[
+                      'key',
+                      {
+                        mapped: target !== undefined,
+                        selected: selected === digits
+                      }
+                    ]}
                     aria-pressed={selected === digits}
                     aria-label={target === undefined
                       ? t('groups.menu.keyFree', { digits })
@@ -667,8 +671,10 @@
                     {#each sequences as option (option.digits)}
                       <button
                         type="button"
-                        class="seq mono"
-                        class:selected={selected === option.digits}
+                        class={[
+                          'seq mono',
+                          { selected: selected === option.digits }
+                        ]}
                         onclick={() => (selected = option.digits)}
                       >
                         {option.digits}
@@ -748,8 +754,10 @@
                 {#each targets as option (option.digits)}
                   <button
                     type="button"
-                    class="overview-row"
-                    class:selected={selected === option.digits}
+                    class={[
+                      'overview-row',
+                      { selected: selected === option.digits }
+                    ]}
                     onclick={() => (selected = option.digits)}
                   >
                     <span class="digit mono">{option.digits}</span>

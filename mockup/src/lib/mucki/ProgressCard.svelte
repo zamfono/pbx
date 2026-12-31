@@ -27,7 +27,7 @@
   );
 </script>
 
-<div class="progress" class:finished={message.finished}>
+<div class={['progress', { finished: message.finished }]}>
   <div class="head">
     <strong class="nums">{t(message.labelKey, { done, total })}</strong>
     {#if isExpert() && message.operation}<code>

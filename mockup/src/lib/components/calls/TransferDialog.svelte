@@ -136,7 +136,7 @@
             type="button"
             role="radio"
             aria-checked={mode === item.id}
-            class:on={mode === item.id}
+            class={{ on: mode === item.id }}
             onclick={() => (mode = item.id)}
           >
             <Icon icon={item.icon} size={18} />

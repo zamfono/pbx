@@ -2819,7 +2819,7 @@ Tool handlers invoke the operation itself, so RBAC and auditing behave exactly a
 
 **Invalid arguments.** A call's arguments are validated against the operation's own input schema before it runs. An invalid one is refused as a tool execution error in the MCP SDK's words rather than as REST's 422 problem. Its issues are bounded as a problem's `errors` are (§10.3 "Conventions"), with the count of those left out last, as `<n> more issues left out`.
 
-**Requests the SDK refuses.** The SDK refuses some requests itself, before any handler runs, as a JSON-RPC error. Examples are a prompt's arguments that are not strings, whose message lists every issue, and a header and body that disagree, whose message and `data` quote both. Such an error larger than a quarter of the request body limit is cut down to fit that quarter:
+**Requests the SDK refuses.** The SDK refuses some requests itself, before any handler runs, as a JSON-RPC error. Examples are a prompt's arguments that are not strings, whose message lists their issues, and a header and body that disagree, whose message and `data` quote both. Such an error larger than a quarter of the request body limit is cut down to fit that quarter:
 
 - its message is cut to its first 21,845 characters, followed by `… <n> more characters left out`;
 - its `data` is left out, and the message says so as `(its data left out)`.

@@ -64,7 +64,7 @@
     onchange={on => onchange(on ? DEFAULT_STEPS : [])}
   />
   {#if value.length > 0}
-    <ol class:invalid>
+    <ol class={{ invalid }}>
       {#each finite as step, index (index)}
         <li>
           <span class="label">

@@ -197,9 +197,10 @@
         <Card title={t('calls.detail.recording')} icon={Disc3}>
           <div class="stack" style="--gap: var(--space-4)">
             {#each recordings as recording (recording.id)}
-              {@const audio = audioOf(recording.id)}
-              {@const name =
-                userById(recording.userId)?.name ?? t('calls.rec.unknownUser')}
+              {const audio = $derived(audioOf(recording.id))}
+              {const name = $derived(
+                userById(recording.userId)?.name ?? t('calls.rec.unknownUser')
+              )}
               <div class="stack" style="--gap: var(--space-2)">
                 <span class="small strong">{t('calls.rec.of', { name })}</span>
                 <AudioPlayer

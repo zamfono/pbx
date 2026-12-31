@@ -6,8 +6,7 @@
 </script>
 
 <span
-  class="avatar"
-  class:busy
+  class={['avatar', { busy }]}
   style:width="{size}px"
   style:height="{size}px"
   aria-hidden="true"

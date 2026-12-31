@@ -11,6 +11,16 @@ why the specified behaviour changed; the commit history, how.
 
 ## [Unreleased]
 
+### Changed
+
+- `api` and `core` take the current releases of their dependencies, among them nodemailer 11.1.0,
+  @modelcontextprotocol/server 2.6.0, @sveltejs/kit 3.7.0, svelte 5.63.0, kysely 0.29.10 and
+  ws 8.23.4, past ws's advisories GHSA-8862-65x6-997w (denial of service through decompression
+  that goes on after the payload limit) and GHSA-25qv-j4h4-x525 (denial of service through frame
+  parsing that blocks the event loop).
+- An MCP request the SDK itself refuses as invalid, such as a prompt's arguments that are not
+  strings, now lists at most ten issues per argument list and at most 8,192 characters of them.
+
 ## [0.11.9] - 2026-12-29
 
 ### Changed

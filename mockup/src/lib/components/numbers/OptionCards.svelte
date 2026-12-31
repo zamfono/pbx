@@ -32,9 +32,10 @@
 <div class="cards" role="radiogroup" {id} style:--columns={columns}>
   {#each options as option (option.value)}
     <label
-      class="card"
-      class:on={option.value === value}
-      class:off={disabled || option.disabled}
+      class={[
+        'card',
+        { on: option.value === value, off: disabled || option.disabled }
+      ]}
     >
       <input
         type="radio"

@@ -24,8 +24,7 @@
 />
 
 <aside
-  class="guide"
-  class:open
+  class={['guide', { open }]}
   inert={!open}
   aria-label={t('demo.guide.title')}
 >

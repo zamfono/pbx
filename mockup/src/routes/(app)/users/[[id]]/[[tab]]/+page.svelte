@@ -395,7 +395,7 @@
       {:else if key === 'role'}
         <RoleChip role={row.role} />
       {:else if key === 'devices'}
-        <span class="nums" class:faint={(deviceCounts[row.id] ?? 0) === 0}>
+        <span class={['nums', { faint: (deviceCounts[row.id] ?? 0) === 0 }]}>
           {deviceCounts[row.id] ?? 0}
         </span>
       {:else if key === 'mfa'}
@@ -569,7 +569,7 @@
         </p>{/if}
     </div>
   {:else}
-    {@const done = created}
+    {const done = $derived(created)}
     <div class="stack done">
       <div class="done-head">
         <Avatar name={done.user.name} size={48} />
@@ -625,7 +625,7 @@
         {t('common.create')}
       </Button>
     {:else}
-      {@const id = created.user.id}
+      {const id = $derived(created.user.id)}
       <Button variant="ghost" icon={Plus} onclick={openCreate}>
         {t('people.users.addAnother')}
       </Button>

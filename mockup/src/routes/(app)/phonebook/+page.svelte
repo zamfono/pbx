@@ -235,7 +235,7 @@
     <Card title={t('calls.book.contacts')} icon={BookUser} padded={false}>
       <ul class="entries">
         {#each shownContacts as contact (contact.id)}
-          <li class:flash={router.highlight === contact.id}>
+          <li class={{ flash: router.highlight === contact.id }}>
             <Avatar name={contact.displayName} size={40} />
             <div class="info">
               <span class="name">{contact.displayName}</span>
@@ -340,7 +340,7 @@
     <Card title={t('calls.book.groups')} icon={RadioTower} padded={false}>
       <ul class="entries compact">
         {#each groups as group (group.id)}
-          {@const members = ringGroupMembers(store.db, group)}
+          {const members = $derived(ringGroupMembers(store.db, group))}
           <li>
             <span class="glyph"><RadioTower size={18} /></span>
             <div class="info">

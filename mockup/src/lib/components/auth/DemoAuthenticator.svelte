@@ -53,8 +53,7 @@
       >
         <circle class="track" cx="18" cy="18" r={RADIUS} />
         <circle
-          class="progress"
-          class:low={current.secondsLeft <= 5}
+          class={['progress', { low: current.secondsLeft <= 5 }]}
           cx="18"
           cy="18"
           r={RADIUS}

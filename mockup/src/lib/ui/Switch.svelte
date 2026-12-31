@@ -23,7 +23,7 @@
   }: Props = $props();
 </script>
 
-<label class="switch {size}" class:disabled for={id}>
+<label class={['switch', size, { disabled }]} for={id}>
   <input
     {id}
     type="checkbox"

@@ -32,7 +32,7 @@
 {#if message.kind === 'user'}
   <div class="user">{message.text}</div>
 {:else if message.kind === 'assistant'}
-  <div class="assistant" class:streaming={message.streaming}>
+  <div class={['assistant', { streaming: message.streaming }]}>
     <Markdown text={message.text} {onnavigate} />
   </div>
   {#if message.options && message.options.length > 0 && !message.streaming}

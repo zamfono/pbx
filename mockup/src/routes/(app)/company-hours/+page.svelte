@@ -121,7 +121,7 @@
     <p class="lead">{t('groups.hours.precedenceLead')}</p>
     <ol class="steps">
       {#each STEPS as step, index (step.key)}
-        {@const Glyph = step.icon}
+        {const Glyph = $derived(step.icon)}
         <li>
           <span class="step-number">{index + 1}</span>
           <span class="step-icon"><Glyph size={18} /></span>
@@ -155,7 +155,7 @@
     >
       {#snippet cell(row, key)}
         {#if key === 'name'}
-          {@const Glyph = ICONS[row.scope.kind]}
+          {const Glyph = $derived(ICONS[row.scope.kind])}
           <a class="who" href={href(row.path)}>
             <span class="who-icon"><Glyph size={14} /></span>
             <span class="strong">{row.name}</span>
@@ -172,7 +172,7 @@
             <WeekSummary intervals={row.hours.intervals} />
           {/if}
         {:else if key === 'ooo'}
-          {@const rule = nextRule(row.rules)}
+          {const rule = $derived(nextRule(row.rules))}
           {#if rule === undefined}
             <span class="faint small">
               {row.rules.length > 0 ? t('groups.hours.oooInactiveOnly') : '—'}
@@ -200,7 +200,7 @@
             </span>
           {/if}
         {:else if key === 'now'}
-          {@const status = scopeStatus(store.db, row.scope, now)}
+          {const status = $derived(scopeStatus(store.db, row.scope, now))}
           {#if status.ooo !== null}
             <Badge tone="mucki" dot>{t('groups.rg.statusOoo')}</Badge>
           {:else if status.open === false}

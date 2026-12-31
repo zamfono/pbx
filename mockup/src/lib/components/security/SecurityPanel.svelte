@@ -55,7 +55,7 @@
 {#if me !== undefined}
   <div class="security">
     {#if open}
-      <div class="session" class:ending={secondsLeft <= WARN_S}>
+      <div class={['session', { ending: secondsLeft <= WARN_S }]}>
         <span class="badge" aria-hidden="true"><ShieldCheck size={18} /></span>
         <p class="who">
           {t('security.session.signedInAs', { email: me.email ?? me.name })}

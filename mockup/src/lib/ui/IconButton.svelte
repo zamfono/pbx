@@ -30,8 +30,7 @@
 
 <button
   type="button"
-  class="ib {variant} {size}"
-  class:active
+  class={['ib', variant, size, { active }]}
   title={label}
   aria-label={label}
   aria-pressed={active}

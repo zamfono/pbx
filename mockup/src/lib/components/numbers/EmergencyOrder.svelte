@@ -79,9 +79,9 @@
   {/snippet}
   <ol class="order">
     {#each rows as trunk, index (trunk.id)}
-      {@const position = attemptOf(trunk, index)}
-      <li class:muted={!trunk.emergency}>
-        <span class="pos nums" class:on={position !== null}>
+      {const position = $derived(attemptOf(trunk, index))}
+      <li class={{ muted: !trunk.emergency }}>
+        <span class={['pos nums', { on: position !== null }]}>
           {position ?? '–'}
         </span>
         <span class="name grow truncate">{trunk.name}</span>

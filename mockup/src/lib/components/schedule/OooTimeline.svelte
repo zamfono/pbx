@@ -88,10 +88,14 @@
           <div class="lane">
             {#if onSelect === undefined}
               <div
-                class="bar"
-                class:inactive={!bar.rule.active}
-                class:open-end={bar.openEnd}
-                class:clipped-start={bar.clippedStart}
+                class={[
+                  'bar',
+                  {
+                    inactive: !bar.rule.active,
+                    'open-end': bar.openEnd,
+                    'clipped-start': bar.clippedStart
+                  }
+                ]}
                 style:left={`${bar.leftPercent}%`}
                 style:width={`${bar.widthPercent}%`}
                 title={fullLabel(bar.rule)}
@@ -101,10 +105,14 @@
             {:else}
               <button
                 type="button"
-                class="bar"
-                class:inactive={!bar.rule.active}
-                class:open-end={bar.openEnd}
-                class:clipped-start={bar.clippedStart}
+                class={[
+                  'bar',
+                  {
+                    inactive: !bar.rule.active,
+                    'open-end': bar.openEnd,
+                    'clipped-start': bar.clippedStart
+                  }
+                ]}
                 style:left={`${bar.leftPercent}%`}
                 style:width={`${bar.widthPercent}%`}
                 title={fullLabel(bar.rule)}
@@ -127,9 +135,9 @@
       {#each bars as bar (bar.rule.id)}
         <li>
           {#if onSelect === undefined}
-            <div class="item" class:inactive={!bar.rule.active}>
+            <div class={['item', { inactive: !bar.rule.active }]}>
               <span class="item-range">{rangeLabel(bar.rule)}</span>
-              <span class="badge" class:off={!bar.rule.active}>
+              <span class={['badge', { off: !bar.rule.active }]}>
                 {bar.rule.active
                   ? t('schedule.ooo.active')
                   : t('schedule.ooo.inactive')}
@@ -138,8 +146,7 @@
           {:else}
             <button
               type="button"
-              class="item"
-              class:inactive={!bar.rule.active}
+              class={['item', { inactive: !bar.rule.active }]}
               aria-label={t('schedule.ooo.select', {
                 range: fullLabel(bar.rule)
               })}
@@ -148,7 +155,7 @@
               }}
             >
               <span class="item-range">{rangeLabel(bar.rule)}</span>
-              <span class="badge" class:off={!bar.rule.active}>
+              <span class={['badge', { off: !bar.rule.active }]}>
                 {bar.rule.active
                   ? t('schedule.ooo.active')
                   : t('schedule.ooo.inactive')}

@@ -324,7 +324,7 @@
         })}
       >
         {#each Array.from({ length: RECOVERY_CODE_COUNT }, (_, index) => index) as index (index)}
-          <span class="pip" class:used={index >= status.recoveryCodesLeft}
+          <span class={['pip', { used: index >= status.recoveryCodesLeft }]}
           ></span>
         {/each}
         <span class="pips-text">

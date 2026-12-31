@@ -196,8 +196,11 @@
 </script>
 
 <article
-  class="live {tone}"
-  class:ringing={stateKey === 'ringingForYou' || stateKey === 'ringing'}
+  class={[
+    'live',
+    tone,
+    { ringing: stateKey === 'ringingForYou' || stateKey === 'ringing' }
+  ]}
 >
   <header>
     <span class="dir">

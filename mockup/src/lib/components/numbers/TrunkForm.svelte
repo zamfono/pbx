@@ -584,8 +584,9 @@
         id="trunk-forwardedCallerId"
         error={error('forwardedCallerId')}
       >
-        {@const locked =
-          draft.callerIdHeader !== 'from' || draft.diversion === 'off'}
+        {const locked = $derived(
+          draft.callerIdHeader !== 'from' || draft.diversion === 'off'
+        )}
         <div class="stack" style="--gap: 10px">
           <OptionCards
             id="trunk-forwardedCallerId"
@@ -769,8 +770,7 @@
   {#if dirty}
     <div class="savebar" role="region" aria-label={t('trunks.saveBar')}>
       <span
-        class="savebar-text"
-        class:problem={problem !== null}
+        class={['savebar-text', { problem: problem !== null }]}
         role={problem !== null ? 'alert' : undefined}
       >
         {problem ??

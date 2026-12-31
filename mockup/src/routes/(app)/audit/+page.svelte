@@ -243,17 +243,24 @@
 {:else}
   <ol class="log">
     {#each entries.slice(0, shown) as entry (entry.id)}
-      {@const href = entityHref(entry)}
-      {@const changes = entry.changes.filter(change =>
-        changeVisible(entry.entityKind, change.field, isExpert())
+      {const href = $derived(entityHref(entry))}
+      {const changes = $derived(
+        entry.changes.filter(change =>
+          changeVisible(entry.entityKind, change.field, isExpert())
+        )
       )}
-      {@const reverted =
-        entry.revertsId === null ? undefined : byId.get(entry.revertsId)}
+      {const reverted = $derived(
+        entry.revertsId === null ? undefined : byId.get(entry.revertsId)
+      )}
       <li
         id="audit-{entry.id}"
-        class="entry"
-        class:undone={entry.undoneAt !== null}
-        class:flash={router.highlight === entry.id}
+        class={[
+          'entry',
+          {
+            undone: entry.undoneAt !== null,
+            flash: router.highlight === entry.id
+          }
+        ]}
       >
         <div class="who">
           {#if entry.channel === 'job'}

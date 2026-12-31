@@ -79,7 +79,7 @@
     </span>
   {/if}
   <span class="text">
-    <span class="name truncate" class:mono={resolved.name === null}>
+    <span class={['name truncate', { mono: resolved.name === null }]}>
       {title}
     </span>
     {#if second}<span class="second truncate">{second}</span>{/if}

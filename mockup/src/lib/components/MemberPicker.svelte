@@ -78,7 +78,7 @@
   {#if members.length === 0}
     <p class="empty">{t('members.empty')}</p>
   {/if}
-  <ol class:ordered>
+  <ol class={{ ordered }}>
     {#each members as member, index (key(member))}
       <li>
         {#if ordered}<span class="pos nums">{index + 1}</span>{/if}

@@ -83,7 +83,7 @@
               : t('calls.why.membersPlain', { count: why.members.length })}
           <ul class="members">
             {#each why.members as member (member.userId)}
-              {@const name = userById(member.userId)?.name ?? '—'}
+              {const name = $derived(userById(member.userId)?.name ?? '—')}
               <li class="member {member.reason}">
                 <Avatar {name} size={24} />
                 <span class="member-name">{name}</span>

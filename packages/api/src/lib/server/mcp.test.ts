@@ -195,45 +195,29 @@ describe('handleMcpRequest, 2026-07-28', () => {
     expect(body.error?.message).not.toContain('left out');
   });
 
-  it.each([
-    [
-      'every issue of invalid prompt arguments',
-      currentRequest(3, 'prompts/get', {
-        name: 'update-stack',
-        arguments: Object.fromEntries(
-          Array.from({ length: 30_000 }, (_value, index) => [`x${index}`, 0])
-        )
-      })
-    ],
-    [
-      'a protocol version the body names twice over',
-      mcpRequest(
-        {
-          jsonrpc: '2.0',
-          id: 3,
-          method: 'tools/list',
-          params: {
-            _meta: {
-              ...currentMeta(),
-              'io.modelcontextprotocol/protocolVersion': 'x'.repeat(400_000)
-            }
+  it("keeps the SDK's own refusal quoting a protocol version the body names twice over within the body limit", async () => {
+    const request = mcpRequest(
+      {
+        jsonrpc: '2.0',
+        id: 3,
+        method: 'tools/list',
+        params: {
+          _meta: {
+            ...currentMeta(),
+            'io.modelcontextprotocol/protocolVersion': 'x'.repeat(400_000)
           }
-        },
-        currentHeaders('tools/list')
-      )
-    ]
-  ])(
-    "keeps the SDK's own refusal quoting %s within the body limit",
-    async (_name, request) => {
-      const response = await handleMcpRequest(await seededDeps(), request);
-      const raw = await response.text();
-      expect(Buffer.byteLength(raw)).toBeLessThanOrEqual(MAX_BODY_BYTES);
-      const body = JSON.parse(raw) as RpcBody;
-      expect(body.id).toBe(3);
-      expect(body.error?.data).toBeUndefined();
-      expect(body.error?.message).toMatch(/… \d+ more characters left out/u);
-    }
-  );
+        }
+      },
+      currentHeaders('tools/list')
+    );
+    const response = await handleMcpRequest(await seededDeps(), request);
+    const raw = await response.text();
+    expect(Buffer.byteLength(raw)).toBeLessThanOrEqual(MAX_BODY_BYTES);
+    const body = JSON.parse(raw) as RpcBody;
+    expect(body.id).toBe(3);
+    expect(body.error?.data).toBeUndefined();
+    expect(body.error?.message).toMatch(/… \d+ more characters left out/u);
+  });
 
   // An id of nearly a whole request, which the response echoes, with arguments that draw a long
   // refusal in what is left of the request: the response still fits the limit, the id whole.
@@ -244,7 +228,7 @@ describe('handleMcpRequest, 2026-07-28', () => {
       {
         name: 'update-stack',
         arguments: Object.fromEntries(
-          Array.from({ length: 1_200 }, (_value, index) => [`x${index}`, 0])
+          Array.from({ length: 30 }, (_value, index) => [`x${index}`, 0])
         )
       }
     ],

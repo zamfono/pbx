@@ -41,10 +41,7 @@
 </script>
 
 <div
-  class="field"
-  class:inline
-  class:invalid={error !== null}
-  class:flash
+  class={['field', { inline, invalid: error !== null, flash }]}
   bind:this={element}
 >
   <div class="label-row">

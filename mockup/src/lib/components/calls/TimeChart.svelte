@@ -104,7 +104,7 @@
   const readout = $derived(hover === null ? null : buckets[hover]);
 </script>
 
-<figure class="chart {tone}" class:compact>
+<figure class={['chart', tone, { compact }]}>
   <div class="frame" bind:clientWidth={width}>
     <svg {width} {height} role="img" aria-label={label}>
       {#if !compact}
@@ -130,8 +130,7 @@
         {#each buckets as bucket, index (bucket.start)}
           {#if bucket.value !== null && bucket.value > 0}
             <rect
-              class="bar"
-              class:dim={hover !== null && hover !== index}
+              class={['bar', { dim: hover !== null && hover !== index }]}
               x={x(index) - barW / 2}
               y={y(bucket.value)}
               width={barW}
@@ -146,8 +145,7 @@
         {#each buckets as bucket, index (bucket.start)}
           {#if bucket.value !== null}
             <circle
-              class="point"
-              class:on={hover === index}
+              class={['point', { on: hover === index }]}
               cx={x(index)}
               cy={y(bucket.value)}
               r={hover === index ? 5 : compact ? 0 : 3}

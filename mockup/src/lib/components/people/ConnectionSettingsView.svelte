@@ -47,7 +47,7 @@
     {#each rows as row (row.key)}
       <div class="pair">
         <dt>{t(`people.conn.${row.key}`)}</dt>
-        <dd class:mono={row.key !== 'displayName'}>{row.text}</dd>
+        <dd class={{ mono: row.key !== 'displayName' }}>{row.text}</dd>
       </div>
     {/each}
   </dl>

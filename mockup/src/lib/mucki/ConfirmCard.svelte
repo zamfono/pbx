@@ -21,8 +21,7 @@
 </script>
 
 <div
-  class="confirm {message.state}"
-  class:destructive={message.destructive}
+  class={['confirm', message.state, { destructive: message.destructive }]}
   role="group"
   aria-label={message.title}
 >

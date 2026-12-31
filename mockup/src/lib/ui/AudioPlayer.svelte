@@ -154,7 +154,7 @@
           type="button"
           role="radio"
           aria-checked={channel === value}
-          class:on={channel === value}
+          class={{ on: channel === value }}
           onclick={() => {
             ensureGraph();
             channel = value as typeof channel;

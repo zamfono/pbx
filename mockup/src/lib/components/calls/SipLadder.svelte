@@ -64,7 +64,7 @@
     </div>
   </div>
   {#each rows as row (row.key)}
-    <div class="row msg" class:in={!row.outbound} role="listitem">
+    <div class={['row msg', { in: !row.outbound }]} role="listitem">
       <span class="when nums">
         <time>{row.time}</time>
         {#if row.gap}<span class="gap">{row.gap}</span>{/if}

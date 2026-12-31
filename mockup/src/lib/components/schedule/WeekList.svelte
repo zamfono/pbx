@@ -30,8 +30,8 @@
 
 <div class="list-view">
   {#each WEEKDAYS as weekday (weekday)}
-    {@const day = weekdayName(weekday)}
-    {@const ranges = week[weekday]}
+    {const day = $derived(weekdayName(weekday))}
+    {const ranges = $derived(week[weekday])}
     <section class="day" aria-labelledby={`${idPrefix}-list-${weekday}`}>
       <h4 class="day-name" id={`${idPrefix}-list-${weekday}`}>{day}</h4>
 

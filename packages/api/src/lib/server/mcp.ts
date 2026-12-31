@@ -72,7 +72,7 @@ function fitted(
  * `response` with a JSON-RPC error past a quarter of the request body limit cut down to fit it:
  * its message to the first `MESSAGE_CHARS` characters, the count of those left out appended, and
  * its `data` left out, so that no refusal is larger than a request may be (§10.5). The SDK
- * refuses an invalid request before any handler runs, listing every issue of its own validation
+ * refuses an invalid request before any handler runs, listing the issues of its own validation
  * or quoting the value it refused, as JSON, never in a stream, which only a running handler opens.
  * The response echoes the request's `id`, of any length, so a refusal, the error or a tool's
  * refusal of its arguments, is cut further where the whole would exceed the limit.

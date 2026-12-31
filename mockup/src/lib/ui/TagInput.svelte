@@ -53,9 +53,9 @@
   }
 </script>
 
-<div class="tags" class:disabled class:invalid={error !== null}>
+<div class={['tags', { disabled, invalid: error !== null }]}>
   {#each values as value (value)}
-    <span class="tag" class:mono>
+    <span class={['tag', { mono }]}>
       {value}
       {#if !disabled}
         <button
@@ -71,7 +71,7 @@
   {#if !disabled}
     <input
       {id}
-      class:mono
+      class={{ mono }}
       {placeholder}
       bind:value={draft}
       onkeydown={event => {

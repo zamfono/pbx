@@ -298,7 +298,7 @@
         {/snippet}
       </FormField>
 
-      <div class="editor" class:dimmed={!current.active}>
+      <div class={['editor', { dimmed: !current.active }]}>
         <FormField
           entity="openingHours"
           key="intervals"

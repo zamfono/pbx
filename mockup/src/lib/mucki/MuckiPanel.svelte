@@ -238,12 +238,7 @@
       onclick={close}
     ></button>
   {/if}
-  <aside
-    class="mucki"
-    class:docked
-    class:resizing
-    aria-label={t('mucki.panel')}
-  >
+  <aside class={['mucki', { docked, resizing }]} aria-label={t('mucki.panel')}>
     {#if docked}
       <button
         type="button"
@@ -303,10 +298,11 @@
         </div>
       {:else}
         {#each messages as message, index (message.id)}
-          {@const groupStart =
+          {const groupStart = $derived(
             message.kind !== 'user' &&
-            (index === 0 || messages[index - 1]?.kind === 'user')}
-          <div class="row" class:mine={message.kind === 'user'}>
+              (index === 0 || messages[index - 1]?.kind === 'user')
+          )}
+          <div class={['row', { mine: message.kind === 'user' }]}>
             {#if message.kind !== 'user'}
               <span class="gutter">
                 {#if groupStart}<MuckiAvatar size={26} />{/if}

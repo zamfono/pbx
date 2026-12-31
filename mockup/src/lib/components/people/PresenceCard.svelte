@@ -38,7 +38,7 @@
   }
 </script>
 
-<section class="presence-card" class:dnd={user.dnd}>
+<section class={['presence-card', { dnd: user.dnd }]}>
   <div class="status">
     <span class="dot-wrap"><Presence {status} size={14} /></span>
     <div class="grow">

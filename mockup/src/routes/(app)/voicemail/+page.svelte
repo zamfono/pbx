@@ -161,8 +161,8 @@
 
 <div class="list">
   {#each shown as vm (vm.id)}
-    {@const open = openId === vm.id}
-    <article class="vm" class:unread={!vm.read} class:open>
+    {const open = $derived(openId === vm.id)}
+    <article class={['vm', { unread: !vm.read, open }]}>
       <button
         type="button"
         class="head"

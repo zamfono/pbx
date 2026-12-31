@@ -27,7 +27,7 @@
       type="button"
       role="radio"
       aria-checked={option.value === value}
-      class:on={option.value === value}
+      class={{ on: option.value === value }}
       {disabled}
       onclick={() => {
         value = option.value;

@@ -167,10 +167,12 @@
     {#if ordered.length > 0}
       <ul class="rules">
         {#each ordered as rule (rule.id)}
-          {@const state = stateOf(rule)}
+          {const state = $derived(stateOf(rule))}
           <li
-            class:past={state === 'ended'}
-            class:flash={router.highlight === rule.id}
+            class={{
+              past: state === 'ended',
+              flash: router.highlight === rule.id
+            }}
           >
             <div class="main">
               <div class="range nums">

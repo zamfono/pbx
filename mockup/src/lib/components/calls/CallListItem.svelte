@@ -81,14 +81,12 @@
 
 <button
   type="button"
-  class="item"
-  class:selected
-  class:missed
+  class={['item', { selected, missed }]}
   onclick={() => onselect?.(call)}
 >
-  <span class="dir" class:in={incoming}><Icon icon={glyph} size={17} /></span>
+  <span class={['dir', { in: incoming }]}><Icon icon={glyph} size={17} /></span>
   <span class="who">
-    <span class="name truncate" class:mono={other.name === null}>
+    <span class={['name truncate', { mono: other.name === null }]}>
       {other.name ?? other.number}
     </span>
     <span class="context truncate">{context}</span>

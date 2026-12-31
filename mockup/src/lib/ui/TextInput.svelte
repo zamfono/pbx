@@ -44,7 +44,7 @@
   }: Props = $props();
 </script>
 
-<div class="input" class:mono class:invalid class:disabled>
+<div class={['input', { mono, invalid, disabled }]}>
   {#if prefix}<span class="affix">{prefix}</span>{/if}
   <input
     {id}

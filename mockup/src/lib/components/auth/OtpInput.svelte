@@ -30,7 +30,7 @@
   const active = $derived(Math.min(value.length, LENGTH - 1));
 </script>
 
-<div class="otp" class:invalid class:focused class:disabled>
+<div class={['otp', { invalid, focused, disabled }]}>
   <input
     {@attach node => {
       if (autofocus) {
@@ -61,10 +61,14 @@
   <div class="boxes" aria-hidden="true">
     {#each digits as digit, index (index)}
       <span
-        class="box"
-        class:filled={digit !== ''}
-        class:current={focused && index === active}
-        class:gap={index === 2}
+        class={[
+          'box',
+          {
+            filled: digit !== '',
+            current: focused && index === active,
+            gap: index === 2
+          }
+        ]}
       >
         {digit}
       </span>

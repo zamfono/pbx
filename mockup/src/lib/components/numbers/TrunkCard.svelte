@@ -34,9 +34,13 @@
 </script>
 
 <article
-  class="trunk"
-  class:flash={router.highlight === trunk.id}
-  class:down={trunk.status === 'unreachable'}
+  class={[
+    'trunk',
+    {
+      flash: router.highlight === trunk.id,
+      down: trunk.status === 'unreachable'
+    }
+  ]}
 >
   <header>
     <div class="titles">

@@ -540,8 +540,8 @@
           {#snippet children(editable)}
             <div class="codes">
               {#each FEATURE_CODE_KEYS as key (key)}
-                {@const error = codes.error(`featureCodes.${key}`)}
-                <div class="code-row" class:invalid={error !== null}>
+                {const error = $derived(codes.error(`featureCodes.${key}`))}
+                <div class={['code-row', { invalid: error !== null }]}>
                   <div class="code-text">
                     <label for="fc-{key}" class="strong">
                       {t(`settings.fc.${key}`)}
@@ -747,7 +747,7 @@
       </SettingsCard>
 
       <div class="stack">
-        <div class="relay" class:bad={relay !== null && !relay.ok}>
+        <div class={['relay', { bad: relay !== null && !relay.ok }]}>
           <BellRing size={18} />
           <div>
             {#if relay === null}

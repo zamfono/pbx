@@ -162,7 +162,7 @@
       </div>
       <div class="what">
         {#if value?.kind === 'user' || value?.kind === 'mailboxUser'}
-          {@const pool = value.kind === 'user' ? users : mailboxUsers}
+          {const pool = $derived(value.kind === 'user' ? users : mailboxUsers)}
           <Select
             id={`${id}-user`}
             value={value.userId}
@@ -173,7 +173,9 @@
             onchange={userId => patch({ userId })}
           />
         {:else if value?.kind === 'ringGroup' || value?.kind === 'mailboxRingGroup'}
-          {@const pool = value.kind === 'ringGroup' ? groups : mailboxGroups}
+          {const pool = $derived(
+            value.kind === 'ringGroup' ? groups : mailboxGroups
+          )}
           <Select
             id={`${id}-group`}
             value={value.ringGroupId}
@@ -239,9 +241,13 @@
         <div class="sub row spread">
           <span>{t('target.sip.headers')}</span>
           <span
-            class="bytes nums"
-            class:warn={udpTrunk && headerBytes > UDP_WARN_BYTES}
-            class:over={headerBytes > SIP_MAX_BYTES}
+            class={[
+              'bytes nums',
+              {
+                warn: udpTrunk && headerBytes > UDP_WARN_BYTES,
+                over: headerBytes > SIP_MAX_BYTES
+              }
+            ]}
           >
             {headerBytes} / {SIP_MAX_BYTES} B
           </span>

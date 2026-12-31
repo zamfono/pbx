@@ -18,9 +18,7 @@
 
 <button
   type="button"
-  class="presence"
-  class:compact
-  class:dnd
+  class={['presence', { compact, dnd }]}
   title={dnd ? t('presence.dndOff') : t('presence.dndOn')}
   onclick={() => run('users.setPresence', { id: userId, dnd: !dnd })}
 >

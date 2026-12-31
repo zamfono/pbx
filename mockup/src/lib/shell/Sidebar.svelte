@@ -35,15 +35,14 @@
     aria-label={t('common.close')}
     onclick={onclose}
   ></button>{/if}
-<nav class="sidebar" class:open class:animated aria-label={t('nav.label')}>
+<nav class={['sidebar', { open, animated }]} aria-label={t('nav.label')}>
   {#each sections as section (section.id)}
     <div class="section">
       <h4>{t(section.label)}</h4>
       {#each section.pages as page (page.id)}
-        {@const Glyph = page.icon}
+        {const Glyph = $derived(page.icon)}
         <a
-          class="item"
-          class:on={page.id === activeId}
+          class={['item', { on: page.id === activeId }]}
           href={href(page.patterns[0]?.split('/:')[0] ?? '/')}
         >
           <Glyph size={18} />

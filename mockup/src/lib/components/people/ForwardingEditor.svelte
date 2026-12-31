@@ -92,9 +92,9 @@
 
 <div class="forwarding">
   {#each USER_FORWARD_CONDITIONS as condition (condition)}
-    {@const target = draft[condition]}
-    {@const shadowed = unconditional && condition !== 'unconditional'}
-    <section class="rule" class:on={target !== null} class:shadowed>
+    {const target = $derived(draft[condition])}
+    {const shadowed = $derived(unconditional && condition !== 'unconditional')}
+    <section class={['rule', { on: target !== null, shadowed }]}>
       <header class="rule-head">
         <span class="icon" aria-hidden="true">
           <PhoneForwarded size={18} />
@@ -133,7 +133,7 @@
   {/each}
 
   {#if error}<p class="form-error" role="alert">{error}</p>{/if}
-  <div class="actions" class:sticky={dirty}>
+  <div class={['actions', { sticky: dirty }]}>
     {#if dirty}
       <span class="small muted grow">{t('people.unsaved')}</span>
       <Button

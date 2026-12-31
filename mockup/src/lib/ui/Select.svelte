@@ -23,7 +23,7 @@
   const index = $derived(options.findIndex(option => option.value === value));
 </script>
 
-<div class="select" class:invalid class:disabled>
+<div class={['select', { invalid, disabled }]}>
   <select
     {id}
     {disabled}

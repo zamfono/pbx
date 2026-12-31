@@ -55,7 +55,7 @@
   <p class="auth-note">{dict.noPasskeys}</p>
 {/if}
 {#each methods.passkeys as passkey (passkey.id)}
-  {@const remover = removePasskey.for(passkey.id)}
+  {const remover = $derived(removePasskey.for(passkey.id))}
   <form class="auth-actions" {...remover}>
     <span class="auth-note">
       {passkey.name} ·

@@ -218,8 +218,7 @@
     {#if dirty}
       <div class="savebar" role="region" aria-label={t('outboundRoutes.save')}>
         <span
-          class="savebar-text"
-          class:problem={problem !== null}
+          class={['savebar-text', { problem: problem !== null }]}
           role={problem !== null ? 'alert' : undefined}
         >
           {problem ?? t('outboundRoutes.unsaved')}

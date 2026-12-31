@@ -100,7 +100,7 @@
       {session.locale === 'de' ? 'DE' : 'EN'}
     </button>
     {#snippet themeGlyph()}
-      {@const Glyph = themeIcon}
+      {const Glyph = $derived(themeIcon)}
       <Glyph size={18} />
     {/snippet}
     <button
@@ -115,8 +115,7 @@
     {#if actor.role !== 'user'}
       <button
         type="button"
-        class="expert"
-        class:on={isExpert()}
+        class={['expert', { on: isExpert() }]}
         aria-pressed={isExpert()}
         title={t('topbar.expertHelp')}
         onclick={() => setExpert(!isExpert())}

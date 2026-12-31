@@ -303,8 +303,7 @@
     {#each MAIL_KINDS as each (each)}
       <button
         type="button"
-        class="kind"
-        class:on={each === kind}
+        class={['kind', { on: each === kind }]}
         onclick={() => (kind = each)}
       >
         <span class="kind-name">{t(`mailTemplates.kind.${each}`)}</span>
@@ -447,9 +446,10 @@
           {#each offered as name (name)}
             <button
               type="button"
-              class="chip"
-              class:used={usedNames.has(name)}
-              class:required={required.includes(name)}
+              class={[
+                'chip',
+                { used: usedNames.has(name), required: required.includes(name) }
+              ]}
               title={t('mailTemplates.insert')}
               onclick={() => insert(name)}
             >

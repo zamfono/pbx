@@ -30,6 +30,6 @@
     aria-hidden="true"
   />
 {:else}
-  {@const Glyph = icon as Component<Record<string, unknown>>}
+  {const Glyph = $derived(icon as Component<Record<string, unknown>>)}
   <Glyph {size} {strokeWidth} class={className} aria-hidden="true" />
 {/if}

@@ -57,8 +57,7 @@
 
 {#if href !== undefined && !disabled}
   <a
-    class="btn {variant} {size}"
-    class:full
+    class={['btn', variant, size, { full }]}
     {href}
     {title}
     aria-label={ariaLabel}
@@ -67,8 +66,7 @@
   </a>
 {:else}
   <button
-    class="btn {variant} {size}"
-    class:full
+    class={['btn', variant, size, { full }]}
     {type}
     disabled={disabled || loading}
     {title}

@@ -109,7 +109,7 @@
       </Card>
 
       <Card title={t('ringotel.status.title')} icon={Cloud}>
-        <div class="state" class:ok={connected}>
+        <div class={['state', { ok: connected }]}>
           {#if connected}
             <CircleCheck size={20} />
             <div>
