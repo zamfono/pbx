@@ -11,7 +11,7 @@
 # baresip comes from the Zamfono APT repository (same archive keyring as images/asterisk): Debian
 # ships baresip 1.1.0 in every suite. The package puts its modules under the multiarch libdir; the symlink gives the
 # harness's configs one module_path for amd64 and arm64.
-FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates curl \
     && curl -fsSL -o /tmp/zamfono-archive-keyring.deb \

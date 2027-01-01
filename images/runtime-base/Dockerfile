@@ -3,7 +3,7 @@
 # /media mount points, owned by the `node` user. docker-bake.hcl builds it once as the `runtime-base`
 # target and hands it to both as a build context, so the two images share its ~460 MB layer in
 # CI's archive and in an operator's pull. It is never published on its own.
-FROM node:26-slim@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818
+FROM node:26-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e
 RUN apt-get update \
 	&& apt-get install -y --no-install-recommends ffmpeg \
 	&& rm -rf /var/lib/apt/lists/* \
